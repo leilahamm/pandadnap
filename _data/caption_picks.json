@@ -1,0 +1,11 @@
+{
+  "_comment": "Chapter 7, plan B of “Write your caption”: the reader picks a pre-written caption for cartoon 515 and sees the precomputed pipeline result. E = content words shared with the scene; R = rank of cartoon 515 among the 240 scenes (null until computed); O_pct = originality percentile in the contest (null until computed). Replace with the output of src/story/export.py.",
+  "mock": true,
+  "captions": [
+    { "text": "Tell me about your childhood very quickly.", "category": "implicit", "shared_words": [], "R": null, "O_pct": null, "comment": "No scene word, so the sentence-level test decides. The critical case: no description mentions therapy." },
+    { "text": "I'm having second thoughts about this train phobia therapy.", "category": "explicit", "shared_words": ["train"], "R": null, "O_pct": null, "comment": "Names the train. The best explicit caption (rank 26)." },
+    { "text": "This isn't what I meant when I said we need to get our lives back on track.", "category": "explicit", "shared_words": ["track"], "R": null, "O_pct": null, "comment": "Explicit by our rule, yet the joke is a pun. Sharing a word does not mean describing the scene." },
+    { "text": "Waiting for Godot takes on new meaning on New York's subway tracks.", "category": "explicit", "shared_words": ["subway", "tracks"], "R": null, "O_pct": null, "comment": "Explicit, plus a cultural reference (Beckett) that embeddings tend to miss." },
+    { "text": "Sign my cast for good luck.", "category": "explicit", "shared_words": ["cast"], "R": null, "O_pct": null, "comment": "Simple, unrelated to the uncanny element: the typical safe bet." }
+  ]
+}

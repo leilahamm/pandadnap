@@ -1,0 +1,30 @@
+{% comment %}
+  Usage: {% include story-bet.html id="bet1" %}
+  The figures that follow, wrapped in <div class="bet-gate" data-bet="bet1">,
+  stay veiled until the reader has bet or skipped (game.js).
+{% endcomment %}
+{% assign bet = site.data.bets[include.id] %}
+<div class="bet-card" data-bet="{{ include.id }}" data-answer="{{ bet.answer }}">
+  <div class="bet-head">
+    <span class="chip chip-gold" aria-hidden="true"></span>
+    <span class="eyebrow">Bet {{ bet.number }} of 4</span>
+  </div>
+  <p class="bet-question">{{ bet.question }}</p>
+  <div class="bet-controls">
+    <label class="bet-control">Wager
+      <select class="bet-wager" aria-label="Tokens to wager on bet {{ bet.number }}">
+        <option value="5">5 tokens</option>
+        <option value="10" selected>10 tokens</option>
+        <option value="20">20 tokens</option>
+      </select>
+    </label>
+    <div class="bet-options" role="group" aria-label="Your answer to bet {{ bet.number }}">
+      {% for option in bet.options %}
+      <button type="button" class="bet-option" data-key="{{ option.key }}">{{ option.label }}</button>
+      {% endfor %}
+    </div>
+    <button type="button" class="bet-skip">Skip and show the result</button>
+  </div>
+  <p class="bet-result" aria-live="polite" hidden></p>
+  <p class="bet-explanation" hidden>{{ bet.explanation }}</p>
+</div>

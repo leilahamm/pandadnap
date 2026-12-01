@@ -1,0 +1,57 @@
+# The four bets: the reader wagers before the key figure is revealed.
+# `answer` is the key of the winning option. Leave it empty while the result is
+# not known: the wager is then returned and the reveal says "result pending".
+
+bet1:
+  number: 1
+  question: "In the top 1 % of captions, are there more or fewer implicit captions than in the whole contest?"
+  options:
+    - key: more
+      label: "More"
+    - key: same
+      label: "About the same"
+    - key: fewer
+      label: "Fewer"
+  answer:
+  explanation: "Figure 5 compares the share of implicit captions in each rank bracket with their overall share."
+
+bet2:
+  number: 2
+  question: "Are the most isolated captions (those far from every other idea) the best rated?"
+  options:
+    - key: yes
+      label: "Yes, the further the better"
+    - key: sweet-spot
+      label: "Only up to a point"
+    - key: no
+      label: "No, isolation does not pay"
+  answer:
+  explanation: "Figure 9 shows the mean z for each originality decile."
+
+bet3:
+  number: 3
+  question: "Are implicit captions more likely to end up both in the top 1 % AND in the bottom half?"
+  options:
+    - key: both
+      label: "Yes, more jackpots and more flops"
+    - key: jackpots
+      label: "Only more jackpots"
+    - key: flops
+      label: "Only more flops"
+    - key: none
+      label: "Neither"
+  answer:
+  explanation: "Figure 14 compares each category with the 1 % and 50 % reference lines."
+
+bet4:
+  number: 4
+  question: "Is the #1 caption more divisive than the captions ranked just behind it?"
+  options:
+    - key: more
+      label: "More divisive"
+    - key: same
+      label: "No different"
+    - key: less
+      label: "Less divisive: it pleases everyone"
+  answer:
+  explanation: "Figure 15 compares the polarisation P of the winners with ranks 2–50."

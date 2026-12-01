@@ -1,6 +1,6 @@
 ---
 layout: base
-title: PANDADNAP — Caption Contest Casino
+title: PANDADNAP — Place Your Bets
 subtitle: A data story about captions and chance.
 head-extra:
   - casino-favicon.html
@@ -13,29 +13,94 @@ css:
 <main class="casino-page">
   <section class="casino-hero" id="entrance" aria-labelledby="hero-title">
     <img class="hero-emblem" src="{{ '/assets/img/pandadnap.jpg' | relative_url }}" alt="PANDADNAP emblem" width="120" height="120">
-    <p class="eyebrow">A study in captions and chance</p>
-    <h1 id="hero-title">The Caption<br>Room</h1>
-    <p class="hero-intro">A data story on how captions meet the New Yorker Cartoon Caption Contest.</p>
-    <a class="button button-primary" href="#rules">Enter the room</a>
-    <p class="play-money-note">For practice only. Tokens have no monetary value.</p>
+    <p class="eyebrow">A night at the caption casino</p>
+    <h1 id="hero-title">Place Your<br>Bets</h1>
+    <p class="hero-intro">Every caption sent to the New Yorker Cartoon Caption Contest is a bet on what will make strangers laugh. Is subtle humour <em>high risk, high reward</em>? Play along, wager on each result, and see what the crowd paid for.</p>
+    <a class="button button-primary" href="#play">Take a seat</a>
+    <p class="play-money-note">You start with 100 play tokens. They have no monetary value.</p>
   </section>
 
-  <div class="mock-banner" id="global-mock-banner" role="note" hidden>MOCK DATA: not our results</div>
+  <div class="mock-banner" id="global-mock-banner" role="note" hidden>Work in progress: items marked MOCK or “in progress” are placeholders, not our results.</div>
 
-  <nav class="section-nav" aria-label="Story sections">
-    <a href="{{ '#dataset' | relative_url }}">The dataset</a>
-    <a href="{{ '#rules' | relative_url }}">House rules</a>
-    <a href="{{ '#table' | relative_url }}">The table</a>
-    <a href="{{ '#odds' | relative_url }}">The odds</a>
-    <a href="{{ '#behind-the-dealer' | relative_url }}">Behind the dealer</a>
-    <a href="{{ '#team' | relative_url }}">The team</a>
+  <nav class="section-nav" aria-label="Chapters">
+    <a href="#play">0 · Place your bets</a>
+    <a href="#house-rules">1 · House rules</a>
+    <a href="#three-ways">2 · Three ways to bet</a>
+    <a href="#subtle-bet">3 · The subtle bet</a>
+    <a href="#lonely-number">4 · The lonely number</a>
+    <a href="#variance">5 · Variance</a>
+    <a href="#jackpot">6 · The jackpot</a>
+    <a href="#advice">7 · The dealer's advice</a>
+    <a href="#team">Team</a>
   </nav>
 
-  <section class="story-section dataset-section" id="dataset" aria-labelledby="dataset-title">
+  <aside class="bankroll-hud" id="bankroll-hud" aria-label="Your play balance">
+    <span class="chip chip-gold" aria-hidden="true"></span>
+    <span class="hud-tokens"><strong id="bankroll">100</strong> tokens</span>
+    <span class="hud-bets"><span id="bets-won">0</span>/4 bets won</span>
+  </aside>
+
+  <!-- ===================================================== 0 -->
+  <section class="story-section table-section" id="play" aria-labelledby="play-title">
     <div class="section-heading">
-      <p class="eyebrow">Before the first hand</p>
-      <h2 id="dataset-title">The dataset</h2>
-      <p class="dataset-lead">Every week, readers submit captions for a New Yorker cartoon, and other readers rate them as not funny, somewhat funny or funny. We use the public archive of this contest.</p>
+      <p class="eyebrow">Chapter 0</p>
+      <h2 id="play-title">Place your bets</h2>
+      <p>Before reading anything, play. For each cartoon, pick the caption you find funniest. The crowd's verdict decides your winnings.</p>
+    </div>
+
+    <div class="table-layout">
+      <div class="round-card">
+        <div class="round-topline">
+          <span id="round-number">Round 1 of 2</span>
+          <span id="round-contest" class="round-contest"></span>
+        </div>
+        <div class="cartoon-frame">
+          <img id="cartoon-image" class="cartoon-image" alt="" width="720" height="532" hidden>
+          <p id="cartoon-empty-state" class="cartoon-empty-state" role="status" hidden>The cartoon for this round is chosen once the pipeline has run.</p>
+        </div>
+        <p id="round-note" class="round-note"></p>
+        <div class="caption-area">
+          <h3>Which caption did the crowd prefer?</h3>
+          <div class="caption-grid" id="caption-options" role="group" aria-label="Caption options">
+            <p class="loading-message" role="status">Shuffling the deck…</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="dealer-card" aria-labelledby="dealer-title">
+        <div class="dealer-caption">
+          <img class="dealer-avatar" src="{{ '/assets/icons/nap-neutral.svg' | relative_url }}" alt="Nap, your dealer" width="88" height="88">
+          <span class="eyebrow">Your dealer</span>
+        </div>
+        <h3 id="dealer-title">The hand is yours</h3>
+        <p id="dealer-message" aria-live="polite">Each hand costs nothing to play. Pick the crowd's favourite to win 2× the 10-token wager, the runner-up to win 1×; anything else loses the wager.</p>
+        <div class="result-panel" id="result-panel" aria-live="polite" hidden>
+          <img id="pan-mood" class="result-marker" alt="" width="56" height="56" hidden>
+          <span class="result-label">Hand result</span>
+          <strong id="result-payout"></strong>
+          <p id="result-detail"></p>
+        </div>
+        <button class="button button-secondary next-round-button" id="next-round" type="button" hidden>Next hand</button>
+      </aside>
+    </div>
+
+    <div class="category-guide">
+      <h3>What the cards say</h3>
+      <dl>
+        <div><dt><span class="cat-dot cat-explicit" aria-hidden="true"></span>Explicit</dt><dd>Names what is visible in the cartoon (a word or synonym from the scene).</dd></div>
+        <div><dt><span class="cat-dot cat-implicit" aria-hidden="true"></span>Implicit</dt><dd>Uses none of the scene's words, yet fits this cartoon better than the others.</dd></div>
+        <div><dt><span class="cat-dot cat-general" aria-hidden="true"></span>General</dt><dd>Could caption almost any cartoon.</dd></div>
+        <div><dt><span class="cat-dot cat-original" aria-hidden="true"></span>Original</dt><dd>A separate axis: far from the other captions of the same contest. Any of the three kinds can be original.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================================================== 1 -->
+  <section class="story-section" id="house-rules" aria-labelledby="rules-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 1</p>
+      <h2 id="rules-title">House rules</h2>
+      <p>Making people laugh is very hard: almost every bet loses, and the winner is an extreme exception.</p>
     </div>
 
     <dl class="dataset-stats" aria-label="Dataset summary">
@@ -49,186 +114,285 @@ css:
 
     <div class="dataset-details">
       <article>
-        <h3>What is in a row</h3>
-        <p>The caption text, how many voters rated it not funny, somewhat funny or funny, its average rating from 1 to 3, its number of votes and its rank in the contest. For 240 of the 384 contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
+        <h3>The game</h3>
+        <p>Every week, readers submit captions for a New Yorker cartoon, and other readers rate them as not funny, somewhat funny or funny (1 to 3). For each caption we know its votes, its average rating and its rank. For 240 of the 384 contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
       </article>
       <article>
-        <h3>What to keep in mind</h3>
-        <p>Votes are not spread evenly: the contest shows better-rated captions more often, so a caption with few votes has an unreliable score. The median caption has 84 votes, and we keep captions with at least 20 votes. Captions are short, about 10 words on average.</p>
+        <h3>The chips we count</h3>
+        <p>Ratings are not comparable across cartoons, so we count winnings as a <strong>z-score within the contest</strong>: how many standard deviations a caption sits above the other captions of the same cartoon.</p>
       </article>
     </div>
 
-    <p class="dataset-note">Figures from our exploration notebook. <a href="{{ '#behind-the-dealer' | relative_url }}">How we use it</a></p>
-  </section>
-
-  <section class="story-section rules-section" id="rules" aria-labelledby="rules-title">
-    <div class="section-heading">
-      <p class="eyebrow">A brief guide</p>
-      <h2 id="rules-title">House rules</h2>
-      <p>Three steps. One choice at a time.</p>
+    <div class="slot-machine" id="slot-machine" data-slot='{{ site.data.slot | jsonify | escape }}'>
+      <div class="slot-head">
+        <h3>The slot machine</h3>
+        <p>Pull the lever to draw three captions from the middle of their contest's ranking. This is what a typical bet looks like.</p>
+      </div>
+      <div class="slot-reels" aria-live="polite">
+        <div class="slot-reel"><p>?</p></div>
+        <div class="slot-reel"><p>?</p></div>
+        <div class="slot-reel"><p>?</p></div>
+      </div>
+      <button class="button button-primary" id="slot-pull" type="button">Pull the lever</button>
+      <p class="slot-note">Real captions with at least 20 votes, ranked between the 45th and 55th percentile of their contest.</p>
     </div>
 
-    <ol class="steps-grid">
-      <li><span class="step-number">01</span><h3>Study the cartoon</h3><p>Consider the scene before choosing a caption.</p></li>
-      <li><span class="step-number">02</span><h3>Choose a caption</h3><p>Select one of four options. Categories stay concealed until your choice.</p></li>
-      <li><span class="step-number">03</span><h3>Review the hand</h3><p>A score is drawn from a mock category distribution and converted to play tokens.</p></li>
+    <div class="figure-row">
+      {% include story-figure.html id="fig1" %}
+      {% include story-figure.html id="fig2" %}
+    </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: z-score and filters</summary>
+      <p>For caption <em>i</em> in contest <em>c</em>: <code>z = (mean_i − mean_c) / sd_c</code>, computed on captions with at least 20 votes. The contest shows better-rated captions more often, so a caption with few votes has an unreliable score.</p>
+      <p>Excluded contests: 591, 592, 599, 600, 644, 647, 656, and the 15 contests with very few votes.</p>
+    </details>
+  </section>
+
+  <!-- ===================================================== 2 -->
+  <section class="story-section" id="three-ways" aria-labelledby="ways-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 2</p>
+      <h2 id="ways-title">Three ways to bet</h2>
+      <p>We can measure subtlety, but only after fixing our detector, which first missed the best joke of cartoon 515.</p>
+    </div>
+
+    <ol class="decision-tree" aria-label="How a caption is classified">
+      <li class="tree-step">
+        <span class="step-number">01</span>
+        <h3>Does it name the scene?</h3>
+        <p>Each caption word is compared with each word of the cartoon's descriptions (embeddings, so “locomotive” matches “train”).</p>
+        <p class="tree-out"><span class="cat-dot cat-explicit" aria-hidden="true"></span>Yes → <strong>explicit</strong></p>
+      </li>
+      <li class="tree-step">
+        <span class="step-number">02</span>
+        <h3>Is it still about this cartoon?</h3>
+        <p>The whole caption is compared with the 240 cartoons. Where does its own cartoon rank?</p>
+        <p class="tree-out"><span class="cat-dot cat-implicit" aria-hidden="true"></span>Near the top → <strong>implicit</strong></p>
+      </li>
+      <li class="tree-step">
+        <span class="step-number">03</span>
+        <h3>Otherwise</h3>
+        <p>The caption could fit almost any cartoon.</p>
+        <p class="tree-out"><span class="cat-dot cat-general" aria-hidden="true"></span>→ <strong>general</strong></p>
+      </li>
     </ol>
 
-    <div class="category-guide">
-      <h3>Four caption categories</h3>
+    <aside class="dealer-note">
+      <img src="{{ '/assets/icons/nap-explain.svg' | relative_url }}" alt="" width="48" height="48">
+      <p><strong>Dealer's note.</strong> Both thresholds are tuned on 100–150 captions we labelled by hand, then checked against a survey of other people.</p>
+    </aside>
+
+    <h3 class="subheading">Cartoon 515, caption by caption</h3>
+    <ol class="walkthrough">
+      <li>
+        <blockquote>Tell me about your childhood very quickly.</blockquote>
+        <p>tell, childhood, quickly: no scene word, so not explicit. The sentence-level test decides, and no description mentions therapy. If its rank R falls below the threshold, the best joke would be called “general”. Adding the entity <em>Patient</em> to the scene text is the fix we test in figure 3.</p>
+      </li>
+      <li>
+        <blockquote>I'm having second thoughts about this train phobia therapy.</blockquote>
+        <p><span class="cat-tag cat-explicit">explicit</span> “train” is in the scene. The best explicit caption, rank 26: it also talks about therapy, but names the train.</p>
+      </li>
+      <li>
+        <blockquote>This isn't what I meant when I said we need to get our lives back on track.</blockquote>
+        <p><span class="cat-tag cat-explicit">explicit</span> “track” is in the scene, yet the joke is a pun. Sharing a word does not mean describing the scene: a limit we accept.</p>
+      </li>
+      <li>
+        <blockquote>Waiting for Godot takes on new meaning on New York's subway tracks.</blockquote>
+        <p><span class="cat-tag cat-explicit">explicit</span> “subway”, “tracks”, plus a cultural reference (Beckett).</p>
+      </li>
+      <li>
+        <blockquote>Sign my cast for good luck.</blockquote>
+        <p><span class="cat-tag cat-explicit">explicit</span> “cast”. Simple and unrelated to the strange element: the typical safe bet.</p>
+      </li>
+    </ol>
+
+    <div class="figure-row">
+      {% include story-figure.html id="fig3" %}
+      {% include story-figure.html id="fig4" %}
+    </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: E and R</summary>
+      <p><strong>E (word level).</strong> Cosine similarity between each content word of the caption and each word of the scene descriptions; explicit if the maximum is above τ<sub>E</sub>.</p>
+      <p><strong>R (sentence level).</strong> Cosine similarity between the caption embedding and the metadata embedding of each of the 240 cartoons; R is the rank of its own cartoon. Implicit if R ≤ τ<sub>R</sub>, general otherwise.</p>
+      <p>Agreement with human labels is reported as Cohen's κ.</p>
+    </details>
+  </section>
+
+  <!-- ===================================================== 3 -->
+  <section class="story-section" id="subtle-bet" aria-labelledby="subtle-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 3 · Research question 1</p>
+      <h2 id="subtle-title">The subtle bet</h2>
+      <p>Does the crowd pay for jokes it has to finish itself?</p>
+    </div>
+
+    {% include story-bet.html id="bet1" %}
+
+    <div class="bet-gate" data-bet="bet1">
+      {% include story-figure.html id="fig5" %}
+      <div class="figure-row">
+        {% include story-figure.html id="fig6" %}
+        {% include story-figure.html id="fig7" %}
+      </div>
+    </div>
+
+    <div class="duel-box">
+      <h3>Same cartoon, two bets</h3>
+      <div class="duel">
+        <div class="duel-side">
+          <span class="cat-tag cat-implicit">implicit · rank 1</span>
+          <blockquote>Tell me about your childhood very quickly.</blockquote>
+          <strong>2.00</strong>
+        </div>
+        <span class="duel-vs" aria-hidden="true">vs</span>
+        <div class="duel-side">
+          <span class="cat-tag cat-explicit">explicit · rank 26</span>
+          <blockquote>I'm having second thoughts about this train phobia therapy.</blockquote>
+          <strong>1.71</strong>
+        </div>
+      </div>
+      <p class="duel-note">Cartoon 515. The five best captions all picture a therapist, and none mentions the train. <span class="placeholder-label">Same comparison on the data contest: in progress</span></p>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4 -->
+  <section class="story-section" id="lonely-number" aria-labelledby="lonely-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 4 · Research question 2</p>
+      <h2 id="lonely-title">The number nobody plays</h2>
+      <p>Hundreds of people have the same idea. Does being alone on yours pay off?</p>
+    </div>
+
+    {% include story-figure.html id="fig8" %}
+
+    {% include story-bet.html id="bet2" %}
+
+    <div class="bet-gate" data-bet="bet2">
+      <div class="figure-row">
+        {% include story-figure.html id="fig9" %}
+        {% include story-figure.html id="fig10" %}
+      </div>
+    </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: originality O</summary>
+      <p>O is the mean cosine distance between a caption's embedding and its 10 nearest neighbours in the same contest. We use its percentile within the contest. To separate it from implicitness we fit <code>z = β₀ + β₁·Implicit + β₂·Original + β₃·Implicit×Original</code> with contest fixed effects.</p>
+    </details>
+  </section>
+
+  <!-- ===================================================== 5 -->
+  <section class="story-section" id="variance" aria-labelledby="variance-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 5 · Research question 3</p>
+      <h2 id="variance-title">The variance</h2>
+      <p><em>High risk, high reward</em>: does subtlety bring more jackpots <em>and</em> more flops?</p>
+    </div>
+
+    <p class="chapter-lead">Two kinds of risk, kept apart: <strong>splitting the voters</strong> (polarisation, figures 11–12) and <strong>scattered results</strong> (figures 13–14).</p>
+
+    <div class="figure-row">
+      {% include story-figure.html id="fig11" %}
+      {% include story-figure.html id="fig12" %}
+    </div>
+
+    {% include story-bet.html id="bet3" %}
+
+    <div class="bet-gate" data-bet="bet3">
+      <div class="figure-row">
+        {% include story-figure.html id="fig13" %}
+        {% include story-figure.html id="fig14" %}
+      </div>
+    </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: polarisation P at equal mean</summary>
+      <p>The standard deviation of votes follows the mean almost exactly (ρ = 0.96), so we compare each caption with captions of the same mean: P is its residual spread once the mean is accounted for. Jackpot = top 1 % of its contest; flop = bottom half.</p>
+    </details>
+  </section>
+
+  <!-- ===================================================== 6 -->
+  <section class="story-section" id="jackpot" aria-labelledby="jackpot-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 6</p>
+      <h2 id="jackpot-title">The jackpot</h2>
+      <p>How does the #1 win: by dividing the room or by pleasing everyone?</p>
+    </div>
+
+    {% include story-bet.html id="bet4" %}
+
+    <div class="bet-gate" data-bet="bet4">
+      {% include story-figure.html id="fig15" %}
+    </div>
+
+    <h3 class="subheading">The wall of winners</h3>
+    <div class="winners-wall">
+      {% for i in (1..8) %}
+      <article class="winner-card is-pending">
+        <span class="placeholder-label">Winner {{ i }}</span>
+        <p>Cartoon and #1 caption, chosen to cover all three categories.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ===================================================== 7 -->
+  <section class="story-section" id="advice" aria-labelledby="advice-title">
+    <div class="section-heading">
+      <p class="eyebrow">Chapter 7</p>
+      <h2 id="advice-title">The dealer's advice</h2>
+      <p>Three lines for the next contest, one per research question.</p>
+    </div>
+
+    <ol class="advice-list">
+      <li><span class="advice-q">Subtlety</span><p class="placeholder-copy">Written once RQ1 is answered: “Let the reader finish the joke.” or “The crowd wants to see the train.”</p></li>
+      <li><span class="advice-q">Originality</span><p class="placeholder-copy">Written once RQ2 is answered.</p></li>
+      <li><span class="advice-q">Risk</span><p class="placeholder-copy">Written once RQ3 is answered: “Bet subtle if you aim to win, not to average.”</p></li>
+    </ol>
+
+    <div class="your-caption" id="your-caption" data-picks='{{ site.data.caption_picks | jsonify | escape }}'>
+      <div class="your-caption-head">
+        <h3>Your turn: caption cartoon 515</h3>
+        <p>Pick a caption and watch our pipeline sort it. <span class="placeholder-label">Live classifier (type your own) in progress</span></p>
+      </div>
+      <div class="your-caption-body">
+        <img src="{{ '/assets/img/cartoons/515.jpg' | relative_url }}" alt="Two bandaged men in armchairs on railway tracks as a train approaches." width="720" height="532" loading="lazy">
+        <div>
+          <div class="pick-list" role="group" aria-label="Captions to classify"></div>
+          <div class="pick-result" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="receipt" id="receipt" aria-live="polite">
+      <h3>Your receipt</h3>
       <dl>
-        <div><dt><span class="suit-icon suit-explicit" aria-hidden="true">♠</span>Explicit</dt><dd>Meaning stated directly. <span class="placeholder-label">Working definition</span></dd></div>
-        <div><dt><span class="suit-icon suit-implicit" aria-hidden="true">♥</span>Implicit</dt><dd>Meaning left for the reader to infer. <span class="placeholder-label">Working definition</span></dd></div>
-        <div><dt><span class="suit-icon suit-general" aria-hidden="true">♦</span>General</dt><dd>A broad, non-specific caption. <span class="placeholder-label">Working definition</span></dd></div>
-        <div><dt><span class="suit-icon suit-original" aria-hidden="true">♣</span>Original</dt><dd>A caption submitted to the contest. <span class="placeholder-label">Working definition</span></dd></div>
+        <div><dt>Final balance</dt><dd id="receipt-tokens">100 tokens</dd></div>
+        <div><dt>Bets won</dt><dd id="receipt-bets">0 of 4</dd></div>
+        <div><dt>Captions you favoured</dt><dd id="receipt-picks">none yet</dd></div>
+        <div class="receipt-profile"><dt>Your comedian profile</dt><dd id="receipt-profile">Play a hand to find out</dd></div>
       </dl>
+      <button class="button button-secondary" id="receipt-copy" type="button">Copy my receipt</button>
     </div>
 
-    <p class="play-money-note">Tokens are play money. Scores and conversion rules are placeholders, not research findings. At a 10-token wager, each score point above or below 2.5 changes the balance by 4 tokens; losses are capped at the wager.</p>
-    <a class="button button-secondary" href="#table">Take a practice hand</a>
+    <details class="under-hood">
+      <summary>The fine print</summary>
+      <ul>
+        <li>The voting algorithm mostly shows good captions, so rare captions have uncertain scores.</li>
+        <li>Implicitness is only measured on the 226 contests with descriptions.</li>
+        <li>A caption sharing a word with the scene can still be a pun (“back on track”).</li>
+        <li>Embeddings miss cultural references (“Waiting for Godot”).</li>
+        <li>We measure correlations, not causes.</li>
+      </ul>
+    </details>
+
+    {% include story-figure.html id="fig16" %}
+
+    <p class="credits">Data: The New Yorker Cartoon Caption Contest (Jain et al.), cartoon descriptions by Hessel et al. Cartoons © The New Yorker, shown at low resolution for illustration. <a href="https://github.com/{{ site.social-network-links.github }}">Code on GitHub</a>.</p>
   </section>
 
-  <section class="story-section table-section" id="table" aria-labelledby="table-title" data-payouts-url="{{ '/assets/data/payouts.json' | relative_url }}" data-rounds-url="{{ '/assets/data/rounds.json' | relative_url }}" data-asset-base="{{ '/assets/' | relative_url }}" data-icon-base="{{ '/assets/icons/' | relative_url }}">
-    <div class="section-heading">
-      <p class="eyebrow">Practice table</p>
-      <h2 id="table-title">The table</h2>
-      <p>Choose a caption. Review the category and its sampled score.</p>
-    </div>
-
-    <div class="mock-banner game-mock-banner" id="game-mock-banner" hidden>MOCK DATA: not our results</div>
-
-    <div class="bankroll-bar">
-      <div class="bankroll-chip" aria-live="polite">
-        <span class="chip chip-gold" aria-hidden="true"></span>
-        <span>Play balance</span>
-        <strong><span id="bankroll">100</span> tokens</strong>
-      </div>
-      <div class="bet-display">
-        <span class="bet-chips" aria-hidden="true"><span class="chip chip-burgundy"></span><span class="chip chip-green"></span></span>
-        <label class="bet-control" for="bet-amount">Wager
-          <select id="bet-amount" aria-label="Play tokens to wager">
-            <option value="5">5 tokens</option>
-            <option value="10" selected>10 tokens</option>
-            <option value="15">15 tokens</option>
-            <option value="20">20 tokens</option>
-            <option value="25">25 tokens</option>
-          </select>
-        </label>
-      </div>
-      <label class="strategy-control" for="strategy-mode">
-        <input id="strategy-mode" type="checkbox" disabled>
-        <span>Strategy mode <small id="strategy-hint">Available after 3 rounds</small></span>
-      </label>
-    </div>
-
-    <div class="table-layout">
-      <div class="round-card">
-        <div class="round-topline">
-          <span id="round-number">Round 1</span>
-          <span class="placeholder-label">Cartoon not provided</span>
-        </div>
-        <div class="cartoon-frame">
-          <img id="cartoon-image" class="cartoon-image" alt="" width="720" height="420" hidden>
-          <p id="cartoon-empty-state" class="cartoon-empty-state" role="status">No contest cartoon has been added.</p>
-        </div>
-        <div class="caption-area">
-          <h3>Select a caption</h3>
-          <div class="caption-grid" id="caption-options" role="group" aria-label="Caption options">
-            <p class="loading-message" role="status">Loading mock rounds…</p>
-          </div>
-        </div>
-      </div>
-
-      <aside class="dealer-card" aria-labelledby="dealer-title">
-        <div class="dealer-caption">
-          <img class="dealer-avatar" src="{{ '/assets/icons/nap-neutral.svg' | relative_url }}" alt="Nap, your dealer" width="88" height="88">
-          <span class="eyebrow">Your dealer</span>
-        </div>
-        <h3 id="dealer-title">The hand is yours</h3>
-        <p id="dealer-message" aria-live="polite">Choose a caption to begin. All tokens and score samples are for practice.</p>
-        <div class="result-panel" id="result-panel" aria-live="polite" hidden>
-          <img id="pan-mood" class="result-marker" alt="" width="56" height="56" hidden>
-          <span class="result-label">Hand result</span>
-          <strong id="result-payout"></strong>
-          <span id="result-category"></span>
-          <p id="nap-result-message"></p>
-        </div>
-        <button class="button button-secondary next-round-button" id="next-round" type="button" hidden>Next hand</button>
-        <button class="button button-secondary" id="play-100" type="button" disabled>Simulate 100 rounds</button>
-        <button class="reset-button" id="reset-game" type="button">Reset play balance</button>
-        <p class="simulation-note">Repeats your last category choice for 100 practice rounds. This is a hypothetical simulation.</p>
-      </aside>
-    </div>
-
-    <section class="simulation-panel" id="simulation-panel" aria-labelledby="simulation-title" hidden>
-      <h3 id="simulation-title">100-round simulation</h3>
-      <p id="simulation-summary" aria-live="polite"></p>
-      <div class="chart-scroll">
-        <svg id="bankroll-chart" class="bankroll-chart" viewBox="0 0 720 260" role="img" aria-labelledby="chart-title chart-description">
-          <title id="chart-title">Mock balance over 100 simulated rounds</title>
-          <desc id="chart-description">A line chart of the play-token balance during the practice simulation.</desc>
-          <g class="chart-grid" aria-hidden="true"></g>
-          <polyline class="chart-line" aria-hidden="true"></polyline>
-          <circle class="chart-endpoint" r="5" aria-hidden="true"></circle>
-        </svg>
-      </div>
-      <p class="chart-footnote" id="chart-footnote">Practice simulation only. This is not a result.</p>
-    </section>
-  </section>
-
-  <section class="story-section odds-section" id="odds" aria-labelledby="odds-title">
-    <div class="section-heading">
-      <p class="eyebrow">Questions under study</p>
-      <h2 id="odds-title">The odds</h2>
-      <p class="section-intro"><img class="section-character" src="{{ '/assets/icons/nap-explain.svg' | relative_url }}" alt="Nap explains the research" width="72" height="72">Analysis is in progress. These panels are placeholders, not evidence.</p>
-    </div>
-
-    <div class="odds-grid">
-      <article class="odds-card">
-        <h3><span class="suit-icon suit-explicit" aria-hidden="true">♠</span>Explicit vs. <span class="suit-icon suit-implicit" aria-hidden="true">♥</span>Implicit</h3>
-        <p>Do implicit captions score differently from explicit captions?</p>
-        <div class="empty-chart" role="img" aria-label="Placeholder chart; no results plotted"><span>Chart placeholder</span></div>
-        <fieldset class="verdict-picker"><legend>Your hypothesis</legend><button type="button" aria-pressed="false">Busted</button><button type="button" aria-pressed="false">Confirmed</button><button type="button" aria-pressed="false">Complicated</button></fieldset>
-        <p class="guess-note" aria-live="polite">No verdict selected.</p>
-      </article>
-      <article class="odds-card">
-        <h3><span class="suit-icon suit-original" aria-hidden="true">♣</span>Original vs. <span class="suit-icon suit-general" aria-hidden="true">♦</span>General</h3>
-        <p>Do original captions score differently from more common ones?</p>
-        <div class="empty-chart" role="img" aria-label="Placeholder chart; no results plotted"><span>Chart placeholder</span></div>
-        <fieldset class="verdict-picker"><legend>Your hypothesis</legend><button type="button" aria-pressed="false">Busted</button><button type="button" aria-pressed="false">Confirmed</button><button type="button" aria-pressed="false">Complicated</button></fieldset>
-        <p class="guess-note" aria-live="polite">No verdict selected.</p>
-      </article>
-      <article class="odds-card">
-        <h3>Spread at equal mean</h3>
-        <p>Does a wider spread feel riskier when averages are alike?</p>
-        <div class="empty-chart" role="img" aria-label="Placeholder chart; no results plotted"><span>Chart placeholder</span></div>
-        <fieldset class="verdict-picker"><legend>Your hypothesis</legend><button type="button" aria-pressed="false">Busted</button><button type="button" aria-pressed="false">Confirmed</button><button type="button" aria-pressed="false">Complicated</button></fieldset>
-        <p class="guess-note" aria-live="polite">No verdict selected.</p>
-      </article>
-      <article class="odds-card">
-        <h3><span class="suit-icon suit-implicit" aria-hidden="true">♥</span>Implicit + <span class="suit-icon suit-original" aria-hidden="true">♣</span>Original</h3>
-        <p>What happens when a caption is both implicit and original?</p>
-        <div class="empty-chart" role="img" aria-label="Placeholder chart; no results plotted"><span>Chart placeholder</span></div>
-        <fieldset class="verdict-picker"><legend>Your hypothesis</legend><button type="button" aria-pressed="false">Busted</button><button type="button" aria-pressed="false">Confirmed</button><button type="button" aria-pressed="false">Complicated</button></fieldset>
-        <p class="guess-note" aria-live="polite">No verdict selected.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="story-section method-section" id="behind-the-dealer" aria-labelledby="method-title">
-    <div class="section-heading">
-      <p class="eyebrow">Method and limits</p>
-      <h2 id="method-title">Behind the dealer</h2>
-      <p class="section-intro"><img class="section-character" src="{{ '/assets/icons/nap-explain.svg' | relative_url }}" alt="Nap explains the method" width="72" height="72">A plain-language account of the research will appear here.</p>
-    </div>
-    <div class="method-grid">
-      <article><h3>Hand-labelled captions</h3><p><span class="placeholder-label">Placeholder</span> Who labelled the captions, the labelling guide, and how disagreements were handled.</p></article>
-      <article><h3>Label checks</h3><p><span class="placeholder-label">Placeholder</span> How the labels were validated and checked for agreement.</p></article>
-      <article><h3>The language method</h3><p><span class="placeholder-label">Placeholder</span> A plain-language explanation of the NLP approach and its purpose.</p></article>
-      <article><h3>Limits of the data</h3><p><span class="placeholder-label">Placeholder</span> Sampling limits, uncertainty, and what this analysis cannot establish.</p></article>
-    </div>
-  </section>
-
+  <!-- ===================================================== team -->
   <section class="story-section team-section" id="team" aria-labelledby="team-title">
     <div class="section-heading">
       <p class="eyebrow">The people at the table</p>
@@ -258,8 +422,8 @@ css:
       {% endfor %}
     </div>
   </section>
-
-  <div class="mock-banner mock-banner-bottom" id="bottom-mock-banner" role="note" hidden>MOCK DATA: not our results</div>
 </main>
 
-<script defer src="{{ '/assets/js/casino.js' | relative_url }}"></script>
+<script type="application/json" id="rounds-data">{{ site.data.rounds | jsonify }}</script>
+<script>window.PANDADNAP_BASE = "{{ '/' | relative_url }}";</script>
+<script defer src="{{ '/assets/js/game.js' | relative_url }}"></script>

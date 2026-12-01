@@ -1,0 +1,24 @@
+{% comment %}
+  Usage: {% include story-figure.html id="fig5" %}
+  Renders the Plotly iframe when `src` is set in _data/figures.yml,
+  otherwise a placeholder that shows the figure's specification.
+{% endcomment %}
+{% assign fig = site.data.figures[include.id] %}
+<figure class="story-figure{% unless fig.src %} is-pending{% endunless %}" id="{{ include.id }}">
+  <figcaption>
+    <span class="figure-number">Figure {{ fig.number }}</span>
+    <span class="figure-title">{{ fig.title }}</span>
+  </figcaption>
+  {% if fig.src %}
+    <iframe class="figure-frame" src="{{ '/assets/plots/' | append: fig.src | relative_url }}" title="Figure {{ fig.number }}: {{ fig.title }}" loading="lazy" style="height: {{ fig.height | default: 420 }}px"></iframe>
+  {% else %}
+    <div class="figure-placeholder" role="img" aria-label="Figure {{ fig.number }} not ready yet" style="min-height: {{ fig.height | default: 420 | times: 0.6 | round }}px">
+      <span class="placeholder-label">Figure in progress · {{ fig.owner }}</span>
+      <dl>
+        <div><dt>Data</dt><dd>{{ fig.input }}</dd></div>
+        <div><dt>Axes</dt><dd>{{ fig.axes }}</dd></div>
+      </dl>
+    </div>
+  {% endif %}
+  <p class="figure-message">{{ fig.message }}</p>
+</figure>

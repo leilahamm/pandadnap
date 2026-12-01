@@ -1,0 +1,165 @@
+# One entry per figure of the data story.
+# `src` is the Plotly HTML file in assets/plots/ written by src/story/export.py
+# (fig.write_html(..., include_plotlyjs="cdn")). Leave it empty while the figure
+# is not ready: the page then shows the specification below as a placeholder.
+# `owner` is who builds it (see the plan); `height` is the iframe height in px.
+
+fig1:
+  number: 1
+  title: "How far each caption lands from its contest"
+  input: "z_score of the 2.17 M captions, and the #1 of each contest"
+  axes: "x: z within the contest (σ) · y: share of captions, log scale"
+  message: "A hump below 0 and a long tail; the median winner sits at 6.2σ."
+  owner: "Fabio"
+  src:
+  height: 460
+
+fig2:
+  number: 2
+  title: "Votes depend on rank"
+  input: "votes, rank_pct"
+  axes: "bars · y: top 5 %, top 10 %, bottom half · x: median votes"
+  message: "335 / 220 / 60: the contest mostly shows good captions, hence the 20-vote filter."
+  owner: "Fabio"
+  src:
+  height: 320
+
+fig3:
+  number: 3
+  title: "Which cartoon does this caption describe?"
+  input: "embedding of “Tell me about your childhood very quickly.” and of the 240 scenes"
+  axes: "x: cartoons ranked from most to least similar (1 → 240) · y: cosine similarity · cartoon 515 in orange, threshold τ_R marked"
+  message: "Is its own cartoon near the top? Before and after adding the entity “Patient”."
+  owner: "Matteo"
+  src:
+  height: 420
+
+fig4:
+  number: 4
+  title: "Humans vs. machine"
+  input: "100–150 hand-labelled captions and the survey"
+  axes: "3×3 matrix · rows: pipeline · columns: humans · % per row · κ alongside"
+  message: "A strong diagonal, and the errors stated honestly."
+  owner: "Verter"
+  src:
+  height: 420
+
+fig5:
+  number: 5
+  title: "Who sits at the top of the ranking?"
+  input: "label, rank_pct (226 contests)"
+  axes: "100 % stacked area · x: rank bracket (top 1 %, 1–5, 5–10, 10–25, 25–50, 50–100 %) · y: share (%)"
+  message: "Does the orange band widen towards the top? Lift annotated."
+  owner: "Matteo"
+  src:
+  height: 440
+
+fig6:
+  number: 6
+  title: "Mean z by category"
+  input: "z, label"
+  axes: "y: category · x: mean z (σ) with 95 % CI · line at 0"
+  message: "The average gap and its uncertainty."
+  owner: "Matteo"
+  src:
+  height: 300
+
+fig7:
+  number: 7
+  title: "The duel inside each cartoon"
+  input: "per contest: median z of implicit − median z of explicit"
+  axes: "x: difference in median z · y: number of cartoons · line at 0"
+  message: "“Implicit wins in X % of cartoons.”"
+  owner: "Matteo"
+  src:
+  height: 360
+
+fig8:
+  number: 8
+  title: "The map of ideas"
+  input: "caption embeddings of one contest, reduced to 2D with UMAP; clusters from HDBSCAN"
+  axes: "UMAP 1 and 2 without ticks (only distances matter) · colour: z (data contest) or cluster (515)"
+  message: "The “therapist” cluster, the “back on track” cluster, and the isolated points. Hover for text and score; click a cluster for its 5 best captions."
+  owner: "Leila"
+  src:
+  height: 560
+
+fig9:
+  number: 9
+  title: "Score by originality decile"
+  input: "percentile of O within the contest, z"
+  axes: "x: decile (1 = common → 10 = isolated) · y: mean z with CI band"
+  message: "A sweet spot, then off-topic?"
+  owner: "Leila"
+  src:
+  height: 380
+
+fig10:
+  number: 10
+  title: "Implicit × original"
+  input: "label, high originality (top 30 %) or not, z; regression with contest fixed effects"
+  axes: "2×2 heatmap (mean z, n) + forest plot of β₁, β₂, β₃ · x: effect on z (σ)"
+  message: "Is originality a lever distinct from implicitness?"
+  owner: "Leila"
+  src:
+  height: 420
+
+fig11:
+  number: 11
+  title: "Standard deviation follows the mean"
+  input: "mean, standard deviation of votes"
+  axes: "hexbin · x: mean rating (1–3) · y: SD of votes · ρ = 0.96"
+  message: "Raw standard deviation does not measure polarisation."
+  owner: "To assign"
+  src:
+  height: 400
+
+fig12:
+  number: 12
+  title: "The vote triangle"
+  input: "shares of not_funny, somewhat_funny, funny (sample of 5,000)"
+  axes: "ternary plot zoomed on the “not funny” corner · dashed lines of equal mean · colour: category"
+  message: "On one line: consensual on one side, divisive on the other."
+  owner: "To assign"
+  src:
+  height: 480
+
+fig13:
+  number: 13
+  title: "Risk and return"
+  input: "one point per strategy (4, or 9 = category × originality tercile)"
+  axes: "x: risk (median P, or IQR of z: pick one) · y: mean z · size: P(top 1 %)"
+  message: "The answer in a single picture."
+  owner: "To assign"
+  src:
+  height: 440
+
+fig14:
+  number: 14
+  title: "The payout table"
+  input: "share in the top 1 % and in the bottom half, by category"
+  axes: "grouped bars · y: probability (%) · reference lines at 1 % and 50 %"
+  message: "Above both lines = truly risky and rewarding."
+  owner: "To assign"
+  src:
+  height: 380
+
+fig15:
+  number: 15
+  title: "How divisive are the winners?"
+  input: "P of the #1 captions and of ranks 2–50"
+  axes: "box plot and points · y: P (above 0 = more divisive than its mean predicts) · line at 0"
+  message: "Do winners divide the room or bring it together?"
+  owner: "To assign"
+  src:
+  height: 380
+
+fig16:
+  number: 16
+  title: "Robustness to the vote filter"
+  input: "results of figures 6 and 13 with a 0-, 10- and 20-vote filter"
+  axes: "small multiples, side by side"
+  message: "Do the conclusions survive a different filter?"
+  owner: "Fabio"
+  src:
+  height: 340

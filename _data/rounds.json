@@ -1,0 +1,31 @@
+{
+  "_comment": "Chapter 0 game. One round = one cartoon and four captions. category: explicit | implicit | general. original: true when O is in the top 10 % of the contest. mean: average rating (1-3). Captions with mock: true are placeholders until the pipeline has run. payouts: tokens won per rank of the picked caption among the four (best first), as a multiple of the wager.",
+  "wager": 10,
+  "payouts": [2, 1, -1, -1],
+  "rounds": [
+    {
+      "contest": 515,
+      "image": "/assets/img/cartoons/515.jpg",
+      "alt": "Two men covered in casts and bandages sit in armchairs on railway tracks while a train approaches; one of them takes notes.",
+      "note": "Illustration cartoon: only 5 votes per caption (median), so it is excluded from the statistics.",
+      "captions": [
+        { "text": "Tell me about your childhood very quickly.", "category": "implicit", "original": false, "mean": 2.00, "votes": 27, "rank": 1, "mock": false },
+        { "text": "Sign my cast for good luck.", "category": "explicit", "original": false, "mean": 1.71, "votes": 14, "rank": 27, "mock": false },
+        { "text": "[MOCK] General caption: lowest R among captions rated above 1.5.", "category": "general", "original": false, "mean": 1.55, "votes": null, "rank": null, "mock": true },
+        { "text": "[MOCK] Original caption: highest O in the top 10 %.", "category": "implicit", "original": true, "mean": 1.62, "votes": null, "rank": null, "mock": true }
+      ]
+    },
+    {
+      "contest": null,
+      "image": null,
+      "alt": "",
+      "note": "The “data” contest is chosen once the pipeline has run (metadata, ≥ 80 median votes, ≥ 4,000 captions, implicit #1).",
+      "captions": [
+        { "text": "[MOCK] The #1 caption of the data contest (implicit).", "category": "implicit", "original": false, "mean": 2.10, "votes": null, "rank": 1, "mock": true },
+        { "text": "[MOCK] The best explicit caption of the top 50.", "category": "explicit", "original": false, "mean": 1.85, "votes": null, "rank": null, "mock": true },
+        { "text": "[MOCK] A general caption rated above 1.5.", "category": "general", "original": false, "mean": 1.58, "votes": null, "rank": null, "mock": true },
+        { "text": "[MOCK] The most original caption of the top 10 %.", "category": "explicit", "original": true, "mean": 1.70, "votes": null, "rank": null, "mock": true }
+      ]
+    }
+  ]
+}
