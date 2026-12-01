@@ -5,16 +5,17 @@ subtitle: A data story about captions and chance.
 head-extra:
   - casino-favicon.html
 ext-css:
-  - https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap
+  - https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Limelight&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap
 css:
   - "/assets/css/casino.css"
 ---
 
 <main class="casino-page">
   <section class="casino-hero" id="entrance" aria-labelledby="hero-title">
-    <img class="hero-emblem" src="{{ '/assets/img/pandadnap.jpg' | relative_url }}" alt="PANDADNAP emblem" width="120" height="120">
-    <p class="eyebrow">A night at the caption casino</p>
-    <h1 id="hero-title">Place Your<br>Bets</h1>
+    <div class="marquee">
+      <p class="eyebrow">A night at the caption casino</p>
+      <h1 id="hero-title">Place Your<br>Bets</h1>
+    </div>
     <p class="hero-intro">Every caption sent to the New Yorker Cartoon Caption Contest is a bet on what will make strangers laugh. Is subtle humour <em>high risk, high reward</em>? Play along, wager on each result, and see what the crowd paid for.</p>
     <a class="button button-primary" href="#play">Take a seat</a>
     <p class="play-money-note">You start with 100 play tokens. They have no monetary value.</p>
@@ -96,7 +97,7 @@ css:
   </section>
 
   <!-- ===================================================== 1 -->
-  <section class="story-section" id="house-rules" aria-labelledby="rules-title">
+  <section class="story-section is-dark" id="house-rules" aria-labelledby="rules-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 1</p>
       <h2 id="rules-title">House rules</h2>
@@ -221,7 +222,7 @@ css:
   </section>
 
   <!-- ===================================================== 3 -->
-  <section class="story-section" id="subtle-bet" aria-labelledby="subtle-title">
+  <section class="story-section is-dark" id="subtle-bet" aria-labelledby="subtle-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 3 · Research question 1</p>
       <h2 id="subtle-title">The subtle bet</h2>
@@ -283,7 +284,7 @@ css:
   </section>
 
   <!-- ===================================================== 5 -->
-  <section class="story-section" id="variance" aria-labelledby="variance-title">
+  <section class="story-section is-dark" id="variance" aria-labelledby="variance-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 5 · Research question 3</p>
       <h2 id="variance-title">The variance</h2>
@@ -338,7 +339,7 @@ css:
   </section>
 
   <!-- ===================================================== 7 -->
-  <section class="story-section" id="advice" aria-labelledby="advice-title">
+  <section class="story-section is-dark" id="advice" aria-labelledby="advice-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 7</p>
       <h2 id="advice-title">The dealer's advice</h2>
