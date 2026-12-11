@@ -36,23 +36,17 @@ fig2:
   height: 380
 
 fig3:
-  number: 3
-  title: "Which cartoon does this caption describe?"
-  input: "embedding of “Tell me about your childhood very quickly.” and of the 240 scenes"
-  axes: "x: cartoons ranked from most to least similar (1 → 240) · y: cosine similarity · cartoon 515 in orange, threshold τ_R marked"
-  message: "Is its own cartoon near the top? Before and after adding the entity “Patient”."
-  owner: "Matteo"
-  src:
-  height: 420
+  number: "3b"
+  title: "What R measures"
+  json: f7.json
+  message: "The implicit caption puts its own cartoon near the top without sharing its words; the general one leaves it in the crowd."
+  height: 640
 
 fig4:
   number: 4
-  title: "Humans vs. machine"
-  input: "100–150 hand-labelled captions and the survey"
-  axes: "3×3 matrix · rows: pipeline · columns: humans · % per row · κ alongside"
-  message: "A strong diagonal, and the errors stated honestly."
-  owner: "Verter"
-  src:
+  title: "The machine against our hand labels"
+  json: f8.json
+  message: "Explicit captions are well recognised; many implicit ones end up labelled general."
   height: 420
 
 fig5:

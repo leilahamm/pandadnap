@@ -791,6 +791,12 @@ footer .footer-links .fa-stack-2x {
 .verbatim {
   white-space: pre-wrap; /* keep the caption exactly as submitted */
 }
+/* A caption quoted inside a sentence: same look as the example captions (.tree-example blockquote) */
+.inline-caption {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
 /* A figure with its cartoon: side by side, stacked on phones (see responsive) */
 .figure-with-cartoon {
   display: grid;
@@ -1151,58 +1157,93 @@ footer .footer-links .fa-stack-2x {
   padding-top: 0.6rem;
 }
 
-.dealer-note {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  max-width: 44rem;
-  margin: 0 auto 2rem;
-  border: 1px solid var(--brass);
-  border-radius: 999px;
-  padding: 0.6rem 1.4rem 0.6rem 0.6rem;
-  background: var(--black);
+/* Chapter 2: the three kinds, beside the cartoon */
+.kinds > p {
+  margin: 0 0 0.8rem;
+  font-weight: 600;
 }
-.dealer-note img {
-  flex: 0 0 auto;
-  border-radius: 50%;
-  padding: 0.25rem;
-  background: var(--ivory);
-}
-.dealer-note p {
+.kinds-list {
+  display: grid;
+  gap: 0.7rem;
   margin: 0;
-  font-size: 0.9rem;
 }
-.dealer-note strong {
+.kinds-list dt {
   color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+.kinds-list dd {
+  margin: 0.1rem 0 0 1.45rem;
+}
+.kinds-list .cat-dot.cat-explicit {
+  color: var(--ivory); /* the black spade would vanish on the dark page */
 }
 
-.walkthrough {
-  display: grid;
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: hand;
+/* Chapter 2 decision tree (figure 3a) */
+.tree-figure {
+  margin: 2.4rem 0;
 }
-.walkthrough li {
-  position: relative;
-  border-left: 3px solid var(--brass);
-  border-radius: 0 10px 10px 0;
-  padding: 0.9rem 1.1rem 0.9rem 3.2rem;
-  background: rgba(0, 0, 0, 0.22);
-  counter-increment: hand;
+.tree-figure > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 1.1rem;
 }
-.walkthrough li::before {
-  position: absolute;
-  top: 0.95rem;
-  left: 0.95rem;
+.tree-figure > figcaption .figure-title {
   color: var(--gold);
-  content: counter(hand);
-  font-family: var(--display);
-  font-size: 1.4rem;
-  line-height: 1;
 }
-.walkthrough blockquote,
+.tree-figure > figcaption .figure-number {
+  color: var(--bulb); /* red would be unreadable on the felt */
+}
+.tree-else {
+  color: var(--muted-ink);
+  font-size: 0.82rem;
+}
+.tree-example {
+  margin-top: 0.9rem;
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.05);
+}
+.tree-example blockquote {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-style: italic;
+}
+.tree-step .tree-example p {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+}
+.tree-scores {
+  font-family: var(--mono);
+}
+.tree-labels .cat-tag {
+  margin: 0.15rem 0;
+}
+
+/* Small tables in under-hood boxes (chapter 2) */
+.hood-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.hood-table thead th {
+  color: var(--red);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hood-table .num,
+.hood-table thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .duel-side blockquote {
   margin: 0 0 0.35rem;
   border: 0;
@@ -1210,14 +1251,6 @@ footer .footer-links .fa-stack-2x {
   font-family: var(--serif);
   font-size: 1.15rem;
   font-style: italic;
-}
-.walkthrough p {
-  margin: 0;
-  color: var(--muted-felt);
-  font-size: 0.9rem;
-}
-.walkthrough .cat-tag {
-  margin-right: 0.35rem;
 }
 
 /* ------------------------------------------------------ under the hood */
@@ -1588,9 +1621,6 @@ footer .footer-links .fa-stack-2x {
   }
   .bet-skip {
     margin-left: 0;
-  }
-  .dealer-note {
-    border-radius: 14px;
   }
   .bankroll-hud {
     right: 0.6rem;

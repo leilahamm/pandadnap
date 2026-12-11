@@ -204,73 +204,127 @@ plotly: true
   </section>
 
   <!-- ===================================================== 2 -->
+  {% assign ch2 = site.data.ch2_numbers %}
+  {% assign ch2_ex = ch2.example_contest %}
+  {% assign ch2_th = ch2.thresholds %}
+  {% assign ch2_R_pct = ch2_th.R | times: 100 %}
+  {% assign ch2_others = ch2.contests_with_description | minus: 1 %}
+  {% assign ch2_leaves = ch2.f6.leaves %}
+  {% assign ch2_cal = ch2.calibration %}
+  {% assign ch2_hum = ch2.human_agreement %}
+  {% assign ch2_m = ch2.f8.matrix_rows_nlp_columns_human %}
+  {% assign ch2_impl_total = ch2_m[0][1] | plus: ch2_m[1][1] | plus: ch2_m[2][1] %}
+  {% assign ch2_impl_as_general = ch2_m[2][1] %}
+  {% assign ch2_miss = ch2.machine_miss %}
   <section class="story-section" id="three-ways" aria-labelledby="ways-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 2</p>
       <h2 id="ways-title">Three ways to bet</h2>
-      <p>We can measure subtlety, but only after fixing our detector, which first missed the best joke of cartoon 515.</p>
+      <p>We sort every joke into three kinds. The machine that does it agrees with us almost as often as we agree with each other.</p>
     </div>
 
-    <ol class="decision-tree" aria-label="How a caption is classified">
-      <li class="tree-step">
-        <span class="step-number">01</span>
-        <h3>Does it name the scene?</h3>
-        <p>Each caption word is compared with each word of the cartoon's descriptions (embeddings, so “locomotive” matches “train”).</p>
-        <p class="tree-out"><span class="cat-dot cat-explicit" aria-hidden="true"></span>Yes → <strong>explicit</strong></p>
-      </li>
-      <li class="tree-step">
-        <span class="step-number">02</span>
-        <h3>Is it still about this cartoon?</h3>
-        <p>The whole caption is compared with the 240 cartoons. Where does its own cartoon rank?</p>
-        <p class="tree-out"><span class="cat-dot cat-implicit" aria-hidden="true"></span>Near the top → <strong>implicit</strong></p>
-      </li>
-      <li class="tree-step">
-        <span class="step-number">03</span>
-        <h3>Otherwise</h3>
-        <p>The caption could fit almost any cartoon.</p>
-        <p class="tree-out"><span class="cat-dot cat-general" aria-hidden="true"></span>→ <strong>general</strong></p>
-      </li>
-    </ol>
+    <div class="figure-with-cartoon">
+      <figure class="cartoon-card">
+        <img src="{{ '/assets/img/' | append: ch2_ex.contest_id | append: '.jpg' | relative_url }}" alt="Cartoon of contest {{ ch2_ex.contest_id }}: two shaggy sheepdogs stand behind a flock of sheep in a field." width="2560" height="1798" loading="lazy">
+        <figcaption>Contest {{ ch2_ex.contest_id }}, our example for this chapter ({% include number.html value=ch2_ex.n_captions_kept %} captions)</figcaption>
+      </figure>
+      <div class="kinds">
+        <p>We sort every caption into three kinds:</p>
+        <dl class="kinds-list">
+          <div><dt><span class="cat-dot cat-explicit" aria-hidden="true"></span>Explicit</dt><dd>names what is visible in the cartoon.</dd></div>
+          <div><dt><span class="cat-dot cat-implicit" aria-hidden="true"></span>Implicit</dt><dd>is about this cartoon in meaning, without naming the scene.</dd></div>
+          <div><dt><span class="cat-dot cat-general" aria-hidden="true"></span>General</dt><dd>could fit almost any cartoon.</dd></div>
+        </dl>
+      </div>
+    </div>
 
-    <aside class="dealer-note">
-      <img src="{{ '/assets/icons/nap-explain.svg' | relative_url }}" alt="" width="48" height="48">
-      <p><strong>Dealer's note.</strong> Both thresholds are tuned on 100–150 captions we labelled by hand, then checked against a survey of other people.</p>
-    </aside>
+    <div class="story-text">
+      <p>To know what a cartoon shows, we need a written description of it. Only {% include number.html value=ch2.contests_with_description %} contests have one ({% include number.html value=ch2.contests_without_description %} don't), so only they can be labelled. {{ ch2.why_240_to_222 | escape }} That leaves <strong>{% include number.html value=ch2.contests_with_humour_type %}</strong> contests with a kind of humour for every caption.</p>
+    </div>
 
-    <h3 class="subheading">Cartoon 515, caption by caption</h3>
-    <ol class="walkthrough">
-      <li>
-        <blockquote>Tell me about your childhood very quickly.</blockquote>
-        <p>tell, childhood, quickly: no scene word, so not explicit. The sentence-level test decides, and no description mentions therapy. If its rank R falls below the threshold, the best joke would be called “general”. Adding the entity <em>Patient</em> to the scene text is the fix we test in figure 3.</p>
-      </li>
-      <li>
-        <blockquote>I'm having second thoughts about this train phobia therapy.</blockquote>
-        <p><span class="cat-tag cat-explicit">explicit</span> “train” is in the scene. The best explicit caption, rank 26: it also talks about therapy, but names the train.</p>
-      </li>
-      <li>
-        <blockquote>This isn't what I meant when I said we need to get our lives back on track.</blockquote>
-        <p><span class="cat-tag cat-explicit">explicit</span> “track” is in the scene, yet the joke is a pun. Sharing a word does not mean describing the scene: a limit we accept.</p>
-      </li>
-      <li>
-        <blockquote>Waiting for Godot takes on new meaning on New York's subway tracks.</blockquote>
-        <p><span class="cat-tag cat-explicit">explicit</span> “subway”, “tracks”, plus a cultural reference (Beckett).</p>
-      </li>
-      <li>
-        <blockquote>Sign my cast for good luck.</blockquote>
-        <p><span class="cat-tag cat-explicit">explicit</span> “cast”. Simple and unrelated to the strange element: the typical safe bet.</p>
-      </li>
-    </ol>
+    <figure class="tree-figure" aria-labelledby="tree-title">
+      <figcaption>
+        <span class="figure-number">Figure 3a</span>
+        <span class="figure-title" id="tree-title">How a caption is sorted</span>
+      </figcaption>
+      <ol class="decision-tree">
+        <li class="tree-step">
+          <span class="step-number">01</span>
+          <h3>Does the caption use the scene's own words?</h3>
+          <p>E: the closest match between a word of the caption and a word of the cartoon's description.</p>
+          <p class="tree-out"><span class="cat-dot cat-explicit" aria-hidden="true"></span>E ≥ {% include number.html value=ch2_th.E decimals=2 %} → <strong>explicit</strong><br><span class="tree-else">otherwise, step 2</span></p>
+          {% assign leaf = ch2_leaves.explicit %}
+          <div class="tree-example">
+            <blockquote>“{{ leaf.caption | escape }}”</blockquote>
+            <p class="tree-scores">E = {% include number.html value=leaf.E decimals=2 %} · R = {% include number.html value=leaf.R decimals=2 %}{% unless leaf.R_used_by_the_pipeline %} (not needed: E decides){% endunless %}</p>
+            <p class="tree-labels">Our label <span class="cat-tag cat-{{ leaf.hand_label }}">{{ leaf.hand_label }}</span> · the machine's <span class="cat-tag cat-{{ leaf.nlp_label }}">{{ leaf.nlp_label }}</span></p>
+          </div>
+        </li>
+        <li class="tree-step">
+          <span class="step-number">02</span>
+          <h3>Does it still point to <em>this</em> cartoon more than to the others?</h3>
+          <p>R: the share of the other {% include number.html value=ch2_others %} cartoons that are less similar to the caption than its own.</p>
+          <p class="tree-out"><span class="cat-dot cat-implicit" aria-hidden="true"></span>R ≥ {% include number.html value=ch2_th.R decimals=2 %} → <strong>implicit</strong><br><span class="tree-else">otherwise, step 3</span></p>
+          {% assign leaf = ch2_leaves.implicit %}
+          <div class="tree-example">
+            <blockquote>“{{ leaf.caption | escape }}”</blockquote>
+            <p class="tree-scores">E = {% include number.html value=leaf.E decimals=2 %} · R = {% include number.html value=leaf.R decimals=2 %}</p>
+            <p class="tree-labels">Our label <span class="cat-tag cat-{{ leaf.hand_label }}">{{ leaf.hand_label }}</span> · the machine's <span class="cat-tag cat-{{ leaf.nlp_label }}">{{ leaf.nlp_label }}</span></p>
+          </div>
+        </li>
+        <li class="tree-step">
+          <span class="step-number">03</span>
+          <h3>Otherwise</h3>
+          <p>The caption could fit almost any cartoon.</p>
+          <p class="tree-out"><span class="cat-dot cat-general" aria-hidden="true"></span>→ <strong>general</strong></p>
+          {% assign leaf = ch2_leaves.general %}
+          <div class="tree-example">
+            <blockquote>“{{ leaf.caption | escape }}”</blockquote>
+            <p class="tree-scores">E = {% include number.html value=leaf.E decimals=2 %} · R = {% include number.html value=leaf.R decimals=2 %}</p>
+            <p class="tree-labels">Our label <span class="cat-tag cat-{{ leaf.hand_label }}">{{ leaf.hand_label }}</span> · the machine's <span class="cat-tag cat-{{ leaf.nlp_label }}">{{ leaf.nlp_label }}</span></p>
+          </div>
+        </li>
+      </ol>
+    </figure>
 
-    <div class="figure-row">
-      {% include story-figure.html id="fig3" %}
-      {% include story-figure.html id="fig4" %}
+    <div class="story-text">
+      <p>Step 2 is the subtle one. For a caption, we measure how close it is to the description of each of the {% include number.html value=ch2.contests_with_description %} cartoons, and line them up from closest to farthest. The implicit caption above puts cartoon {{ ch2_ex.contest_id }} near the top (R = {% include number.html value=ch2_leaves.implicit.R decimals=2 %}) without sharing its words (E = {% include number.html value=ch2_leaves.implicit.E decimals=2 %}, under {% include number.html value=ch2_th.E decimals=2 %}). The general caption leaves it in the crowd (R = {% include number.html value=ch2_leaves.general.R decimals=2 %}, under {% include number.html value=ch2_th.R decimals=2 %}).</p>
+    </div>
+    {% include story-figure.html id="fig3" %}
+
+    <div class="story-text">
+      <p>Does the machine sort like we do? We tuned its thresholds on {{ ch2_cal.calibration_contests | size }} contests we labelled by hand, and kept {{ ch2_cal.held_out_contests | size }} others aside: it never saw them while being tuned. Contest {{ ch2_ex.contest_id }} is one of them.</p>
+      {% assign ch2_agree = ch2.f8.agreement | times: 100 %}
+      {% assign ch2_hum_agree = ch2_hum.raw_agreement | times: 100 %}
+      {% assign ch2_ties_pct = ch2_hum.ties_share | times: 100 %}
+      <p>On the {% include number.html value=ch2.f8.n %} hand-labelled captions of these contests, the machine gives our label <strong>{% include number.html value=ch2_agree %}&nbsp;%</strong> of the time. That is close to how often two of us agree with each other: our two most active labellers, on the {% include number.html value=ch2_hum.n_shared %} captions they both labelled, agree {% include number.html value=ch2_hum_agree %}&nbsp;% of the time (Cohen's κ = {% include number.html value=ch2_hum.kappa decimals=2 %}). Some jokes we could not sort at all: on {% include number.html value=ch2_hum.ties %} of our {% include number.html value=ch2_hum.labelled_captions %} captions ({% include number.html value=ch2_ties_pct %}&nbsp;%), our votes were tied.</p>
+      <p>In contest {{ ch2_ex.contest_id }}, we labelled {% include number.html value=ch2_ex.n_hand_labelled %} captions: {% include number.html value=ch2_ex.n_decided %} got a clear label ({% include number.html value=ch2_ex.n_ties %} ties), and the machine matched {% include number.html value=ch2_ex.n_nlp_same_as_hand %} of those {% include number.html value=ch2_ex.n_decided %}.</p>
+    </div>
+    {% include story-figure.html id="fig4" %}
+
+    {% assign ch2_impl_recall = ch2.f8.recall.implicit | times: 100 %}
+    <div class="story-text">
+      <p>The weak spot is implicit humour. Of the {% include number.html value=ch2_impl_total %} held-out captions we called implicit, the machine recognises only <strong>{% include number.html value=ch2_impl_recall %}&nbsp;%</strong>, and labels {% include number.html value=ch2_impl_as_general %} of them general. In contest {{ ch2_miss.contest_id }}, we read <span class="inline-caption">“{{ ch2_miss.caption | escape }}”</span> as {{ ch2_miss.hand_label }}. The machine finds no scene word in it (E = {% include number.html value=ch2_miss.E decimals=2 %}), and the sentence points to its own cartoon less than to many others (R = {% include number.html value=ch2_miss.R decimals=2 %}), so it says {{ ch2_miss.nlp_label }}. The subtext a reader gets is out of its reach.</p>
     </div>
 
     <details class="under-hood">
       <summary>Under the hood: E and R</summary>
-      <p><strong>E (word level).</strong> Cosine similarity between each content word of the caption and each word of the scene descriptions; explicit if the maximum is above τ<sub>E</sub>.</p>
-      <p><strong>R (sentence level).</strong> Cosine similarity between the caption embedding and the metadata embedding of each of the 240 cartoons; R is the rank of its own cartoon. Implicit if R ≤ τ<sub>R</sub>, general otherwise.</p>
-      <p>Agreement with human labels is reported as Cohen's κ.</p>
+      <p><strong>E (word level).</strong> For every pair of a caption word and a word of the cartoon's description, we compare their word vectors ({{ ch2.models.words }}). Each match is weighted so that words common to many cartoons' descriptions count less. E is the strongest of these matches. A caption is explicit if E ≥ {% include number.html value=ch2_th.E decimals=2 %}.</p>
+      <p><strong>R (sentence level).</strong> We compare the whole caption with the description of each cartoon, as sentence vectors ({{ ch2.models.sentences }}). R is the share of the other {% include number.html value=ch2_others %} cartoons that are less similar to the caption than its own cartoon. A caption that is not explicit is implicit if R ≥ {% include number.html value=ch2_th.R decimals=2 %}, general otherwise.</p>
+      <p><strong>Choosing the thresholds.</strong> We labelled {% include number.html value=ch2.hand_labels.captions_labelled %} captions from {{ ch2_cal.labelled_contests | size }} contests by hand ({% include number.html value=ch2_hum.n_labellers %} labellers). The thresholds were chosen on {{ ch2_cal.calibration_contests | size }} calibration contests; for R, with a {% include number.html value=ch2_cal.implicitness_step.folds %}-fold cross-validation grouped by contest, on implicit and general captions only. The {{ ch2_cal.held_out_contests | size }} held-out contests ({{ ch2_cal.held_out_contests | join: ", " }}) were only used to test them:</p>
+      <div class="funnel-scroll">
+        <table class="hood-table">
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Threshold</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Captions</th></tr>
+          </thead>
+          <tbody>
+            {% assign st = ch2_cal.explicitness_step %}
+            <tr><th scope="row">Explicit (E)</th><td class="num">{% include number.html value=st.chosen.threshold decimals=2 %}</td>{% assign v = st.held_out_result.precision | times: 100 %}<td class="num">{% include number.html value=v %}&nbsp;%</td>{% assign v = st.held_out_result.recall | times: 100 %}<td class="num">{% include number.html value=v %}&nbsp;%</td><td class="num">{% include number.html value=st.held_out_result.scored %}</td></tr>
+            {% assign st = ch2_cal.implicitness_step %}
+            <tr><th scope="row">Implicit (R)</th><td class="num">{% include number.html value=st.chosen.threshold decimals=2 %}</td>{% assign v = st.held_out_result.precision | times: 100 %}<td class="num">{% include number.html value=v %}&nbsp;%</td>{% assign v = st.held_out_result.recall | times: 100 %}<td class="num">{% include number.html value=v %}&nbsp;%</td><td class="num">{% include number.html value=st.held_out_result.scored %}</td></tr>
+          </tbody>
+        </table>
+      </div>
     </details>
   </section>
 

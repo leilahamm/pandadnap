@@ -79,9 +79,25 @@
      layout: merged last into the layout;
      trace(t): returns a patch merged into each trace (e.g. its colours);
      narrowText(s): rewrites an annotation on phones (default: first line only). */
+  const noGrid = { showgrid: false, showline: false, ticks: "" };
   const FIGURE_OVERRIDES = {
     "f3.json": { layout: { xaxis: { tickangle: 0 } } },
     "f4b.json": { layout: { bargap: 0.02 } },
+    "f7.json": {
+      trace: function (t) {
+        return t.legendgroup === "own"
+          ? { marker: { color: C.red }, textfont: { color: C.red } }
+          : { marker: { color: C.grey, opacity: 0.75 } };
+      },
+      narrowText: function (s) { return s.replace(" (R =", "<br>(R ="); },
+      layout: { margin: { t: 40 }, legend: { y: -0.13, yanchor: "top" } },
+    },
+    "f8.json": {
+      trace: function () {
+        return { colorscale: [[0, C.card], [1, C.felt]], showscale: false, xgap: 3, ygap: 3 };
+      },
+      layout: { xaxis: noGrid, yaxis: noGrid },
+    },
   };
 
   const CONFIG = { responsive: true, displayModeBar: false };

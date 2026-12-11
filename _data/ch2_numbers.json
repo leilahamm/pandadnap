@@ -1,0 +1,277 @@
+{
+  "example_contest": {
+    "contest_id": 750,
+    "n_captions_kept": 7216,
+    "n_hand_labelled": 20,
+    "n_decided": 17,
+    "n_ties": 3,
+    "held_out": true,
+    "n_nlp_same_as_hand": 10
+  },
+  "contests_with_description": 240,
+  "contests_without_description": 144,
+  "contests_with_humour_type": 222,
+  "why_240_to_222": "Of the 240 contests with a description, 14 are removed by the vote filters (median under 20 votes per caption) and 4 are contests excluded by the TA (591, 592, 599, 600).",
+  "hand_labels": {
+    "captions_labelled": 382,
+    "captions_decided": 304,
+    "ties": 78,
+    "counts": {
+      "explicit": 107,
+      "implicit": 147,
+      "general": 50
+    },
+    "share_of_decided": {
+      "explicit": 0.3519736842105263,
+      "implicit": 0.48355263157894735,
+      "general": 0.16447368421052633
+    }
+  },
+  "thresholds": {
+    "E": 0.48,
+    "E_top_k": 1,
+    "E_idf_weights": true,
+    "R": 0.8
+  },
+  "definitions": {
+    "E": "E is the highest value, over all pairs of a caption word and a description word (lemmas, spaCy en_core_web_lg vectors), of their cosine similarity multiplied by the IDF weight of the description word (top_k = 1).",
+    "R": "R is the share of the other 239 cartoons whose description is less similar to the caption than its own cartoon's description (sentence vectors, all-MiniLM-L6-v2, cosine similarity)."
+  },
+  "models": {
+    "words": "spaCy en_core_web_lg",
+    "sentences": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "calibration": {
+    "labelled_contests": [
+      533,
+      541,
+      562,
+      565,
+      571,
+      575,
+      607,
+      628,
+      643,
+      649,
+      669,
+      688,
+      694,
+      702,
+      710,
+      724,
+      740,
+      750,
+      756,
+      758
+    ],
+    "calibration_contests": [
+      533,
+      562,
+      565,
+      571,
+      575,
+      607,
+      649,
+      669,
+      702,
+      710,
+      724,
+      740,
+      756,
+      758
+    ],
+    "held_out_contests": [
+      541,
+      628,
+      643,
+      688,
+      694,
+      750
+    ],
+    "explicitness_step": {
+      "notebook": "src/nlp/lexical_emb/lexical_embeddings.ipynb",
+      "grid": {
+        "top_k": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "threshold": [
+          0.45,
+          0.48,
+          0.5,
+          0.6,
+          0.65,
+          0.67,
+          0.7
+        ],
+        "idf_weights": [
+          false,
+          true
+        ]
+      },
+      "selection": "pooled over the hand-labelled captions of the 14 calibration contests",
+      "chosen": {
+        "top_k": 1,
+        "threshold": 0.48,
+        "idf_weights": true
+      },
+      "held_out_result": {
+        "precision": 0.703,
+        "recall": 0.765,
+        "scored": 97
+      }
+    },
+    "implicitness_step": {
+      "notebook": "src/nlp/sentence_emb/sentence_embeddings.ipynb",
+      "grid": {
+        "threshold": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.88,
+          0.9,
+          0.92,
+          0.95
+        ]
+      },
+      "selection": "pooled over the 14 calibration contests and 7-fold cross-validation grouped by contest on the same 14 contests (implicit vs general captions only)",
+      "folds": 7,
+      "chosen": {
+        "threshold": 0.8
+      },
+      "held_out_result": {
+        "precision": 0.765,
+        "recall": 0.565,
+        "scored": 63
+      }
+    }
+  },
+  "f8": {
+    "n": 96,
+    "agreement": 0.5625,
+    "recall": {
+      "explicit": 0.7878787878787878,
+      "implicit": 0.41304347826086957,
+      "general": 0.5294117647058824
+    },
+    "precision": {
+      "explicit": 0.7027027027027027,
+      "implicit": 0.6333333333333333,
+      "general": 0.3103448275862069
+    },
+    "matrix_rows_nlp_columns_human": [
+      [
+        26,
+        9,
+        2
+      ],
+      [
+        5,
+        19,
+        6
+      ],
+      [
+        2,
+        18,
+        9
+      ]
+    ],
+    "order": [
+      "explicit",
+      "implicit",
+      "general"
+    ]
+  },
+  "human_agreement": {
+    "ties": 78,
+    "labelled_captions": 382,
+    "kappa": 0.36288088642659283,
+    "raw_agreement": 0.6166666666666667,
+    "n_shared": 120,
+    "labellers_compared": "the two labellers with the most labels (259 and 189 labels)",
+    "source": "online sheet (src.data.labels.load_labels)",
+    "ties_share": 0.20418848167539266,
+    "n_labellers": 9
+  },
+  "machine_miss": {
+    "from": "contest 750",
+    "contest_id": 750,
+    "rank": 181,
+    "caption": "Our kids don't look anything like me.",
+    "hand_label": "implicit",
+    "nlp_label": "general",
+    "mean": 1.6105610561056105,
+    "votes": 303,
+    "E": 0.29183090545508106,
+    "R": 0.5271966457366943
+  },
+  "f6": {
+    "contest_id": 750,
+    "thresholds": {
+      "E": 0.48,
+      "E_top_k": 1,
+      "E_idf_weights": true,
+      "R": 0.8
+    },
+    "definitions": {
+      "E": "E is the highest value, over all pairs of a caption word and a description word (lemmas, spaCy en_core_web_lg vectors), of their cosine similarity multiplied by the IDF weight of the description word (top_k = 1).",
+      "R": "R is the share of the other 239 cartoons whose description is less similar to the caption than its own cartoon's description (sentence vectors, all-MiniLM-L6-v2, cosine similarity)."
+    },
+    "nodes": [
+      {
+        "step": 1,
+        "score": "E",
+        "question": "Does a word of the caption match a word of the cartoon's description closely enough (E >= 0.48)?",
+        "yes": "explicit",
+        "no": "step 2"
+      },
+      {
+        "step": 2,
+        "score": "R",
+        "question": "Is the caption, as a whole sentence, closer to its own cartoon than to at least 80% of the other cartoons (R >= 0.80)?",
+        "yes": "implicit",
+        "no": "general"
+      }
+    ],
+    "leaves": {
+      "explicit": {
+        "caption": "But what if the sheep are just like actually herding us, man?",
+        "rank": 59,
+        "E": 0.7065636841402606,
+        "R": 1.0,
+        "R_used_by_the_pipeline": false,
+        "hand_label": "explicit",
+        "nlp_label": "explicit",
+        "mean": 1.7345844504021448,
+        "votes": 1119
+      },
+      "implicit": {
+        "caption": "You’re very calm, given we had 500 this morning.",
+        "rank": 19,
+        "E": 0.3740188666216277,
+        "R": 0.8786610960960388,
+        "R_used_by_the_pipeline": true,
+        "hand_label": "implicit",
+        "nlp_label": "implicit",
+        "mean": 1.823956442831216,
+        "votes": 2755
+      },
+      "general": {
+        "caption": "Don't get any ideas.",
+        "rank": 5296,
+        "E": 0.25270318486225074,
+        "R": 0.12133891135454178,
+        "R_used_by_the_pipeline": true,
+        "hand_label": "general",
+        "nlp_label": "general",
+        "mean": 1.161764705882353,
+        "votes": 68
+      }
+    }
+  }
+}
