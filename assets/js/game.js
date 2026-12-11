@@ -41,9 +41,14 @@
     render();
   }
 
+  function setText(id, text) {
+    const node = $(id);
+    if (node) node.textContent = text; // the counter may not be on the page
+  }
+
   function render() {
-    $("bankroll").textContent = String(state.tokens);
-    $("bets-won").textContent = String(state.betsWon);
+    setText("bankroll", String(state.tokens));
+    setText("bets-won", String(state.betsWon));
     renderReceipt();
   }
 

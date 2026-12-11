@@ -131,8 +131,6 @@ footer .footer-links .fa-stack-2x {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
 .chip-gold { --c: var(--gold); }
-.chip-black { --c: var(--black-soft); }
-.chip-red { --c: var(--red); }
 
 /* ------------------------------------------------------------- buttons */
 .button {
@@ -449,13 +447,12 @@ footer .footer-links .fa-stack-2x {
 .cat-tag.cat-original { color: var(--ink); background: var(--cat-original); }
 .cat-tag.cat-original::before { content: "♦"; }
 
-/* -------------------------------------------------- floating bankroll */
+/* ------------------------------------------- bankroll (chapter 0 only) */
 .bankroll-hud {
-  position: fixed;
-  z-index: 40;
-  right: 1rem;
-  bottom: 1rem;
   display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: -1.4rem auto 1.6rem;
   align-items: center;
   gap: 0.65rem;
   border: 2px solid var(--brass);
@@ -738,7 +735,7 @@ footer .footer-links .fa-stack-2x {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  margin: 0 0 2rem;
+  margin: 2rem 0;
 }
 .dataset-stat {
   display: flex;
@@ -841,16 +838,19 @@ footer .footer-links .fa-stack-2x {
 }
 .funnel-table {
   width: 100%;
-  min-width: 34rem;
+  min-width: 0; /* fit the box; .funnel-scroll scrolls it on phones */
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 .funnel-table th,
 .funnel-table td {
   border-bottom: 1px solid var(--line);
-  padding: 0.45rem 0.5rem;
   text-align: left;
   vertical-align: top;
+}
+.funnel-table th:nth-child(3),
+.funnel-table th:nth-child(4) {
+  text-align: right;
 }
 .funnel-table thead th {
   color: var(--red);
@@ -867,7 +867,7 @@ footer .footer-links .fa-stack-2x {
   text-align: right;
   white-space: nowrap;
 }
-.funnel-table tbody tr:last-child {
+.funnel-table tbody tr:last-child .num {
   font-weight: 700;
 }
 .funnel-contests {
@@ -1271,6 +1271,19 @@ footer .footer-links .fa-stack-2x {
 .under-hood ul {
   margin-top: 0.8rem;
 }
+/* Tables: undo the theme's dark row backgrounds */
+.under-hood table tr,
+.under-hood table tr:nth-child(2n) {
+  background: transparent;
+}
+.under-hood table tbody tr:nth-child(2n) {
+  background: rgba(0, 0, 0, 0.04);
+}
+.under-hood table td,
+.under-hood table th {
+  color: var(--ink);
+  padding: 0.4rem 0.45rem;
+}
 
 /* ======================================================= chapter 3 duel */
 .duel-box {
@@ -1623,8 +1636,6 @@ footer .footer-links .fa-stack-2x {
     margin-left: 0;
   }
   .bankroll-hud {
-    right: 0.6rem;
-    bottom: 0.6rem;
     font-size: 0.75rem;
   }
 }
