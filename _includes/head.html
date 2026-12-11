@@ -166,6 +166,15 @@
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
   {% endif %}
 
+  {% if page.plotly %}
+  {% comment %}
+    plotly.js 4.1.1 = the version bundled with plotly.py 7.2.0 that wrote assets/figures/*.json.
+    Check with: python -c "import plotly.offline as o; print(o.get_plotlyjs_version())"
+  {% endcomment %}
+  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha384-AFNp2MtSm5/oZbEs/J19F/Ah57MEiVsoed8nE3fq2Wnccdl1u/EkyJ9XKKU8rt7+" crossorigin="anonymous" charset="utf-8"></script>
+  <script defer src="{{ '/assets/js/figures.js' | relative_url }}"></script>
+  {% endif %}
+
   {% if page.head-extra %}
     {% for file in page.head-extra %}
       {% include {{ file }} %}

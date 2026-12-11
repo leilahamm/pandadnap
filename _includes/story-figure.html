@@ -1,15 +1,18 @@
 {% comment %}
   Usage: {% include story-figure.html id="fig5" %}
-  Renders the Plotly iframe when `src` is set in _data/figures.yml,
+  Renders the Plotly figure JSON when `json` is set in _data/figures.yml
+  (drawn by assets/js/figures.js), the Plotly iframe when `src` is set,
   otherwise a placeholder that shows the figure's specification.
 {% endcomment %}
 {% assign fig = site.data.figures[include.id] %}
-<figure class="story-figure{% unless fig.src %} is-pending{% endunless %}" id="{{ include.id }}">
+<figure class="story-figure{% unless fig.src or fig.json %} is-pending{% endunless %}" id="{{ include.id }}">
   <figcaption>
     <span class="figure-number">Figure {{ fig.number }}</span>
     <span class="figure-title">{{ fig.title }}</span>
   </figcaption>
-  {% if fig.src %}
+  {% if fig.json %}
+    <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: fig.json | relative_url }}" role="img" aria-label="Figure {{ fig.number }}: {{ fig.title }}" style="height: {{ fig.height | default: 420 }}px"></div>
+  {% elsif fig.src %}
     <iframe class="figure-frame" src="{{ '/assets/plots/' | append: fig.src | relative_url }}" title="Figure {{ fig.number }}: {{ fig.title }}" loading="lazy" style="height: {{ fig.height | default: 420 }}px"></iframe>
   {% else %}
     <div class="figure-placeholder" role="img" aria-label="Figure {{ fig.number }} not ready yet" style="min-height: {{ fig.height | default: 420 | times: 0.6 | round }}px">

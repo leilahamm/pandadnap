@@ -911,6 +911,23 @@ footer .footer-links .fa-stack-2x {
   width: 100%;
   border: 0;
 }
+.figure-plot {
+  width: 100%;
+}
+.figure-plot.is-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto !important;
+  min-height: 6rem;
+  color: var(--red);
+  font-size: 0.85rem;
+}
+.figure-plot-title {
+  margin: 0 0 0.4rem;
+  color: var(--muted-ink);
+  font-size: 0.8rem;
+}
 .figure-placeholder {
   display: flex;
   flex-direction: column;

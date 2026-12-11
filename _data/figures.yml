@@ -1,8 +1,11 @@
 # One entry per figure of the data story.
+# `json` is a Plotly figure JSON (fig.to_json()) in assets/figures/, drawn and
+# styled by assets/js/figures.js. Keep numbers out of these texts: data files are
+# not run through Liquid, so numbers belong in the page via site.data.
 # `src` is the Plotly HTML file in assets/plots/ written by src/story/export.py
 # (fig.write_html(..., include_plotlyjs="cdn")). Leave it empty while the figure
 # is not ready: the page then shows the specification below as a placeholder.
-# `owner` is who builds it (see the plan); `height` is the iframe height in px.
+# `owner` is who builds it (see the plan); `height` is the plot height in px.
 
 fig1:
   number: 1

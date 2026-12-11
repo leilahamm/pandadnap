@@ -1,0 +1,21 @@
+{%- comment -%}
+  Formats a number for the text, e.g. {% include number.html value=site.data.ch1_numbers.captions_kept %} → 2,140,279
+  Optional: scale=1000000 (divide first), decimals=1 (round to that many decimals; default 0).
+  A missing value prints [MISSING NUMBER], so it cannot go unnoticed.
+{%- endcomment -%}
+{%- if include.value == nil -%}[MISSING NUMBER]{%- else -%}
+{%- assign _num_n = include.value | times: 1.0 -%}
+{%- if include.scale -%}{%- assign _num_n = _num_n | divided_by: include.scale -%}{%- endif -%}
+{%- assign _num_dec = include.decimals | default: 0 -%}
+{%- assign _num_n = _num_n | round: _num_dec -%}
+{%- assign _num_parts = _num_n | append: "" | split: "." -%}
+{%- assign _num_digits = _num_parts[0] | split: "" | reverse -%}
+{%- capture _num_rev -%}
+  {%- for _num_d in _num_digits -%}
+    {%- assign _num_m = forloop.index0 | modulo: 3 -%}
+    {%- if forloop.index0 > 0 and _num_m == 0 -%},{%- endif -%}{{ _num_d }}
+  {%- endfor -%}
+{%- endcapture -%}
+{{- _num_rev | split: "" | reverse | join: "" -}}
+{%- if _num_dec > 0 -%}.{{ _num_parts[1] | default: "" | append: "000000" | slice: 0, _num_dec }}{%- endif -%}
+{%- endif -%}
