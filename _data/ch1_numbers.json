@@ -1,0 +1,154 @@
+{
+  "contests_in_dataset": 384,
+  "contests_kept": 362,
+  "contests_with_description": 240,
+  "contests_with_humour_type": 222,
+  "captions_in_dataset": 2292678,
+  "captions_raw": 2251317,
+  "captions_raw_note": "all captions of the 377 contests left after dropping BAD_CONTESTS, unusable rows dropped, no vote filter (the F3 data)",
+  "captions_kept": 2140279,
+  "total_votes_raw": 284044204,
+  "total_votes_kept": 282819644,
+  "median_captions_per_contest_kept": 5658.5,
+  "median_votes_per_caption_kept": 86.0,
+  "median_rating_kept": 1.2033898305084745,
+  "median_rating_per_contest": {
+    "min": 1.0689655172413792,
+    "q25": 1.1712582236842106,
+    "median": 1.201395619306067,
+    "q75": 1.2272030117122141,
+    "max": 1.4074074074074074
+  },
+  "best_rating_per_contest": {
+    "min": 1.5520361990950229,
+    "q25": 1.7972593760127273,
+    "median": 1.8978900986264735,
+    "q75": 2.045526360765309,
+    "max": 2.634196185286104
+  },
+  "example_contest": {
+    "contest_id": 744,
+    "n_captions_kept": 12354,
+    "winner_caption": "Your going as a satellite dish?  I'm going as a pilgrim.",
+    "winner_mean": 1.8905075187969924,
+    "winner_votes": 2128,
+    "winner_z": 7.262885397417405
+  },
+  "median_winner_z_all_contests": 6.240220052662542,
+  "pct_raw_captions_under_20_votes": 4.538721113019624,
+  "pct_raw_captions_under_20_votes_by_rank_group": {
+    "top 1%": 1.9651039830807189,
+    "1-5%": 2.63198809497368,
+    "5-10%": 2.8484105407182327,
+    "10-25%": 3.0494179245478588,
+    "25-50%": 3.6767345082109943,
+    "50-75%": 4.7446915897151545,
+    "75-100%": 6.83489791712562
+  },
+  "params": {
+    "min_votes": 20,
+    "min_contest_median_votes": 20,
+    "bad_contests": [
+      591,
+      592,
+      599,
+      600,
+      644,
+      647,
+      656
+    ]
+  },
+  "funnel": [
+    {
+      "step": "raw dataset",
+      "reason": "All captions of all contests, as downloaded.",
+      "contests_removed": 0,
+      "captions_removed": 0,
+      "contests_left": 384,
+      "captions_left": 2292678,
+      "contests_in_dataset": 384
+    },
+    {
+      "step": "unusable rows",
+      "reason": "Rows that cannot be used at all: no caption text, a mean outside the 1-3 scale, or a single vote (no measure of uncertainty).",
+      "contests_removed": 0,
+      "captions_removed": 75,
+      "contests_left": 384,
+      "captions_left": 2292603,
+      "detail": {
+        "caption text missing": 52,
+        "mean outside 1-3": 2,
+        "infinite precision": 21
+      }
+    },
+    {
+      "step": "contests with a median under 20 votes per caption",
+      "reason": "Too few votes per caption to trust the scores; many are early contests whose votes were split with a non-adaptive algorithm.",
+      "contests_removed": 15,
+      "captions_removed": 91196,
+      "contests_left": 369,
+      "captions_left": 2201407,
+      "contest_ids": [
+        510,
+        511,
+        512,
+        513,
+        515,
+        516,
+        517,
+        519,
+        606,
+        622,
+        690,
+        695,
+        716,
+        730,
+        850
+      ]
+    },
+    {
+      "step": "captions with under 20 votes",
+      "reason": "A score based on fewer than 20 votes is too uncertain.",
+      "contests_removed": 0,
+      "captions_removed": 26329,
+      "contests_left": 369,
+      "captions_left": 2175078
+    },
+    {
+      "step": "contests excluded by the TA",
+      "reason": "Broken vote counts (591, 592, 599, 600) or copies of another contest (644, 647, 656).",
+      "contests_removed": 7,
+      "captions_removed": 34799,
+      "contests_left": 362,
+      "captions_left": 2140279,
+      "contest_ids": [
+        591,
+        592,
+        599,
+        600,
+        644,
+        647,
+        656
+      ]
+    }
+  ],
+  "kept_on_purpose": {
+    "identical_captions_within_a_contest": {
+      "reason": "Different people sent the same text; kept because these are the common ideas that the originality analysis looks for.",
+      "captions_sharing_their_text": 19697,
+      "share_of_kept_captions": 0.009203005776349719,
+      "distinct_texts_shared": 9667,
+      "extra_copies": 10030,
+      "contests_with_identical_captions": 75,
+      "text_compared_after": "normalize_text (same characters and spaces)"
+    },
+    "vote_count_differs_from_the_three_vote_columns": {
+      "reason": "Kept: the dataset's mean is used as given, the three columns only for vote shares.",
+      "captions": 6902,
+      "share_of_kept_captions": 0.0032248132136043946,
+      "median_difference_when_different": 1.0,
+      "max_difference": 26
+    }
+  },
+  "z_score": "A caption's z-score is its mean rating minus the average mean rating of the kept captions of its contest, divided by the standard deviation of those ratings: it says how many standard deviations a caption is above or below the typical caption of the same cartoon."
+}

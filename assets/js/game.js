@@ -1,5 +1,5 @@
 /* Place Your Bets: one shared bankroll for the whole story.
-   Chapter 0 game, chapter 1 slot machine, the four bets (predict, then reveal),
+   Chapter 0 game, the four bets (predict, then reveal),
    chapter 7 caption sorter and the final receipt. */
 (() => {
   "use strict";
@@ -156,36 +156,6 @@
     showRound();
   }
 
-  /* ---------------------------------------------- chapter 1 slot machine */
-  function initSlot() {
-    const machine = $("slot-machine");
-    if (!machine) return;
-    const data = parseJsonAttr(machine, "data-slot");
-    const pool = (data && data.captions) || [];
-    const reels = machine.querySelectorAll(".slot-reel");
-    const button = $("slot-pull");
-    if (!pool.length) {
-      button.disabled = true;
-      return;
-    }
-    button.addEventListener("click", () => {
-      const used = new Set();
-      reels.forEach((reel) => {
-        let k;
-        do k = Math.floor(Math.random() * pool.length); while (used.has(k) && used.size < pool.length);
-        used.add(k);
-        const c = pool[k];
-        reel.replaceChildren(
-          el("p", "slot-text", `“${c.text}”`),
-          el("span", "slot-score", `${c.mean.toFixed(2)} / 3 · ${c.votes} votes · cartoon ${c.contest}`)
-        );
-        reel.classList.remove("is-spinning");
-        void reel.offsetWidth; // restart the animation
-        reel.classList.add("is-spinning");
-      });
-    });
-  }
-
   /* ------------------------------------------------------- the four bets */
   function initBets() {
     document.querySelectorAll(".bet-card").forEach((card) => {
@@ -316,7 +286,6 @@
   }
 
   initGame();
-  initSlot();
   initBets();
   initCaptionPicks();
   initReceiptCopy();

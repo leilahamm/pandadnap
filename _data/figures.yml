@@ -8,24 +8,32 @@
 # `owner` is who builds it (see the plan); `height` is the plot height in px.
 
 fig1:
-  number: 1
-  title: "How far each caption lands from its contest"
-  input: "z_score of the 2.17 M captions, and the #1 of each contest"
-  axes: "x: z within the contest (σ) · y: share of captions, log scale"
-  message: "A hump below 0 and a long tail; the median winner sits at 6.2σ."
-  owner: "Fabio"
-  src:
-  height: 460
+  number: "1a"
+  title: "Almost every caption is rated near “not funny”"
+  json: f1.json
+  message: "The typical bet loses: most captions sit just above “not funny”."
+  height: 400
+
+fig1b:
+  number: "1b"
+  title: "Some cartoons are easier than others"
+  json: f4a.json
+  message: "The best caption's rating shifts from cartoon to cartoon, so raw ratings can't be compared between cartoons."
+  height: 400
+
+fig1c:
+  number: "1c"
+  title: "The winner is an extreme exception"
+  json: f4b.json
+  message: "Within its own contest, the winner sits far out in the tail."
+  height: 400
 
 fig2:
   number: 2
   title: "Votes depend on rank"
-  input: "votes, rank_pct"
-  axes: "bars · y: top 5 %, top 10 %, bottom half · x: median votes"
-  message: "335 / 220 / 60: the contest mostly shows good captions, hence the 20-vote filter."
-  owner: "Fabio"
-  src:
-  height: 320
+  json: f3.json
+  message: "The contest mostly shows good captions, hence the vote filter."
+  height: 380
 
 fig3:
   number: 3

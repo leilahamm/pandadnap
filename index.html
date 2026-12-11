@@ -8,6 +8,7 @@ ext-css:
   - https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Limelight&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap
 css:
   - "/assets/css/casino.css"
+plotly: true
 ---
 
 <main class="casino-page">
@@ -97,56 +98,108 @@ css:
   </section>
 
   <!-- ===================================================== 1 -->
+  {% assign ch1 = site.data.ch1_numbers %}
+  {% assign ch1_by_rank = ch1.pct_raw_captions_under_20_votes_by_rank_group %}
+  {% assign ch1_pct_bottom = ch1_by_rank["75-100%"] %}
+  {% assign ch1_pct_top = ch1_by_rank["top 1%"] %}
+  {% assign ch1_ex = ch1.example_contest %}
+  {% assign ch1_min_votes = ch1.params.min_votes %}
+  {% assign ch1_raw = ch1.funnel | first %}
+  {% assign ch1_final = ch1.funnel | last %}
   <section class="story-section is-dark" id="house-rules" aria-labelledby="rules-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 1</p>
       <h2 id="rules-title">House rules</h2>
-      <p>Making people laugh is very hard: almost every bet loses, and the winner is an extreme exception.</p>
+      <p>Being funny is very hard: almost every bet loses, and the house deals the most votes to captions that are already doing well.</p>
     </div>
-
-    <dl class="dataset-stats" aria-label="Dataset summary">
-      {% for stat in site.data.dataset_stats %}
-      <div class="dataset-stat">
-        <dt>{{ stat.label }}</dt>
-        <dd>{{ stat.value }}</dd>
-      </div>
-      {% endfor %}
-    </dl>
 
     <div class="dataset-details">
       <article>
         <h3>The game</h3>
-        <p>Every week, readers submit captions for a New Yorker cartoon, and other readers rate them as not funny, somewhat funny or funny (1 to 3). For each caption we know its votes, its average rating and its rank. For 240 of the 384 contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
+        <p>Every week, The New Yorker publishes a cartoon without a caption. Anyone can submit one, and other readers rate the captions they are shown as not funny, somewhat funny or funny (1, 2 or 3). For each caption we know its votes, its average rating and its rank.</p>
       </article>
       <article>
-        <h3>The chips we count</h3>
-        <p>Ratings are not comparable across cartoons, so we count winnings as a <strong>z-score within the contest</strong>: how many standard deviations a caption sits above the other captions of the same cartoon.</p>
+        <h3>The table</h3>
+        <p>Our dataset holds {% include number.html value=ch1_raw.contests_left %} contests and {% include number.html value=ch1_raw.captions_left scale=1000000 decimals=2 %} million captions. After cleaning we keep {% include number.html value=ch1_final.contests_left %} contests, with {% include number.html value=ch1_final.captions_left scale=1000000 decimals=2 %} million captions and {% include number.html value=ch1.total_votes_kept scale=1000000 %} million votes. For {% include number.html value=ch1.contests_with_description %} contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
       </article>
     </div>
 
-    <div class="slot-machine" id="slot-machine" data-slot='{{ site.data.slot | jsonify | escape }}'>
-      <div class="slot-head">
-        <h3>The slot machine</h3>
-        <p>Pull the lever to draw three captions from the middle of their contest's ranking. This is what a typical bet looks like.</p>
+    <dl class="dataset-stats" aria-label="Dataset summary">
+      <div class="dataset-stat">
+        <dt>contests kept (one cartoon each)</dt>
+        <dd>{% include number.html value=ch1_final.contests_left %}</dd>
       </div>
-      <div class="slot-reels" aria-live="polite">
-        <div class="slot-reel"><p>?</p></div>
-        <div class="slot-reel"><p>?</p></div>
-        <div class="slot-reel"><p>?</p></div>
+      <div class="dataset-stat">
+        <dt>captions kept</dt>
+        <dd>{% include number.html value=ch1_final.captions_left scale=1000000 decimals=2 %}&nbsp;M</dd>
       </div>
-      <button class="button button-primary" id="slot-pull" type="button">Pull the lever</button>
-      <p class="slot-note">Real captions with at least 20 votes, ranked between the 45th and 55th percentile of their contest.</p>
-    </div>
+      <div class="dataset-stat">
+        <dt>votes cast on them</dt>
+        <dd>{% include number.html value=ch1.total_votes_kept scale=1000000 %}&nbsp;M</dd>
+      </div>
+      <div class="dataset-stat">
+        <dt>median rating (not funny = 1, funny = 3)</dt>
+        <dd>{% include number.html value=ch1.median_rating_kept decimals=2 %}</dd>
+      </div>
+    </dl>
 
-    <div class="figure-row">
-      {% include story-figure.html id="fig1" %}
-      {% include story-figure.html id="fig2" %}
+    <div class="story-text">
+      <p>Start with the raw score. The median caption is rated <strong>{% include number.html value=ch1.median_rating_kept decimals=2 %}</strong> out of 3: barely above “not funny”. Almost no caption reaches “somewhat funny” on average.</p>
+    </div>
+    {% include story-figure.html id="fig1" %}
+
+    <div class="story-text">
+      <p>Some cartoons are easier than others. Depending on the cartoon, the best caption is rated anywhere from <strong>{% include number.html value=ch1.best_rating_per_contest.min decimals=2 %}</strong> to <strong>{% include number.html value=ch1.best_rating_per_contest.max decimals=2 %}</strong>. So a raw rating cannot be compared from one cartoon to the next.</p>
+      <p>That is why we count our chips as a <strong>z-score</strong>: how far a caption sits above the average caption of <em>its own</em> cartoon, in standard deviations.</p>
+    </div>
+    {% include story-figure.html id="fig1b" %}
+
+    <div class="story-text">
+      <p>Take contest {{ ch1_ex.contest_id }}, with {% include number.html value=ch1_ex.n_captions_kept %} captions. Its winner, <q class="verbatim">{{ ch1_ex.winner_caption | escape }}</q>, is rated {% include number.html value=ch1_ex.winner_mean decimals=2 %} on average, over {% include number.html value=ch1_ex.winner_votes %} votes. Within its contest, it sits <strong>{% include number.html value=ch1_ex.winner_z decimals=1 %}</strong> standard deviations above the average caption. Over all contests, the median winner sits about <strong>{% include number.html value=ch1.median_winner_z_all_contests decimals=1 %}</strong> standard deviations above.</p>
+    </div>
+    <div class="figure-with-cartoon">
+      <figure class="cartoon-card">
+        <img src="{{ '/assets/img/' | append: ch1_ex.contest_id | append: '.jpg' | relative_url }}" alt="Cartoon of contest {{ ch1_ex.contest_id }}: two dogs, each wearing a cone collar, face each other." width="2560" height="950" loading="lazy">
+        <figcaption>The cartoon of contest {{ ch1_ex.contest_id }}</figcaption>
+      </figure>
+      {% include story-figure.html id="fig1c" %}
     </div>
 
     <details class="under-hood">
-      <summary>Under the hood: z-score and filters</summary>
-      <p>For caption <em>i</em> in contest <em>c</em>: <code>z = (mean_i − mean_c) / sd_c</code>, computed on captions with at least 20 votes. The contest shows better-rated captions more often, so a caption with few votes has an unreliable score.</p>
-      <p>Excluded contests: 591, 592, 599, 600, 644, 647, 656, and the 15 contests with very few votes.</p>
+      <summary>Under the hood: how we cleaned the data</summary>
+      <div class="funnel-scroll">
+        <table class="funnel-table">
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Why</th><th scope="col">Captions removed</th><th scope="col">Captions left</th></tr>
+          </thead>
+          <tbody>
+            {% for f in ch1.funnel %}
+            <tr>
+              <th scope="row">{{ f.step | slice: 0 | upcase }}{{ f.step | slice: 1, 1000 }}{% if f.contests_removed > 0 %}<span class="funnel-contests">{% include number.html value=f.contests_removed %} contests removed, {% include number.html value=f.contests_left %} left</span>{% endif %}</th>
+              <td>{{ f.reason }}</td>
+              <td class="num">{% if forloop.first %}—{% else %}{% include number.html value=f.captions_removed %}{% endif %}</td>
+              <td class="num">{% include number.html value=f.captions_left %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Kept on purpose.</strong></p>
+      <ul>
+        {% for item in ch1.kept_on_purpose %}
+        {% assign ch1_share = item[1].share_of_kept_captions | times: 100 %}
+        {% assign ch1_label = item[0] | replace: "_", " " %}
+        <li><strong>{{ ch1_label | slice: 0 | upcase }}{{ ch1_label | slice: 1, 1000 }}</strong> ({% include number.html value=ch1_share decimals=1 %}&nbsp;% of kept captions): {{ item[1].reason }}</li>
+        {% endfor %}
+      </ul>
+      <p><strong>z-score.</strong> {{ ch1.z_score }}</p>
+    </details>
+
+    <details class="under-hood">
+      <summary>Under the hood: who gets the votes</summary>
+      <p>Voters do not see every caption. The contest's algorithm shows well-rated captions more often, so the number of votes a caption gets depends on its place in the ranking. Badly rated captions get few votes, and their score is unreliable.</p>
+      {% include story-figure.html id="fig2" %}
+      <p>We therefore keep only captions with at least {{ ch1_min_votes }} votes. In the data of figure 2, {% include number.html value=ch1.pct_raw_captions_under_20_votes decimals=1 %}&nbsp;% of the captions have fewer votes than that: {% include number.html value=ch1_pct_bottom decimals=1 %}&nbsp;% of the bottom quarter of the ranking, but only {% include number.html value=ch1_pct_top decimals=1 %}&nbsp;% of the top 1&nbsp;%. The median kept caption has {% include number.html value=ch1.median_votes_per_caption_kept %} votes.</p>
     </details>
   </section>
 
