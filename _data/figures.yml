@@ -51,33 +51,34 @@ fig4:
 
 fig5:
   number: 5
-  title: "Who sits at the top of the ranking?"
-  input: "label, rank_pct (226 contests)"
-  axes: "100 % stacked area · x: rank bracket (top 1 %, 1–5, 5–10, 10–25, 25–50, 50–100 %) · y: share (%)"
-  message: "Does the red (implicit) band widen towards the top? Lift annotated."
-  owner: "Matteo"
-  src:
-  height: 440
+  title: "Which kind of joke scores higher?"
+  json: f9.json
+  message: "Implicit captions score a little higher than explicit ones, in most contests; the gap is small."
+  height: 420
+
+fig5b:
+  number: "7a"
+  title: "The same comparison on our hand labels"
+  json: f9_hand.json
+  message: "Same direction as the machine's labels, with much wider intervals."
+  height: 380
 
 fig6:
   number: 6
-  title: "Mean z by category"
-  input: "z, label"
-  axes: "y: category · x: mean z (σ) with 95 % CI · line at 0"
-  message: "The average gap and its uncertainty."
-  owner: "Matteo"
-  src:
-  height: 300
+  title: "Who sits at the top of the ranking?"
+  json: f10.json
+  zoom_json: f10_zoom.json
+  zoom_title: "how many more implicit captions than in all captions, in points, for each part of the ranking"
+  zoom_height: 360
+  message: "Top: the share of each kind along the ranking. Bottom: how many more implicit captions than in all captions, in points (above 0 = more); the top 1 % stands out most."
+  height: 440
 
 fig7:
-  number: 7
-  title: "The duel inside each cartoon"
-  input: "per contest: median z of implicit − median z of explicit"
-  axes: "x: difference in median z · y: number of cartoons · line at 0"
-  message: "“Implicit wins in X % of cartoons.”"
-  owner: "Matteo"
-  src:
-  height: 360
+  number: "7b"
+  title: "The full distributions"
+  json: f11.json
+  message: "The three kinds have distributions of the same shape."
+  height: 420
 
 fig8:
   number: 8

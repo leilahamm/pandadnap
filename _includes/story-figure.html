@@ -3,6 +3,7 @@
   Renders the Plotly figure JSON when `json` is set in _data/figures.yml
   (drawn by assets/js/figures.js), the Plotly iframe when `src` is set,
   otherwise a placeholder that shows the figure's specification.
+  `zoom_json` (and `zoom_height`) adds a second plot in the same figure.
 {% endcomment %}
 {% assign fig = site.data.figures[include.id] %}
 <figure class="story-figure{% unless fig.src or fig.json %} is-pending{% endunless %}" id="{{ include.id }}">
@@ -12,6 +13,9 @@
   </figcaption>
   {% if fig.json %}
     <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: fig.json | relative_url }}" role="img" aria-label="Figure {{ fig.number }}: {{ fig.title }}" style="height: {{ fig.height | default: 420 }}px"></div>
+    {% if fig.zoom_json %}
+    <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: fig.zoom_json | relative_url }}" role="img" aria-label="Figure {{ fig.number }}, detail: {{ fig.zoom_title }}" style="height: {{ fig.zoom_height | default: 360 }}px"></div>
+    {% endif %}
   {% elsif fig.src %}
     <iframe class="figure-frame" src="{{ '/assets/plots/' | append: fig.src | relative_url }}" title="Figure {{ fig.number }}: {{ fig.title }}" loading="lazy" style="height: {{ fig.height | default: 420 }}px"></iframe>
   {% else %}

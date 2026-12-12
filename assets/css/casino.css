@@ -370,7 +370,6 @@ footer .footer-links .fa-stack-2x {
 .tree-step,
 .under-hood,
 .your-caption,
-.duel-box,
 .dataset-details article,
 .category-guide,
 .team-card,
@@ -938,6 +937,10 @@ footer .footer-links .fa-stack-2x {
   color: var(--muted-ink);
   font-size: 0.8rem;
 }
+/* a second plot in the same figure (zoom_json): its title sits under the first plot */
+.figure-plot + .figure-plot-title {
+  margin-top: 1.5rem;
+}
 .figure-placeholder {
   display: flex;
   flex-direction: column;
@@ -1244,15 +1247,6 @@ footer .footer-links .fa-stack-2x {
   font-variant-numeric: tabular-nums;
 }
 
-.duel-side blockquote {
-  margin: 0 0 0.35rem;
-  border: 0;
-  padding: 0;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  font-style: italic;
-}
-
 /* ------------------------------------------------------ under the hood */
 .under-hood {
   margin: 1.8rem 0 0;
@@ -1285,54 +1279,45 @@ footer .footer-links .fa-stack-2x {
   padding: 0.4rem 0.45rem;
 }
 
-/* ======================================================= chapter 3 duel */
-.duel-box {
-  margin-top: 2.4rem;
-  padding: clamp(1.1rem, 3vw, 1.8rem);
+/* =================================================== chapter 3: jackpot */
+.jackpot-title {
+  margin-top: 2.6rem;
   text-align: center;
 }
-.duel-box h3 {
-  color: var(--red);
-  font-family: var(--display);
-  font-size: 1.6rem;
+.jackpot-lead {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: #cfc6b2;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.jackpot-odds dt {
+  text-transform: capitalize;
+}
+.jackpot-odds .jackpot-ci {
+  display: block;
+  margin-top: 0.2rem;
+  color: #a79f8c;
   font-weight: 400;
+  text-transform: none;
 }
-.duel {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
+.jackpot-odds + .jackpot-lead {
+  margin-top: 1.2rem;
 }
-.duel-side .cat-tag {
-  margin-bottom: 0.6rem;
+.jackpot-odds .cat-dot.cat-explicit {
+  color: var(--ivory); /* the black spade would vanish on the dark tile */
 }
-.duel-side strong {
-  display: inline-grid;
-  width: 4.2rem;
-  height: 4.2rem;
-  place-items: center;
-  border: 2px dashed rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  color: #fff;
-  background: var(--black-soft);
-  box-shadow: 0 0 0 4px var(--black-soft);
-  font-family: var(--serif);
-  font-size: 1.25rem;
+.dataset-stat.is-luck {
+  border-style: dashed;
+  background: transparent;
 }
-.duel-side:first-child strong {
-  background: var(--red);
-  box-shadow: 0 0 0 4px var(--red);
+.dataset-stat.is-luck dd {
+  color: var(--ivory);
+  text-shadow: none;
 }
-.duel-vs {
-  color: var(--gold);
-  font-family: var(--display);
-  font-size: 1.8rem;
-}
-.duel-note {
-  max-width: 44rem;
-  margin: 1.1rem auto 0;
+.under-hood .hood-note {
   color: var(--muted-ink);
-  font-size: 0.88rem;
+  font-size: 0.8rem;
 }
 
 /* ============================================== chapter 6 winners wall */
@@ -1624,9 +1609,6 @@ footer .footer-links .fa-stack-2x {
   .winners-wall,
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .duel {
-    grid-template-columns: 1fr;
   }
   .advice-list li {
     grid-template-columns: 1fr;

@@ -75,10 +75,35 @@
     dragmode: false, // let the finger scroll the page instead of zooming
   };
 
+  /* Category colours (card suits, as .cat-dot in casino.css) */
+  const CAT = { explicit: C.ink, implicit: C.red, general: C.grey };
+  const CAT_FILL = {
+    explicit: "rgba(26, 26, 26, 0.22)",
+    implicit: "rgba(192, 32, 47, 0.3)",
+    general: "rgba(125, 138, 132, 0.3)",
+  };
+
+  /* Colours a trace by category: points named by their x (implicit,
+     explicit, general), or the whole trace by its name / legend group. */
+  function byCategory(t) {
+    const cat = CAT[t.legendgroup] ? t.legendgroup : CAT[t.name] ? t.name : null;
+    if (t.type === "box") {
+      return { marker: { color: C.red, size: 4, opacity: 0.5 }, line: { color: C.ink, width: 1.5 }, fillcolor: "rgba(192, 32, 47, 0.08)" };
+    }
+    if (!cat && Array.isArray(t.x) && t.x.every(function (k) { return CAT[k]; })) {
+      return { marker: { color: t.x.map(function (k) { return CAT[k]; }), size: 12 }, error_y: { color: C.mutedInk, thickness: 1.5 } };
+    }
+    if (!cat) return {};
+    if (t.fill) return { line: { color: CAT[cat] }, fillcolor: CAT_FILL[cat] };
+    return { marker: { color: CAT[cat] }, error_y: { color: C.mutedInk, thickness: 1 } };
+  }
+
   /* Per-figure tweaks, keyed by file name:
      layout: merged last into the layout;
      trace(t): returns a patch merged into each trace (e.g. its colours);
-     narrowText(s): rewrites an annotation on phones (default: first line only). */
+     narrowText(s): rewrites an annotation on phones (default: first line, wrapped);
+     narrowStack: on phones, stack two side-by-side subplots (xaxis, xaxis2);
+     narrowHeight: plot height in px on phones (default: the page's height). */
   const noGrid = { showgrid: false, showline: false, ticks: "" };
   const FIGURE_OVERRIDES = {
     "f3.json": { layout: { xaxis: { tickangle: 0 } } },
@@ -98,6 +123,21 @@
       },
       layout: { xaxis: noGrid, yaxis: noGrid },
     },
+    "f9.json": {
+      trace: function (t) {
+        // the per-contest dots of the box plot (their own trace)
+        if (t.type === "scatter" && t.name === "contests") return { marker: { color: C.red, size: 4, opacity: 0.5 } };
+        return byCategory(t);
+      },
+      narrowStack: true,
+      narrowHeight: 620,
+    },
+    "f9_hand.json": { trace: byCategory },
+    "f10.json": { trace: byCategory },
+    "f10_zoom.json": {
+      trace: function (t) { return merge(byCategory(t), { marker: { size: 10 } }); },
+    },
+    "f11.json": { trace: byCategory, narrowStack: true, narrowHeight: 640, layout: { legend: { traceorder: "normal" } } },
   };
 
   const CONFIG = { responsive: true, displayModeBar: false };
@@ -143,7 +183,7 @@
       if (narrow && typeof out.text === "string") {
         // On phones labels must fit: smaller, and shortened
         out.font = merge(out.font, { size: Math.min(out.font.size || 12, 11) });
-        out.text = extra.narrowText ? extra.narrowText(out.text) : out.text.split(/<br\s*\/?>/i)[0];
+        out.text = extra.narrowText ? extra.narrowText(out.text) : wrapMiddle(out.text.split(/<br\s*\/?>/i)[0]);
       }
       return out;
     });
@@ -156,7 +196,27 @@
         if (t && t.text) layout[k] = merge(layout[k], { title: { text: wrapMiddle(t.text) } });
       });
     }
+    if (narrow && extra.narrowStack) layout = stackSubplots(layout);
     if (extra.layout) layout = merge(layout, extra.layout);
+    return layout;
+  }
+
+  /* Two subplots side by side (xaxis | xaxis2) become one above the other;
+     their titles (paper annotations at the top) follow. */
+  const STACK_SPLIT = 0.36;
+  function stackSubplots(layout) {
+    const top = [0.64, 1];
+    const bottom = [0, STACK_SPLIT];
+    layout = merge(layout, {
+      xaxis: { domain: [0, 1] },
+      xaxis2: { domain: [0, 1] },
+      yaxis: { domain: top },
+      yaxis2: { domain: bottom, showticklabels: true },
+    });
+    layout.annotations = layout.annotations.map(function (a) {
+      if (a.xref !== "paper" || a.yref !== "paper" || a.y !== 1) return a;
+      return merge(a, { x: 0.5, y: a.x < 0.5 ? 1 : STACK_SPLIT });
+    });
     return layout;
   }
 
@@ -181,8 +241,12 @@
   function draw(el) {
     const narrow = el.clientWidth < NARROW;
     el._siteNarrow = narrow;
-    const layout = buildLayout(el._siteFigure.layout || {}, el._siteName, narrow);
     const extra = FIGURE_OVERRIDES[el._siteName] || {};
+    if (extra.narrowHeight) {
+      if (el._siteHeight === undefined) el._siteHeight = el.style.height;
+      el.style.height = narrow ? extra.narrowHeight + "px" : el._siteHeight;
+    }
+    const layout = buildLayout(el._siteFigure.layout || {}, el._siteName, narrow);
     const data = extra.trace
       ? el._siteFigure.data.map(function (t, i) { return merge(t, extra.trace(t, i)); })
       : el._siteFigure.data;

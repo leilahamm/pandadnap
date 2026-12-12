@@ -329,6 +329,24 @@ plotly: true
   </section>
 
   <!-- ===================================================== 3 -->
+  {% assign ch3 = site.data.ch3_numbers %}
+  {% assign ch3_mz = ch3.f9.mean_z %}
+  {% assign ch3_ie = ch3.f9.implicit_minus_explicit %}
+  {% assign ch3_ig = ch3.f9.implicit_minus_general %}
+  {% assign ch3_ie_share = ch3_ie.share_of_contests_implicit_higher.value | times: 100 %}
+  {% assign ch3_ig_share = ch3_ig.share_of_contests_implicit_higher.value | times: 100 %}
+  {% assign ch3_hundredths = ch3_ie.mean_difference.value | times: 100 %}
+  {% assign ch3_all = ch3.f10["all captions"] %}
+  {% assign ch3_top = ch3.f10["top 1%"] %}
+  {% assign ch3_win = ch3.f10.winners %}
+  {% assign ch3_jp = ch3.jackpot.top_1pct %}
+  {% assign ch3_hand = ch3.hand_label_check %}
+  {% assign ch3_b1 = ch3.bet1 %}
+  {% assign ch3_b1_all = ch3_b1.implicit_share_all.value | times: 100 %}
+  {% assign ch3_b1_top = ch3_b1.implicit_share_top_1pct.value | times: 100 %}
+  {% assign ch3_b1_d = ch3_b1.difference_pp.value %}
+  {% assign ch3_b1_lo = ch3_b1.difference_pp.ci_low %}
+  {% assign ch3_b1_hi = ch3_b1.difference_pp.ci_high %}
   <section class="story-section is-dark" id="subtle-bet" aria-labelledby="subtle-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 3 · Research question 1</p>
@@ -336,33 +354,74 @@ plotly: true
       <p>Does the crowd pay for jokes it has to finish itself?</p>
     </div>
 
+    <div class="story-text">
+      <p>Back to the {% include number.html value=ch3.n_contests %} contests where every caption has a kind ({% include number.html value=ch3.n_captions %} captions). Inside each contest, we compare the z-scores of the three kinds.</p>
+      {% assign v_imp = ch3_mz.implicit.value %}{% assign v_exp = ch3_mz.explicit.value | abs %}
+      <p>On average, implicit captions sit {% include number.html value=v_imp decimals=2 %} standard deviations above the average caption of their contest, and explicit ones {% include number.html value=v_exp decimals=2 %} below it (general: {% include number.html value=ch3_mz.general.value decimals=2 %}). Contest by contest, implicit captions beat explicit ones in <strong>{% include number.html value=ch3_ie_share %}&nbsp;%</strong> of the {% include number.html value=ch3_ie.n_contests %} contests.</p>
+      <p>The effect is consistent, but <strong>small</strong>: the gap between implicit and explicit is about {% include number.html value=ch3_hundredths %} hundredths of a standard deviation ({% include number.html value=ch3_ie.mean_difference.value decimals=2 %}). It tilts the table a little; it is not a recipe.</p>
+    </div>
+    {% include story-figure.html id="fig5" %}
+
     {% include story-bet.html id="bet1" %}
 
     <div class="bet-gate" data-bet="bet1">
-      {% include story-figure.html id="fig5" %}
-      <div class="figure-row">
-        {% include story-figure.html id="fig6" %}
-        {% include story-figure.html id="fig7" %}
+      {% include story-figure.html id="fig6" %}
+
+      {% assign s_all = ch3_all.implicit.value | times: 100 %}{% assign s_top = ch3_top.implicit.value | times: 100 %}
+      {% assign s_win = ch3_win.implicit.value | times: 100 %}{% assign s_win_lo = ch3_win.implicit.ci_low | times: 100 %}{% assign s_win_hi = ch3_win.implicit.ci_high | times: 100 %}
+      <div class="story-text">
+        {% case ch3_b1.answer %}{% when "more" %}
+        <p>Climbing the ranking, the implicit share grows: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%. Explicit captions go the other way.</p>
+        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual. The bottom half of the ranking sits below 0, and each step up sits higher. The top 1&nbsp;% is the clearest: {% include number.html value=ch3_b1_d decimals=1 %} points more (95&nbsp;% interval {% include number.html value=ch3_b1_lo decimals=1 %} to {% include number.html value=ch3_b1_hi decimals=1 %}). Real, but small.</p>
+        {% when "fewer" %}
+        <p>Climbing the ranking, the implicit share shrinks: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%.</p>
+        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual.</p>
+        {% else %}
+        <p>Climbing the ranking, the implicit share moves a little: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%.</p>
+        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual. The difference stays within the noise.</p>
+        {% endcase %}
+        <p>The last bar, the winners, rests on only {% include number.html value=ch3_win.n %} captions, one per contest: its implicit share ({% include number.html value=s_win decimals=0 %}&nbsp;%) could be anywhere from {% include number.html value=s_win_lo decimals=0 %} to {% include number.html value=s_win_hi decimals=0 %}&nbsp;%. Too few to draw a conclusion.</p>
       </div>
+
+      <h3 class="subheading jackpot-title">Jackpot odds</h3>
+      <p class="jackpot-lead">The chance that a caption ends in the top 1&nbsp;% of its contest, by kind. Pure luck would give {% assign r = ch3_jp.reference | times: 100 %}{% include number.html value=r decimals=0 %}&nbsp;%.</p>
+      <dl class="dataset-stats jackpot-odds" aria-label="Chance of reaching the top 1 % by kind of caption">
+        {% assign ch3_kinds = "implicit,general,explicit" | split: "," %}
+        {% for kind in ch3_kinds %}
+        {% assign k = ch3_jp[kind] %}{% assign one_in = 1.0 | divided_by: k.value %}{% assign pct = k.value | times: 100 %}{% assign pct_lo = k.ci_low | times: 100 %}{% assign pct_hi = k.ci_high | times: 100 %}
+        <div class="dataset-stat">
+          <dt><span class="cat-dot cat-{{ kind }}" aria-hidden="true"></span>{{ kind }} · {% include number.html value=pct decimals=2 %}&nbsp;%<span class="jackpot-ci">95&nbsp;% interval: {% include number.html value=pct_lo decimals=2 %}–{% include number.html value=pct_hi decimals=2 %}&nbsp;%</span></dt>
+          <dd>1 in {% include number.html value=one_in %}</dd>
+        </div>
+        {% endfor %}
+        {% assign one_in = 1.0 | divided_by: ch3_jp.reference %}
+        <div class="dataset-stat is-luck">
+          <dt>pure luck · {% include number.html value=r decimals=0 %}&nbsp;%</dt>
+          <dd>1 in {% include number.html value=one_in %}</dd>
+        </div>
+      </dl>
+      {% assign jp_ie = ch3_jp.differences_pp.implicit_minus_explicit %}{% assign jp_ig = ch3_jp.differences_pp.implicit_minus_general %}
+      <p class="jackpot-lead">Implicit against explicit: {% include number.html value=jp_ie.value decimals=2 %} points (95&nbsp;% interval {% include number.html value=jp_ie.ci_low decimals=2 %} to {% include number.html value=jp_ie.ci_high decimals=2 %}), {% if jp_ie.ci_low > 0 %}so implicit captions really hit the jackpot a little more often.{% else %}an interval that includes zero.{% endif %} Implicit against general: {% include number.html value=jp_ig.value decimals=2 %} points, {% if jp_ig.ci_low > 0 %}with an interval above zero too.{% else %}but its interval includes zero, so we cannot say implicit beats general.{% endif %}</p>
     </div>
 
-    <div class="duel-box">
-      <h3>Same cartoon, two bets</h3>
-      <div class="duel">
-        <div class="duel-side">
-          <span class="cat-tag cat-implicit">implicit · rank 1</span>
-          <blockquote>Tell me about your childhood very quickly.</blockquote>
-          <strong>2.00</strong>
-        </div>
-        <span class="duel-vs" aria-hidden="true">vs</span>
-        <div class="duel-side">
-          <span class="cat-tag cat-explicit">explicit · rank 26</span>
-          <blockquote>I'm having second thoughts about this train phobia therapy.</blockquote>
-          <strong>1.71</strong>
-        </div>
-      </div>
-      <p class="duel-note">Cartoon 515. The five best captions all picture a therapist, and none mentions the train. <span class="placeholder-label">Same comparison on the data contest: in progress</span></p>
+    <div class="story-text">
+      {% assign v_ig = ch3_ig.mean_difference.value %}
+      <p><strong>A limit.</strong> Chapter 2 showed that the machine often files implicit jokes as general. So the “general” group contains implicit jokes, and the gap between implicit and general (only {% include number.html value=v_ig decimals=2 %} standard deviations, implicit higher in {% include number.html value=ch3_ig_share %}&nbsp;% of contests) is probably underestimated. Implicit against explicit is the cleanest comparison.</p>
     </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: is it the machine?</summary>
+      {% assign h = ch3_hand.mean_z %}
+      <p>The same comparison on the {% include number.html value=ch3_hand.n_captions %} captions we labelled ourselves, in {% include number.html value=ch3_hand.n_contests %} contests. Implicit captions again score higher than explicit ones ({% include number.html value=h.implicit.value decimals=2 %} against {% include number.html value=h.explicit.value decimals=2 %}), but the intervals are wide: the general one runs from {% include number.html value=h.general.ci_low decimals=2 %} to {% include number.html value=h.general.ci_high decimals=2 %}. These captions are not a random sample: all three averages are well above 0. Read it as a check of the direction only.</p>
+      {% include story-figure.html id="fig5b" %}
+    </details>
+
+    <details class="under-hood">
+      <summary>Under the hood: the full distributions</summary>
+      <p>An average can hide a different shape: a kind could, say, have more flops and more hits. It does not here. The three distributions of z look alike, in contest {{ ch3.f11_example_contest.contest_id }} as in all contests.</p>
+      {% include story-figure.html id="fig7" %}
+      <p class="hood-note">Why contest {{ ch3.f11_example_contest.contest_id }}: {{ ch3.f11_example_contest.why | escape }}.</p>
+    </details>
   </section>
 
   <!-- ===================================================== 4 -->
