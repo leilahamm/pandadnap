@@ -12,8 +12,7 @@ bet1:
       label: "About the same"
     - key: fewer
       label: "Fewer"
-  answer:
-  explanation: "Figure 5 compares the share of implicit captions in each rank bracket with their overall share."
+  # answer and explanation: passed by chapter 3 from _data/ch3_numbers.json
 
 bet2:
   number: 2

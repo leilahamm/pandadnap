@@ -362,7 +362,8 @@ plotly: true
     </div>
     {% include story-figure.html id="fig5" %}
 
-    {% include story-bet.html id="bet1" %}
+    {% capture ch3_b1_expl %}In all captions, {% include number.html value=ch3_b1_all decimals=1 %}&nbsp;% are implicit; in the top 1&nbsp;%, {% include number.html value=ch3_b1_top decimals=1 %}&nbsp;%. {% case ch3_b1.answer %}{% when "more" %}That is {% include number.html value=ch3_b1_d decimals=1 %} points more, and the 95&nbsp;% interval of the difference ({% include number.html value=ch3_b1_lo decimals=1 %} to {% include number.html value=ch3_b1_hi decimals=1 %} points) stays above zero: there are <strong>more</strong> implicit captions at the top, but only a few more.{% when "fewer" %}The 95&nbsp;% interval of the difference stays below zero: there are <strong>fewer</strong> implicit captions at the top.{% else %}The difference is within the noise: its 95&nbsp;% interval includes zero, so the share is <strong>about the same</strong>.{% endcase %} <a href="#fig6">Figure {{ site.data.figures.fig6.number }}</a> shows it bracket by bracket.{% endcapture %}
+    {% include story-bet.html id="bet1" answer=ch3_b1.answer explanation=ch3_b1_expl %}
 
     <div class="bet-gate" data-bet="bet1">
       {% include story-figure.html id="fig6" %}

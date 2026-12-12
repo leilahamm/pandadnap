@@ -2,9 +2,11 @@
   Usage: {% include story-bet.html id="bet1" %}
   The figures that follow, wrapped in <div class="bet-gate" data-bet="bet1">,
   stay veiled until the reader has bet or skipped (game.js).
+  Optional: answer="…" and explanation="…" (HTML) replace the values of
+  _data/bets.yml, e.g. to take the answer from a chapter's numbers.
 {% endcomment %}
 {% assign bet = site.data.bets[include.id] %}
-<div class="bet-card" data-bet="{{ include.id }}" data-answer="{{ bet.answer }}">
+<div class="bet-card" data-bet="{{ include.id }}" data-answer="{{ include.answer | default: bet.answer }}">
   <div class="bet-head">
     <span class="chip chip-gold" aria-hidden="true"></span>
     <span class="eyebrow">Bet {{ bet.number }} of 4</span>
@@ -26,5 +28,5 @@
     <button type="button" class="bet-skip">Skip and show the result</button>
   </div>
   <p class="bet-result" aria-live="polite" hidden></p>
-  <p class="bet-explanation" hidden>{{ bet.explanation }}</p>
+  <p class="bet-explanation" hidden>{{ include.explanation | default: bet.explanation }}</p>
 </div>
