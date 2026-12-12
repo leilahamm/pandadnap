@@ -39,6 +39,7 @@ fig3:
   number: "3b"
   title: "What R measures"
   json: f7.json
+  thumbs: true
   message: "The implicit caption puts its own cartoon near the top without sharing its words; the general one leaves it in the crowd."
   height: 640
 

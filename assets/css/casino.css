@@ -921,7 +921,37 @@ footer .footer-links .fa-stack-2x {
   border: 0;
 }
 .figure-plot {
+  position: relative;
   width: 100%;
+}
+/* cartoon card on hover (data-thumbs, figures.js): the style of Plotly's tooltips */
+.figure-thumb {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: 1px solid var(--brass);
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.figure-thumb[hidden] {
+  display: none;
+}
+.figure-thumb img {
+  display: block;
+  width: 120px;
+  height: 84px; /* fixed (thumbnails are 10:7), so the card is placed before the image loads */
+  object-fit: contain;
+  border-radius: 2px;
+  background: var(--ivory);
 }
 .figure-plot.is-error {
   display: flex;
@@ -1279,6 +1309,59 @@ footer .footer-links .fa-stack-2x {
   padding: 0.4rem 0.45rem;
 }
 
+/* figure 3b: one panel per caption (its plot, then the cartoons it sounds most like) */
+.figure-panel + .figure-panel {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.figure-panel-caption {
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  text-align: center;
+}
+.figure-panel-r {
+  color: var(--muted-ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.sounds-like-title {
+  margin: 0.8rem 0 0.5rem;
+  color: var(--muted-ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.sounds-like-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sounds-like-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-ink);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.sounds-like-list img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
 /* =================================================== chapter 3: jackpot */
 .jackpot-title {
   margin-top: 2.6rem;
@@ -1623,6 +1706,19 @@ footer .footer-links .fa-stack-2x {
 }
 
 @media (max-width: 480px) {
+  /* phones: a row of larger cartoons that scrolls sideways */
+  .sounds-like-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 0.7rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.4rem;
+  }
+  .sounds-like-list li {
+    scroll-snap-align: start;
+  }
   .story-figure {
     padding: 0.9rem 0.6rem 0.8rem;
   }

@@ -273,5 +273,43 @@
         "votes": 68
       }
     }
+  },
+  "f7": {
+    "implicit": {
+      "caption": "You’re very calm, given we had 500 this morning.",
+      "R": 0.8786610960960388,
+      "most_similar": [
+        {
+          "contest_id": 592,
+          "similarity": 0.20873121917247772
+        },
+        {
+          "contest_id": 726,
+          "similarity": 0.19459255039691925
+        },
+        {
+          "contest_id": 654,
+          "similarity": 0.19333121180534363
+        }
+      ]
+    },
+    "general": {
+      "caption": "Don't get any ideas.",
+      "R": 0.12133891135454178,
+      "most_similar": [
+        {
+          "contest_id": 737,
+          "similarity": 0.18977399170398712
+        },
+        {
+          "contest_id": 721,
+          "similarity": 0.1787872314453125
+        },
+        {
+          "contest_id": 700,
+          "similarity": 0.1738642156124115
+        }
+      ]
+    }
   }
 }

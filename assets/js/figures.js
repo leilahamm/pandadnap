@@ -235,6 +235,88 @@
     return url.split("/").pop().split("?")[0];
   }
 
+  /* ------------------------------------------------- cartoon thumbnails
+     Opt-in: <div data-figure="…" data-thumbs="<base>/">. Pointing at (or
+     tapping) a point whose customdata holds a contest id shows a small card
+     with <base><id>.jpg, loaded only then. */
+  function contestId(pt) {
+    let id = pt.customdata;
+    if (Array.isArray(id)) id = id[0];
+    id = String(id);
+    return /^\d+$/.test(id) ? id : null;
+  }
+
+  function bindThumbs(el) {
+    const base = el.getAttribute("data-thumbs");
+    if (!base || el._siteThumbs) return;
+    el._siteThumbs = true;
+    const card = document.createElement("div");
+    card.className = "figure-thumb";
+    card.hidden = true;
+    const img = document.createElement("img");
+    img.alt = "";
+    img.width = 120;
+    img.height = 84;
+    const label = document.createElement("span");
+    card.appendChild(img);
+    card.appendChild(label);
+    el.appendChild(card);
+    let lastTouch = false;
+    let shownAt = 0;
+
+    function show(ev) {
+      const pt = ev.points && ev.points[0];
+      const id = pt && contestId(pt);
+      if (!id) return;
+      if (card.dataset.id !== id) {
+        card.dataset.id = id;
+        img.src = base + id + ".jpg";
+        img.alt = "Cartoon " + id;
+        label.textContent = "cartoon " + id;
+      }
+      // next to the cursor, or the point itself when there is no mouse event
+      const box = el.getBoundingClientRect();
+      let x, y;
+      if (ev.event && ev.event.clientX !== undefined) {
+        x = ev.event.clientX - box.left;
+        y = ev.event.clientY - box.top;
+      } else {
+        x = pt.xaxis._offset + pt.xaxis.l2p(pt.xaxis.d2l(pt.x));
+        y = pt.yaxis._offset + pt.yaxis.l2p(pt.y);
+      }
+      card.hidden = false;
+      shownAt = Date.now();
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      const gap = 14;
+      // Left of the point: Plotly's own label opens on its right. On phones
+      // (or without room on the left) above the point, or below it, clear of
+      // that label.
+      let left = x - gap - w;
+      let top = y - h / 2;
+      if (left < 0 || el._siteNarrow) {
+        left = x - w / 2;
+        top = y - gap - h >= 0 ? y - gap - h : y + gap;
+      }
+      left = Math.max(0, Math.min(left, box.width - w));
+      top = Math.max(0, Math.min(top, box.height - h));
+      card.style.left = left + "px";
+      card.style.top = top + "px";
+    }
+    function hide() {
+      card.hidden = true;
+    }
+
+    el.addEventListener("pointerdown", function (e) { lastTouch = e.pointerType !== "mouse"; });
+    el.on("plotly_hover", show);
+    el.on("plotly_click", show);
+    el.on("plotly_unhover", function () { if (!lastTouch) hide(); });
+    // On touch screens a tap elsewhere (outside a point) hides the card
+    document.addEventListener("click", function () {
+      if (lastTouch && Date.now() - shownAt > 400) hide();
+    });
+  }
+
   /* ------------------------------------------------------------- render */
   const rendered = [];
 
@@ -246,20 +328,55 @@
       if (el._siteHeight === undefined) el._siteHeight = el.style.height;
       el.style.height = narrow ? extra.narrowHeight + "px" : el._siteHeight;
     }
-    const layout = buildLayout(el._siteFigure.layout || {}, el._siteName, narrow);
-    const data = extra.trace
+    let layout = buildLayout(el._siteFigure.layout || {}, el._siteName, narrow);
+    // a panel (data-panel) has its title above it as text, and no legend:
+    // its points are labelled
+    if (el.dataset.panel) layout = merge(layout, { showlegend: false, margin: { t: 16 } });
+    let data = extra.trace
       ? el._siteFigure.data.map(function (t, i) { return merge(t, extra.trace(t, i)); })
       : el._siteFigure.data;
+    // On phones a figure with cartoon cards shows the card alone: Plotly's
+    // label would have no room beside it (the hover events still fire)
+    if (narrow && el.hasAttribute("data-thumbs")) {
+      data = data.map(function (t) { return merge(t, { hoverinfo: "none", hovertemplate: undefined }); });
+    }
     return Plotly.react(el, data, layout, CONFIG);
   }
 
+  /* data-panel="2": draw only the second subplot (xaxis2/yaxis2) of a figure,
+     as a plot of its own. The panel titles (paper annotations) are dropped:
+     the page writes them as text above each panel. */
+  function selectPanel(fig, n) {
+    const sx = n > 1 ? String(n) : "";
+    const own = function (ref, axis) { return (ref || axis) === axis + sx || ref === axis + sx + " domain"; };
+    const remap = function (ref) { return ref.replace(/^([xy])\d*/, "$1"); };
+    const L = fig.layout || {};
+    const layout = Object.assign({}, L);
+    Object.keys(layout).forEach(function (k) { if (/^[xy]axis\d*$/.test(k)) delete layout[k]; });
+    // the x title and tick labels may live on another panel's axis (shared x)
+    const xTitle = (L["xaxis" + sx] || {}).title || Object.keys(L).filter(function (k) { return /^xaxis/.test(k) && L[k].title; }).map(function (k) { return L[k].title; })[0];
+    layout.xaxis = merge(L["xaxis" + sx], { domain: [0, 1], anchor: "y", matches: undefined, showticklabels: true, title: xTitle });
+    layout.yaxis = merge(L["yaxis" + sx], { domain: [0, 1], anchor: "x" });
+    const keep = function (a) { return a.xref !== "paper" && own(a.xref, "x") && (a.yref === "paper" || own(a.yref, "y")); };
+    const move = function (a) { return merge(a, { xref: remap(a.xref || "x"), yref: a.yref === "paper" ? "paper" : remap(a.yref || "y") }); };
+    layout.annotations = (L.annotations || []).filter(keep).map(move);
+    layout.shapes = (L.shapes || []).filter(keep).map(move);
+    const data = fig.data
+      .filter(function (t) { return (t.xaxis || "x") === "x" + sx; })
+      .map(function (t) { return merge(t, { xaxis: "x", yaxis: "y" }); });
+    return { data: data, layout: layout };
+  }
+
   function showTitle(el, fig) {
+    // a figure split in panels shows its title once, above the first one
+    if (el.dataset.panel && el.dataset.panel !== "1") return;
+    const before = el.dataset.panel ? el.closest(".figure-panel") || el : el;
     const text = titleText(fig.layout && fig.layout.title);
     if (!text) return;
     const p = document.createElement("p");
     p.className = "figure-plot-title";
     p.innerHTML = text; // trusted: our own figure files
-    el.parentNode.insertBefore(p, el);
+    before.parentNode.insertBefore(p, before);
   }
 
   function load(el) {
@@ -272,12 +389,14 @@
         return r.json();
       })
       .then(function (fig) {
+        showTitle(el, fig);
+        if (el.dataset.panel) fig = selectPanel(fig, Number(el.dataset.panel));
         el._siteFigure = fig;
         el._siteName = fileName(url);
-        showTitle(el, fig);
         return draw(el).then(function () {
           rendered.push(el);
           el.classList.add("is-loaded");
+          bindThumbs(el);
         });
       })
       .catch(function (err) {

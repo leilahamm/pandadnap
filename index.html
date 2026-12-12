@@ -290,7 +290,32 @@ plotly: true
     <div class="story-text">
       <p>Step 2 is the subtle one. For a caption, we measure how close it is to the description of each of the {% include number.html value=ch2.contests_with_description %} cartoons, and line them up from closest to farthest. The implicit caption above puts cartoon {{ ch2_ex.contest_id }} near the top (R = {% include number.html value=ch2_leaves.implicit.R decimals=2 %}) without sharing its words (E = {% include number.html value=ch2_leaves.implicit.E decimals=2 %}, under {% include number.html value=ch2_th.E decimals=2 %}). The general caption leaves it in the crowd (R = {% include number.html value=ch2_leaves.general.R decimals=2 %}, under {% include number.html value=ch2_th.R decimals=2 %}).</p>
     </div>
-    {% include story-figure.html id="fig3" %}
+    {% comment %} Figure 3b, split in its two panels (data-panel, figures.js): each caption, its plot, then the cartoons it sounds most like {% endcomment %}
+    {% assign ch2_fig = site.data.figures.fig3 %}
+    {% assign ch2_panel_h = ch2_fig.height | divided_by: 2 %}
+    <figure class="story-figure" id="fig3">
+      <figcaption>
+        <span class="figure-number">Figure {{ ch2_fig.number }}</span>
+        <span class="figure-title">{{ ch2_fig.title }}</span>
+      </figcaption>
+      {% assign ch2_f7_kinds = "implicit,general" | split: "," %}
+      {% for kind in ch2_f7_kinds %}{% assign f7k = ch2.f7[kind] %}
+      <div class="figure-panel">
+        <p class="figure-panel-caption"><span class="cat-dot cat-{{ kind }}" aria-hidden="true"></span>“{{ f7k.caption | escape }}” <span class="figure-panel-r">(R = {% include number.html value=f7k.R decimals=2 %})</span></p>
+        <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: ch2_fig.json | relative_url }}" data-panel="{{ forloop.index }}"{% if ch2_fig.thumbs %} data-thumbs="{{ '/assets/img/thumbs/' | relative_url }}"{% endif %} role="img" aria-label="Figure {{ ch2_fig.number }}: similarity of “{{ f7k.caption | escape }}” to each cartoon" style="height: {{ ch2_panel_h }}px"></div>
+        <p class="sounds-like-title">The cartoons this caption sounds most like</p>
+        <ul class="sounds-like-list">
+          {% for c in f7k.most_similar %}
+          <li>
+            <img src="{{ '/assets/img/similar/' | append: c.contest_id | append: '.jpg' | relative_url }}" alt="Cartoon {{ c.contest_id }}" width="400" height="300" loading="lazy">
+            <span>cartoon {{ c.contest_id }} · similarity {% include number.html value=c.similarity decimals=2 %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      <p class="figure-message">{{ ch2_fig.message }}</p>
+    </figure>
 
     <div class="story-text">
       <p>Does the machine sort like we do? We tuned its thresholds on {{ ch2_cal.calibration_contests | size }} contests we labelled by hand, and kept {{ ch2_cal.held_out_contests | size }} others aside: it never saw them while being tuned. Contest {{ ch2_ex.contest_id }} is one of them.</p>
