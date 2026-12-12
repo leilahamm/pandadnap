@@ -111,7 +111,7 @@
     "f7.json": {
       trace: function (t) {
         return t.legendgroup === "own"
-          ? { marker: { color: C.red }, textfont: { color: C.red } }
+          ? { marker: { color: C.red }, textfont: { color: C.red }, textposition: "top center" }
           : { marker: { color: C.grey, opacity: 0.75 } };
       },
       narrowText: function (s) { return s.replace(" (R =", "<br>(R ="); },
@@ -133,11 +133,16 @@
       narrowHeight: 620,
     },
     "f9_hand.json": { trace: byCategory },
-    "f10.json": { trace: byCategory },
+    "f10.json": {
+      // the implicit bars carry the error bars: light on the dark red
+      trace: function (t) {
+        return merge(byCategory(t), t.error_y ? { error_y: { color: C.card, thickness: 1.5, width: 6 } } : {});
+      },
+    },
     "f10_zoom.json": {
       trace: function (t) { return merge(byCategory(t), { marker: { size: 10 } }); },
     },
-    "f11.json": { trace: byCategory, narrowStack: true, narrowHeight: 640, layout: { legend: { traceorder: "normal" } } },
+    "f11.json": { trace: byCategory, narrowStack: true, narrowHeight: 640, layout: { margin: { b: 84 }, legend: { traceorder: "normal", y: -0.2, yanchor: "top" } } },
   };
 
   const CONFIG = { responsive: true, displayModeBar: false };
@@ -211,8 +216,20 @@
       xaxis: { domain: [0, 1] },
       xaxis2: { domain: [0, 1] },
       yaxis: { domain: top },
-      yaxis2: { domain: bottom, showticklabels: true },
+      yaxis2: { domain: bottom },
+      margin: { t: 36 }, // room for the top subplot's title on two lines
     });
+    /* a y axis shared with the top plot shows its tick labels (e.g. category
+       names) below too; an axis that hides them keeps them hidden */
+    const y = layout.yaxis || {};
+    layout.yaxis2.tickfont = merge(layout.yaxis2.tickfont || {}, y.tickfont || {});
+    if (layout.yaxis2.matches === "y") {
+      layout.yaxis2.showticklabels = true;
+      if (y.tickvals) {
+        layout.yaxis2.tickvals = y.tickvals;
+        layout.yaxis2.ticktext = y.ticktext;
+      }
+    }
     layout.annotations = layout.annotations.map(function (a) {
       if (a.xref !== "paper" || a.yref !== "paper" || a.y !== 1) return a;
       return merge(a, { x: 0.5, y: a.x < 0.5 ? 1 : STACK_SPLIT });

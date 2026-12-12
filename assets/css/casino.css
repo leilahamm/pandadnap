@@ -1384,6 +1384,9 @@ footer .footer-links .fa-stack-2x {
   font-weight: 400;
   text-transform: none;
 }
+.jackpot-range {
+  white-space: nowrap;
+}
 .jackpot-odds + .jackpot-lead {
   margin-top: 1.2rem;
 }

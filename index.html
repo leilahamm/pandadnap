@@ -416,7 +416,7 @@ plotly: true
         {% for kind in ch3_kinds %}
         {% assign k = ch3_jp[kind] %}{% assign one_in = 1.0 | divided_by: k.value %}{% assign pct = k.value | times: 100 %}{% assign pct_lo = k.ci_low | times: 100 %}{% assign pct_hi = k.ci_high | times: 100 %}
         <div class="dataset-stat">
-          <dt><span class="cat-dot cat-{{ kind }}" aria-hidden="true"></span>{{ kind }} · {% include number.html value=pct decimals=2 %}&nbsp;%<span class="jackpot-ci">95&nbsp;% interval: {% include number.html value=pct_lo decimals=2 %}–{% include number.html value=pct_hi decimals=2 %}&nbsp;%</span></dt>
+          <dt><span class="cat-dot cat-{{ kind }}" aria-hidden="true"></span>{{ kind }} · {% include number.html value=pct decimals=2 %}&nbsp;%<span class="jackpot-ci">95&nbsp;% interval: <span class="jackpot-range">{% include number.html value=pct_lo decimals=2 %}–{% include number.html value=pct_hi decimals=2 %}&nbsp;%</span></span></dt>
           <dd>1 in {% include number.html value=one_in %}</dd>
         </div>
         {% endfor %}
