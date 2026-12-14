@@ -203,7 +203,10 @@
     }
     if (narrow && extra.narrowStack) layout = stackSubplots(layout);
     if (extra.layout) layout = merge(layout, extra.layout);
-    return layout;
+    // A copy of its own for each figure: Plotly writes into the layout it is
+    // given (e.g. the axis type it detects), which must not leak into the
+    // shared site styles and from there into the next figure
+    return JSON.parse(JSON.stringify(layout));
   }
 
   /* Two subplots side by side (xaxis | xaxis2) become one above the other;
