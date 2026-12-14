@@ -24,8 +24,7 @@ bet2:
       label: "Only up to a point"
     - key: no
       label: "No, isolation does not pay"
-  answer:
-  explanation: "Figure 9 shows the mean z for each originality decile."
+  # answer and explanation: passed by chapter 4 from _data/ch4_numbers.json
 
 bet3:
   number: 3

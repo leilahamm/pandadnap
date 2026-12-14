@@ -457,6 +457,7 @@ plotly: true
   {% assign ch4_dec = ch4.f13.deciles %}
   {% assign ch4_d1 = ch4_dec | first %}
   {% assign ch4_d10 = ch4_dec | last %}
+  {% assign ch4_b2 = ch4.bet2 %}
   {% assign ch4_f16 = ch4.f16.coefficients %}
   {% assign ch4_eff = ch4.f16.originality_effect_least_to_most_original %}
   <section class="story-section" id="lonely-number" aria-labelledby="lonely-title">
@@ -506,8 +507,11 @@ plotly: true
       </figure>
     </details>
 
+    {% assign d = ch4_b2.decile_10_minus_1 %}{% assign d_v = d.value | abs %}{% assign d_lo = d.ci_low | abs %}{% assign d_hi = d.ci_high | abs %}
     {% if d.value < 0 %}{% assign d_lo = d.ci_high | abs %}{% assign d_hi = d.ci_low | abs %}{% endif %}
-    {% include story-bet.html id="bet2" %}
+    {% assign bm1 = ch4_b2.best_minus_1 %}{% assign bm10 = ch4_b2.best_minus_10 %}
+    {% capture ch4_b2_expl %}{% case ch4_b2.answer %}{% when "false" %}{% if d.ci_high < 0 %}The most original tenth of captions scores {% include number.html value=d_v decimals=2 %} standard deviations below the most common tenth (95&nbsp;% interval {% include number.html value=d_lo decimals=2 %} to {% include number.html value=d_hi decimals=2 %}){% else %}The most original and the most common tenths of captions score about the same{% endif %}, and the best tenth is decile {{ ch4_b2.best_decile }}{% if ch4_b2.best_decile == 1 %}, the most common captions{% endif %}. <strong>No</strong>: isolation does not pay.{% when "true" %}The most original tenth of captions scores {% include number.html value=d_v decimals=2 %} standard deviations above the most common tenth (95&nbsp;% interval {% include number.html value=d_lo decimals=2 %} to {% include number.html value=d_hi decimals=2 %}): <strong>yes</strong>, the further the better.{% else %}Decile {{ ch4_b2.best_decile }} scores best: {% include number.html value=bm1.value decimals=2 %} above the most common tenth and {% include number.html value=bm10.value decimals=2 %} above the most original tenth, both intervals above zero: <strong>only up to a point</strong>.{% endcase %} <a href="#fig9">Figure {{ site.data.figures.fig9.number }}</a> shows every decile.{% endcapture %}
+    {% include story-bet.html id="bet2" answer=ch4_b2.answer explanation=ch4_b2_expl %}
 
     <div class="bet-gate" data-bet="bet2">
       {% include story-figure.html id="fig9" %}
