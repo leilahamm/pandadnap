@@ -20,6 +20,8 @@
     red: "#c0202f",
     brass: "#b8913a",
     grey: "#7d8a84",
+    original: "#d4af37", // --cat-original
+    originalDark: "#a7841d", // .cat-original text on light backgrounds
   };
   const SANS = 'Inter, Arial, sans-serif';
 
@@ -100,7 +102,7 @@
 
   /* Per-figure tweaks, keyed by file name:
      layout: merged last into the layout;
-     trace(t): returns a patch merged into each trace (e.g. its colours);
+     trace(t, i, narrow): returns a patch merged into each trace (e.g. its colours);
      narrowText(s): rewrites an annotation on phones (default: first line, wrapped);
      narrowStack: on phones, stack two side-by-side subplots (xaxis, xaxis2);
      narrowHeight: plot height in px on phones (default: the page's height). */
@@ -142,6 +144,56 @@
     "f10_zoom.json": {
       trace: function (t) { return merge(byCategory(t), { marker: { size: 10 } }); },
     },
+    // chapter 4: originality in the site's gold, the score as size (or ink)
+    "f12.json": {
+      trace: function (t, i, narrow) {
+        if (t.name !== "captions") {
+          // the 10 best captions: rings around their dots
+          return { marker: { color: C.red, line: { color: C.red, width: 2 } } };
+        }
+        const bar = narrow
+          ? { orientation: "h", x: 0.5, xanchor: "center", y: -0.04, yanchor: "top", len: 0.8, title: { text: "originality (percentile)", side: "top" } }
+          : { len: 0.7, title: { text: "originality<br>(percentile)" } };
+        return {
+          marker: {
+            colorscale: [[0, "#3a352c"], [0.5, C.originalDark], [1, C.original]],
+            cmin: 0,
+            cmax: 1,
+            opacity: 0.85,
+            colorbar: merge({ thickness: 10, outlinewidth: 0, tickformat: ".0%", tickfont: { size: 11, color: C.mutedInk } }, bar),
+          },
+        };
+      },
+      layout: { xaxis: noGrid, yaxis: noGrid, legend: { y: 1.0, yanchor: "bottom" } },
+      narrowHeight: 480,
+    },
+    "f13.json": {
+      trace: function () {
+        return { line: { color: C.originalDark, width: 2 }, marker: { color: C.originalDark, size: 7 }, error_y: { color: C.mutedInk, thickness: 1 } };
+      },
+      narrowStack: true,
+      narrowHeight: 640,
+    },
+    "f14.json": {
+      trace: function (t) {
+        if (t.type !== "box") return { marker: { color: C.ink, size: 9, symbol: "diamond" }, error_y: { color: C.ink, thickness: 1.5 } };
+        return /^O/.test(t.name)
+          ? { line: { color: C.originalDark }, fillcolor: "rgba(212, 175, 55, 0.3)", marker: { color: C.originalDark } }
+          : { line: { color: C.grey }, fillcolor: "rgba(125, 138, 132, 0.2)", marker: { color: C.grey } };
+      },
+    },
+    "f15.json": { trace: byCategory },
+    "f16.json": {
+      trace: function (t, i, narrow) {
+        return {
+          marker: { color: C.ink, size: 9 },
+          error_x: { color: C.mutedInk, thickness: 1.5 },
+          // on phones the long coefficient names go on two lines
+          y: narrow ? t.y.map(function (s) { return String(s).replace(" (", "<br>("); }) : t.y,
+        };
+      },
+    },
+    "f18.json": { trace: byCategory },
     "f11.json": { trace: byCategory, narrowStack: true, narrowHeight: 640, layout: { margin: { b: 84 }, legend: { traceorder: "normal", y: -0.2, yanchor: "top" } } },
   };
 
@@ -353,7 +405,7 @@
     // its points are labelled
     if (el.dataset.panel) layout = merge(layout, { showlegend: false, margin: { t: 16 } });
     let data = extra.trace
-      ? el._siteFigure.data.map(function (t, i) { return merge(t, extra.trace(t, i)); })
+      ? el._siteFigure.data.map(function (t, i) { return merge(t, extra.trace(t, i, narrow)); })
       : el._siteFigure.data;
     // On phones a figure with cartoon cards shows the card alone: Plotly's
     // label would have no room beside it (the hover events still fire)

@@ -451,6 +451,14 @@ plotly: true
   </section>
 
   <!-- ===================================================== 4 -->
+  {% assign ch4 = site.data.ch4_numbers %}
+  {% assign ch4_ex = ch4.example_contest %}
+  {% assign ch4_k = ch4.params.originality_k %}
+  {% assign ch4_dec = ch4.f13.deciles %}
+  {% assign ch4_d1 = ch4_dec | first %}
+  {% assign ch4_d10 = ch4_dec | last %}
+  {% assign ch4_f16 = ch4.f16.coefficients %}
+  {% assign ch4_eff = ch4.f16.originality_effect_least_to_most_original %}
   <section class="story-section" id="lonely-number" aria-labelledby="lonely-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 4 · Research question 2</p>
@@ -458,20 +466,116 @@ plotly: true
       <p>Hundreds of people have the same idea. Does being alone on yours pay off?</p>
     </div>
 
+    <div class="story-text">
+      <p>Back to contest {{ ch4_ex.contest_id }}, the sheepdogs cartoon of chapter 2, and its {% include number.html value=ch4_ex.n_captions %} captions. We place each caption by its meaning: every dot is a caption, and close dots say similar things. Big dots scored high. The colour says how original a caption is: how far it sits from its {{ ch4_k }} nearest captions, as a percentile within the contest (dark: an idea many people had, gold: an idea few people had). The ten best captions are circled.</p>
+      {% assign ch4_top10 = ch4_ex.top10_originality_pct | sort %}{% assign v_lo = ch4_top10 | first | times: 100 %}{% assign v_hi = ch4_top10 | last | times: 100 %}
+      <p>In this contest, originality and score hardly move together (Spearman {% include number.html value=ch4_ex.spearman_originality_z decimals=2 %}), and the originality percentiles of the ten best captions run from {% include number.html value=v_lo %} to {% include number.html value=v_hi %}.</p>
+      <p>A word of caution: squeezing meaning into two dimensions distorts it. How isolated a dot looks on the map agrees only partly with its real originality (Spearman {% include number.html value=ch4_ex.map_trust_spearman_isolation_2d_originality decimals=2 %}). Trust the colours more than the distances.</p>
+    </div>
     {% include story-figure.html id="fig8" %}
 
+    {% assign ch4_fig = site.data.figures.fig8b %}
+    {% assign ch4_rows = ch4_ex.f17 %}
+    {% assign ch4_common = ch4_rows | first %}{% assign ch4_orig = ch4_rows | last %}
+    <details class="under-hood">
+      <summary>Under the hood: does originality measure having the same idea?</summary>
+      <p>Originality is the mean distance between a caption and its {{ ch4_k }} nearest captions of the same contest, compared as sentence vectors, then turned into a percentile within the contest. Three captions of contest {{ ch4_ex.contest_id }} and their three nearest captions: the very common one has near-copies (distance {% include number.html value=ch4_common.neighbours.first.cosine_distance decimals=2 %} to {% include number.html value=ch4_common.neighbours.last.cosine_distance decimals=2 %}). The nearest captions of the very original one say something else (distance {% include number.html value=ch4_orig.neighbours.first.cosine_distance decimals=2 %} and more).</p>
+      <figure class="story-figure" id="fig8b">
+        <figcaption>
+          <span class="figure-number">Figure {{ ch4_fig.number }}</span>
+          <span class="figure-title">{{ ch4_fig.title }}</span>
+        </figcaption>
+        <div class="funnel-scroll">
+          <table class="hood-table neighbours-table">
+            <thead>
+              <tr><th scope="col">Caption</th><th scope="col">Distance</th><th scope="col">Originality</th></tr>
+            </thead>
+            {% for row in ch4_rows %}
+            <tbody>
+              {% assign v = row.originality_pct | times: 100 %}
+              <tr class="neighbours-main"><th scope="row"><span class="neighbours-slot">{{ row.slot }}</span>“{{ row.caption | escape }}”</th><td class="num">—</td><td class="num">{% if v < 1 %}&lt;&nbsp;1&nbsp;%{% else %}{% include number.html value=v %}&nbsp;%{% endif %}</td></tr>
+              {% for n in row.neighbours %}
+              {% assign v = n.originality_pct | times: 100 %}
+              <tr><td>“{{ n.caption | escape }}”</td><td class="num">{% include number.html value=n.cosine_distance decimals=2 %}</td><td class="num">{% if v < 1 %}&lt;&nbsp;1&nbsp;%{% else %}{% include number.html value=v %}&nbsp;%{% endif %}</td></tr>
+              {% endfor %}
+            </tbody>
+            {% endfor %}
+          </table>
+        </div>
+        <p class="figure-message">{{ ch4_fig.message }}</p>
+      </figure>
+    </details>
+
+    {% if d.value < 0 %}{% assign d_lo = d.ci_high | abs %}{% assign d_hi = d.ci_low | abs %}{% endif %}
     {% include story-bet.html id="bet2" %}
 
     <div class="bet-gate" data-bet="bet2">
-      <div class="figure-row">
-        {% include story-figure.html id="fig9" %}
-        {% include story-figure.html id="fig10" %}
+      {% include story-figure.html id="fig9" %}
+      {% assign v1 = ch4_d1.mean_z_value %}{% assign v10 = ch4_d10.mean_z_value | abs %}
+      {% assign gap = ch4.f13.differences["10_minus_1"].mean_z %}{% assign gap_v = gap.value | abs %}{% assign gap_lo = gap.ci_high | abs %}{% assign gap_hi = gap.ci_low | abs %}
+      <div class="story-text">
+        <p>The answer is plain: on average, originality does not pay. The most common tenth of captions has the best mean z-score ({% include number.html value=v1 decimals=2 %}), and the most original tenth the worst ({% include number.html value=v10 decimals=2 %} below average): a gap of {% include number.html value=gap_v decimals=2 %} standard deviations (95&nbsp;% interval {% include number.html value=gap_lo decimals=2 %} to {% include number.html value=gap_hi decimals=2 %}). The chance of reaching the top 1&nbsp;% of the contest falls the same way.</p>
+      </div>
+
+      <h3 class="subheading jackpot-title">Jackpot odds</h3>
+      {% assign r = ch4.params.jackpot | times: 100 %}
+      <p class="jackpot-lead">The chance that a caption ends in the top {% include number.html value=r decimals=0 %}&nbsp;% of its contest, for the most common and the most original tenth of captions. Pure luck would give {% include number.html value=r decimals=0 %}&nbsp;%.</p>
+      <dl class="dataset-stats jackpot-odds is-three" aria-label="Chance of reaching the top 1 % for the most common and the most original captions">
+        {% assign ch4_ends = "most common,most original" | split: "," %}
+        {% for label in ch4_ends %}
+        {% if forloop.first %}{% assign k = ch4_d1 %}{% else %}{% assign k = ch4_d10 %}{% endif %}
+        {% assign one_in = 1.0 | divided_by: k.jackpot_value %}{% assign pct = k.jackpot_value | times: 100 %}{% assign pct_lo = k.jackpot_ci_low | times: 100 %}{% assign pct_hi = k.jackpot_ci_high | times: 100 %}
+        <div class="dataset-stat">
+          <dt><span class="cat-dot cat-original" aria-hidden="true"></span>{{ label }} 10&nbsp;% · {% include number.html value=pct decimals=2 %}&nbsp;%<span class="jackpot-ci">95&nbsp;% interval: <span class="jackpot-range">{% include number.html value=pct_lo decimals=2 %}–{% include number.html value=pct_hi decimals=2 %}&nbsp;%</span></span></dt>
+          <dd>1 in {% include number.html value=one_in %}</dd>
+        </div>
+        {% endfor %}
+        {% assign one_in = 1.0 | divided_by: ch4.params.jackpot %}
+        <div class="dataset-stat is-luck">
+          <dt>pure luck · {% include number.html value=r decimals=0 %}&nbsp;%</dt>
+          <dd>1 in {% include number.html value=one_in %}</dd>
+        </div>
+      </dl>
+      <div class="story-text">
+        <p>An average can hide the spread, though. Original captions could flop more often and still hit big now and then: that is a question of risk, for <a href="#variance">chapter 5</a>.</p>
       </div>
     </div>
 
+    {% assign f15 = ch4.f15 %}
+    {% assign v_i = f15.implicit.value | times: 100 %}{% assign v_e = f15.explicit.value | times: 100 %}{% assign v_g = f15.general.value | times: 100 %}
+    <div class="story-text">
+      <p>Are implicit captions simply the original ones? No. General captions are the most original (mean percentile {% include number.html value=v_g %}), explicit ones the least ({% include number.html value=v_e %}), and implicit ones sit in between ({% include number.html value=v_i %}), close to the middle. Being implicit and being original are two different things.</p>
+    </div>
+    {% include story-figure.html id="fig10" %}
+
+    {% assign e_g = ch4_eff.general.value | abs %}{% assign e_i = ch4_eff.implicit.value | abs %}{% assign e_e = ch4_eff.explicit.value | abs %}
+    {% assign c_exp = ch4_f16["explicit (vs general)"].value | abs %}{% assign c_imp = ch4_f16["implicit (vs general)"].value | abs %}
+    {% assign c_len = ch4_f16["log(number of words)"].value | times: 0.693147 %}
+    {% assign r2 = ch4.f16.r_squared | times: 100 %}
+    {% assign vertex = ch4.f16.squared.vertex_originality_general %}
+    <div class="story-text">
+      <p>To pull these threads apart, we look at kind, originality and length together, on the {% include number.html value=ch4.f16.n_captions %} captions with a kind.</p>
+      <p>At equal kind and length, going from the least to the most original caption lowers the z-score by {% include number.html value=e_g decimals=2 %} for general captions, {% include number.html value=e_i decimals=2 %} for implicit ones and {% include number.html value=e_e decimals=2 %} for explicit ones. Among the least original captions, explicit ones score {% include number.html value=c_exp decimals=2 %} below general ones, and implicit ones {% include number.html value=c_imp decimals=2 %} below. Length hardly matters: doubling the number of words changes the z-score by {% include number.html value=c_len decimals=2 %}.</p>
+      <p>All together, these explain only {% include number.html value=r2 decimals=1 %}&nbsp;% of the differences in score: most of what makes a caption win lies elsewhere. And a sweet spot, a little original but not too much? With a squared term, {% if vertex < 0 or vertex > 1 %}the top of the curve falls outside the range of originality: the score only goes down.{% else %}the curve peaks inside the range of originality.{% endif %}</p>
+    </div>
+    {% include story-figure.html id="fig10b" %}
+
+    {% assign f14 = ch4.f14 %}
+    {% assign o_share = 1 | minus: ch4.params.o_threshold | times: 100 %}{% assign c_share = ch4.params.o_threshold | times: 100 %}
+    {% assign dd = f14.difference_O_minus_C %}{% assign dd_v = dd.value | abs %}{% assign dd_lo = dd.ci_high | abs %}{% assign dd_hi = dd.ci_low | abs %}
     <details class="under-hood">
-      <summary>Under the hood: originality O</summary>
-      <p>O is the mean cosine distance between a caption's embedding and its 10 nearest neighbours in the same contest. We use its percentile within the contest. To separate it from implicitness we fit <code>z = β₀ + β₁·Implicit + β₂·Original + β₃·Implicit×Original</code> with contest fixed effects.</p>
+      <summary>Under the hood: original against common captions</summary>
+      <p>Split the captions of each contest in two: O, the {% include number.html value=o_share %}&nbsp;% most original, and C, the other {% include number.html value=c_share %}&nbsp;%. O captions score {% include number.html value=dd_v decimals=2 %} lower on average (95&nbsp;% interval {% include number.html value=dd_lo decimals=2 %} to {% include number.html value=dd_hi decimals=2 %}), and their median is lower too ({% include number.html value=f14.O.box.median decimals=2 %} against {% include number.html value=f14.C.box.median decimals=2 %}). Yet the highest score of all (z = {% include number.html value=f14.O.box.max decimals=1 %}) belongs to an O caption.</p>
+      {% include story-figure.html id="fig10c" %}
+    </details>
+
+    {% assign f18 = ch4.f18 %}
+    {% assign wl = ch4.f16.without_length.originality_effect_least_to_most_original.general.value %}
+    <details class="under-hood">
+      <summary>Under the hood: is it just length?</summary>
+      <p>A long caption says more, so it could look original to the method just because of its length. In fact length and originality barely move together (Spearman {% include number.html value=f18.spearman_n_words_originality decimals=2 %}), and length and score hardly either ({% include number.html value=f18.spearman_n_words_z decimals=2 %}). The figure shows the mean score by number of words for each kind (lengths with at least {% include number.html value=ch4.params.f18_min_captions %} captions, and {{ ch4.params.f18_max_words }} means {{ ch4.params.f18_max_words }} words or more).</p>
+      <p>We still keep length in the model of <a href="#fig10b">figure {{ site.data.figures.fig10b.number }}</a>: the z-score against kind, originality, their product and the logarithm of the number of words, with intervals clustered by contest ({% include number.html value=ch4.f16.n_left_out_no_word %} captions without a word are left out). Without length, the originality effect for general captions is {% include number.html value=wl decimals=3 %} instead of {% include number.html value=ch4_eff.general.value decimals=3 %}.</p>
+      {% include story-figure.html id="fig10d" %}
     </details>
   </section>
 

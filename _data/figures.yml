@@ -82,34 +82,51 @@ fig7:
   height: 420
 
 fig8:
-  number: 8
+  number: "8a"
   title: "The map of ideas"
-  input: "caption embeddings of one contest, reduced to 2D with UMAP; clusters from HDBSCAN"
-  axes: "UMAP 1 and 2 without ticks (only distances matter) · colour: z (data contest) or cluster (515)"
-  message: "The “therapist” cluster, the “back on track” cluster, and the isolated points. Hover for text and score; click a cluster for its 5 best captions."
-  owner: "Leila"
-  src:
+  json: f12.json
+  message: "Each dot is a caption of contest 750, close dots say similar things. Size: score. Colour: originality."
   height: 560
+
+fig8b:
+  number: "8b"
+  title: "A caption and its nearest captions"
+  message: "A common caption has near-copies. An original one's nearest captions say something else."
 
 fig9:
   number: 9
-  title: "Score by originality decile"
-  input: "percentile of O within the contest, z"
-  axes: "x: decile (1 = common → 10 = isolated) · y: mean z with CI band"
-  message: "A sweet spot, then off-topic?"
-  owner: "Leila"
-  src:
-  height: 380
+  title: "Does originality pay?"
+  json: f13.json
+  message: "The more original the caption, the lower its mean score and its chance of the top 1 %."
+  height: 400
 
 fig10:
-  number: 10
-  title: "Implicit × original"
-  input: "label, high originality (top 30 %) or not, z; regression with contest fixed effects"
-  axes: "2×2 heatmap (mean z, n) + forest plot of β₁, β₂, β₃ · x: effect on z (σ)"
-  message: "Is originality a lever distinct from implicitness?"
-  owner: "Leila"
-  src:
-  height: 420
+  number: "10a"
+  title: "Are implicit captions more original?"
+  json: f15.json
+  message: "Explicit captions are the least original and general ones the most. Implicit ones sit in between."
+  height: 360
+
+fig10b:
+  number: "10b"
+  title: "Originality, kind and length together"
+  json: f16.json
+  message: "At equal kind and length, originality lowers the score."
+  height: 400
+
+fig10c:
+  number: "10c"
+  title: "Original against common captions"
+  json: f14.json
+  message: "Original captions score lower on average than the others."
+  height: 380
+
+fig10d:
+  number: "10d"
+  title: "Is it just length?"
+  json: f18.json
+  message: "Mean score by number of words, for each kind of caption."
+  height: 400
 
 fig11:
   number: 11

@@ -1,0 +1,1127 @@
+{
+  "params": {
+    "originality_k": 10,
+    "o_threshold": 0.7,
+    "jackpot": 0.01,
+    "f18_max_words": 40,
+    "f18_min_captions": 200
+  },
+  "n_contests": 362,
+  "n_captions": 2140279,
+  "n_contests_labelled": 222,
+  "example_contest": {
+    "contest_id": 750,
+    "n_captions": 7216,
+    "spearman_originality_z": -0.09836179032365253,
+    "originality_check": {
+      "share_identical": 0.9776884700665188,
+      "max_abs_difference": 0.0013165188470066758,
+      "spearman": 0.9999999921914425
+    },
+    "map_trust_spearman_isolation_2d_originality": 0.47411031373485696,
+    "top10_originality_pct": [
+      0.6425,
+      0.3893,
+      0.5895,
+      0.5752,
+      0.0892,
+      0.163,
+      0.1763,
+      0.4492,
+      0.1343,
+      0.7133
+    ],
+    "f17": [
+      {
+        "slot": "very common",
+        "caption": "This isn't what they mean by herd immunity.",
+        "rank": 212,
+        "mean": 1.587360594795539,
+        "votes": 269,
+        "z_score": 2.693088204529304,
+        "originality_pct": 0.0002771618625277162,
+        "neighbours": [
+          {
+            "caption": "I don’t think this is what they mean by herd immunity.",
+            "cosine_distance": 0.02179253101348877,
+            "originality_pct": 0.0001385809312638581
+          },
+          {
+            "caption": "I don’t think this is what they meant when they said herd immunity",
+            "cosine_distance": 0.05702239274978638,
+            "originality_pct": 0.0024944567627494456
+          },
+          {
+            "caption": "Is this what they meant by herd immunity?!!",
+            "cosine_distance": 0.062313616275787354,
+            "originality_pct": 0.0018015521064301552
+          }
+        ]
+      },
+      {
+        "slot": "median",
+        "caption": "I’m just saying you’re more of a herder and I’m more of a supervisor.",
+        "rank": 189,
+        "mean": 1.6006600660066006,
+        "votes": 303,
+        "z_score": 2.796712367840848,
+        "originality_pct": 0.5004157427937915,
+        "neighbours": [
+          {
+            "caption": "Don't be the herder. Be the influencer.",
+            "cosine_distance": 0.37075018882751465,
+            "originality_pct": 0.4302937915742794
+          },
+          {
+            "caption": "Sometimes, I feel like I’m not being herd.",
+            "cosine_distance": 0.3766789436340332,
+            "originality_pct": 0.15832871396895787
+          },
+          {
+            "caption": "Did you really just say your hard of herding?",
+            "cosine_distance": 0.3834790587425232,
+            "originality_pct": 0.25083148558758317
+          }
+        ]
+      },
+      {
+        "slot": "very original",
+        "caption": "Does this still spark joy, Walter?",
+        "rank": 336,
+        "mean": 1.5168539325842696,
+        "votes": 178,
+        "z_score": 2.14372847709476,
+        "originality_pct": 0.9921008869179601,
+        "neighbours": [
+          {
+            "caption": "Do you have some special relationship with that one, Ralph?",
+            "cosine_distance": 0.6324225664138794,
+            "originality_pct": 0.5046424611973392
+          },
+          {
+            "caption": "Look, Barry I know you want to be on Broadway but we're living in crazy times. Shepherding it is!",
+            "cosine_distance": 0.6400219798088074,
+            "originality_pct": 0.9219096452328159
+          },
+          {
+            "caption": "Happy, stop humming \"Atomic Dog,\"  Lucky barked. \"I need focus, not distraction.\"  Happy crooned,\" Bow-wow-wow-yippie-yo-yippie-yeah.",
+            "cosine_distance": 0.6557155251502991,
+            "originality_pct": 0.8334950110864745
+          }
+        ]
+      }
+    ]
+  },
+  "f13": {
+    "deciles": [
+      {
+        "decile": 1,
+        "n": 213871,
+        "mean_z_value": 0.25925695533559834,
+        "mean_z_ci_low": 0.24291901976097874,
+        "mean_z_ci_high": 0.27693601437561666,
+        "jackpot_value": 0.015565457682434738,
+        "jackpot_ci_low": 0.014892990025306018,
+        "jackpot_ci_high": 0.016343352807927303
+      },
+      {
+        "decile": 2,
+        "n": 214044,
+        "mean_z_value": 0.1355561873537539,
+        "mean_z_ci_low": 0.12492002057307273,
+        "mean_z_ci_high": 0.14572370915330882,
+        "jackpot_value": 0.01249743043486386,
+        "jackpot_ci_low": 0.011968847287717941,
+        "jackpot_ci_high": 0.013020943049852738
+      },
+      {
+        "decile": 3,
+        "n": 213950,
+        "mean_z_value": 0.08490044491017439,
+        "mean_z_ci_low": 0.07711280639849558,
+        "mean_z_ci_high": 0.09271978035389287,
+        "jackpot_value": 0.011493339565319,
+        "jackpot_ci_low": 0.011020668049963597,
+        "jackpot_ci_high": 0.011917459675679457
+      },
+      {
+        "decile": 4,
+        "n": 214090,
+        "mean_z_value": 0.041873074295870324,
+        "mean_z_ci_low": 0.03555736061180898,
+        "mean_z_ci_high": 0.04736861455518599,
+        "jackpot_value": 0.01029940679153627,
+        "jackpot_ci_low": 0.009877481686866581,
+        "jackpot_ci_high": 0.010705337362145724
+      },
+      {
+        "decile": 5,
+        "n": 214099,
+        "mean_z_value": 0.011511669812222663,
+        "mean_z_ci_low": 0.006428105115742815,
+        "mean_z_ci_high": 0.017018747409145614,
+        "jackpot_value": 0.009789863567788734,
+        "jackpot_ci_low": 0.00939654986024353,
+        "jackpot_ci_high": 0.010250070671120685
+      },
+      {
+        "decile": 6,
+        "n": 213961,
+        "mean_z_value": -0.008803801962514034,
+        "mean_z_ci_low": -0.014279467049533777,
+        "mean_z_ci_high": -0.0032898664769951892,
+        "jackpot_value": 0.009660639088432003,
+        "jackpot_ci_low": 0.009280809585968466,
+        "jackpot_ci_high": 0.010103382295133563
+      },
+      {
+        "decile": 7,
+        "n": 213992,
+        "mean_z_value": -0.0351419489348356,
+        "mean_z_ci_low": -0.04152359777612163,
+        "mean_z_ci_high": -0.028731595941260124,
+        "jackpot_value": 0.009355489924857003,
+        "jackpot_ci_low": 0.008961092987701822,
+        "jackpot_ci_high": 0.009792193807450049
+      },
+      {
+        "decile": 8,
+        "n": 214034,
+        "mean_z_value": -0.0709650778215098,
+        "mean_z_ci_low": -0.07780273086531928,
+        "mean_z_ci_high": -0.06330627909308195,
+        "jackpot_value": 0.008732257491800368,
+        "jackpot_ci_low": 0.00836685250928811,
+        "jackpot_ci_high": 0.00914842139420812
+      },
+      {
+        "decile": 9,
+        "n": 214100,
+        "mean_z_value": -0.13471927708465642,
+        "mean_z_ci_low": -0.14405110348220002,
+        "mean_z_ci_high": -0.12517626419106526,
+        "jackpot_value": 0.007272302662307333,
+        "jackpot_ci_low": 0.006874573198769167,
+        "jackpot_ci_high": 0.007685027706870194
+      },
+      {
+        "decile": 10,
+        "n": 214138,
+        "mean_z_value": -0.2830890529553337,
+        "mean_z_ci_low": -0.29640518774655195,
+        "mean_z_ci_high": -0.2699205905429721,
+        "jackpot_value": 0.004478420457835601,
+        "jackpot_ci_low": 0.004156331444078221,
+        "jackpot_ci_high": 0.004790319203249891
+      }
+    ],
+    "best_middle_decile": 2,
+    "differences": {
+      "10_minus_1": {
+        "mean_z": {
+          "value": -0.542346008290932,
+          "ci_low": -0.5716110622077742,
+          "ci_high": -0.5152739763002708
+        },
+        "jackpot": {
+          "value": -0.011087037224599137,
+          "ci_low": -0.012021360443437863,
+          "ci_high": -0.01025359666228112
+        }
+      },
+      "best_minus_1": {
+        "mean_z": {
+          "value": -0.12370076798184443,
+          "ci_low": -0.13599164840540306,
+          "ci_high": -0.11124419462759902
+        },
+        "jackpot": {
+          "value": -0.003068027247570878,
+          "ci_low": -0.003988692002218686,
+          "ci_high": -0.0022447701924574693
+        }
+      },
+      "best_minus_10": {
+        "mean_z": {
+          "value": 0.4186452403090876,
+          "ci_low": 0.3959072812457566,
+          "ci_high": 0.44031874500880724
+        },
+        "jackpot": {
+          "value": 0.00801900997702826,
+          "ci_low": 0.00737320479762195,
+          "ci_high": 0.00870025152735798
+        }
+      }
+    }
+  },
+  "bet2": {
+    "best_decile": 1,
+    "decile_10_minus_1": {
+      "value": -0.542346008290932,
+      "ci_low": -0.5716110622077742,
+      "ci_high": -0.5152739763002708
+    },
+    "best_minus_1": {
+      "value": -0.12370076798184443,
+      "ci_low": -0.13599164840540306,
+      "ci_high": -0.11124419462759902
+    },
+    "best_minus_10": {
+      "value": 0.4186452403090876,
+      "ci_low": 0.3959072812457566,
+      "ci_high": 0.44031874500880724
+    },
+    "answer": "false",
+    "rule": "sweet-spot if the best decile is in 2-9 and its differences with decile 1 and decile 10 both have a 95% CI above 0; else true if decile 10 - decile 1 has a CI above 0; else false"
+  },
+  "f15": {
+    "implicit": {
+      "value": 0.4843409974888245,
+      "ci_low": 0.4777529103945005,
+      "ci_high": 0.4910792813757352,
+      "n": 447646
+    },
+    "explicit": {
+      "value": 0.4190172142271377,
+      "ci_low": 0.4098719601113355,
+      "ci_high": 0.4279028657284757,
+      "n": 451167
+    },
+    "general": {
+      "value": 0.5959989672733529,
+      "ci_low": 0.5876745005899525,
+      "ci_high": 0.6046574524022257,
+      "n": 454770
+    }
+  },
+  "f16": {
+    "n_captions": 1353568,
+    "r_squared": 0.024150464354767642,
+    "n_left_out_no_word": 15,
+    "coefficients": {
+      "Intercept": {
+        "value": 0.44280827369709674,
+        "ci_low": 0.4043048323746545,
+        "ci_high": 0.481311715019539,
+        "p": 1.6628724057789341e-112
+      },
+      "explicit (vs general)": {
+        "value": -0.2429702602002911,
+        "ci_low": -0.27989645418409914,
+        "ci_high": -0.20604406621648308,
+        "p": 4.719526269753816e-38
+      },
+      "implicit (vs general)": {
+        "value": -0.09250096110337268,
+        "ci_low": -0.12515964181195333,
+        "ci_high": -0.05984228039479203,
+        "p": 2.835322267913765e-08
+      },
+      "originality (general captions)": {
+        "value": -0.6231353468073735,
+        "ci_low": -0.6711582839528931,
+        "ci_high": -0.5751124096618538,
+        "p": 1.1146887257799441e-142
+      },
+      "originality x explicit (extra)": {
+        "value": 0.20696658881009888,
+        "ci_low": 0.15503067110544752,
+        "ci_high": 0.2589025065147502,
+        "p": 5.694785584090583e-15
+      },
+      "originality x implicit (extra)": {
+        "value": 0.08749672304748056,
+        "ci_low": 0.0438879759985332,
+        "ci_high": 0.13110547009642792,
+        "p": 8.407477611579233e-05
+      },
+      "log(number of words)": {
+        "value": -0.0284996613695503,
+        "ci_low": -0.04019902133088461,
+        "ci_high": -0.016800301408215982,
+        "p": 1.801760350473566e-06
+      }
+    },
+    "originality_effect_least_to_most_original": {
+      "general": {
+        "value": -0.6231353468073735,
+        "ci_low": -0.6711582839528931,
+        "ci_high": -0.5751124096618538
+      },
+      "implicit": {
+        "value": -0.5356386237598929,
+        "ci_low": -0.5862315189393589,
+        "ci_high": -0.48504572858042694
+      },
+      "explicit": {
+        "value": -0.4161687579972746,
+        "ci_low": -0.4605047181049563,
+        "ci_high": -0.3718327978895929
+      }
+    },
+    "without_length": {
+      "coefficients": {
+        "Intercept": {
+          "value": 0.3842155604447961,
+          "ci_low": 0.3525678268752734,
+          "ci_high": 0.4158632940143188,
+          "p": 3.7886044142066157e-125
+        },
+        "explicit (vs general)": {
+          "value": -0.24690774634654167,
+          "ci_low": -0.2836998866131596,
+          "ci_high": -0.21011560607992377,
+          "p": 1.6336199207413688e-39
+        },
+        "implicit (vs general)": {
+          "value": -0.09287770260660488,
+          "ci_low": -0.12555808657920073,
+          "ci_high": -0.06019731863400904,
+          "p": 2.5441681929571396e-08
+        },
+        "originality (general captions)": {
+          "value": -0.6248592451790801,
+          "ci_low": -0.6729424636691483,
+          "ci_high": -0.5767760266890118,
+          "p": 4.18998325612436e-143
+        },
+        "originality x explicit (extra)": {
+          "value": 0.19907950640365307,
+          "ci_low": 0.14656070364339235,
+          "ci_high": 0.2515983091639138,
+          "p": 1.0900553489400232e-13
+        },
+        "originality x implicit (extra)": {
+          "value": 0.08417217918505561,
+          "ci_low": 0.04042599657472518,
+          "ci_high": 0.12791836179538604,
+          "p": 0.00016248172249843282
+        }
+      },
+      "originality_effect_least_to_most_original": {
+        "general": {
+          "value": -0.6248592451790801,
+          "ci_low": -0.6729424636691483,
+          "ci_high": -0.5767760266890118
+        },
+        "implicit": {
+          "value": -0.5406870659940245,
+          "ci_low": -0.5912362653284171,
+          "ci_high": -0.4901378666596319
+        },
+        "explicit": {
+          "value": -0.425779738775427,
+          "ci_low": -0.4706125915884494,
+          "ci_high": -0.3809468859624046
+        }
+      }
+    },
+    "squared": {
+      "coefficients": {
+        "Intercept": {
+          "value": 0.4127115419614806,
+          "ci_low": 0.372552176485447,
+          "ci_high": 0.4528709074375142,
+          "p": 3.1474455953332524e-90
+        },
+        "explicit (vs general)": {
+          "value": -0.23176876628376852,
+          "ci_low": -0.26845985564279695,
+          "ci_high": -0.1950776769247401,
+          "p": 3.32762190271485e-35
+        },
+        "implicit (vs general)": {
+          "value": -0.08522341696487434,
+          "ci_low": -0.1173003262183014,
+          "ci_high": -0.053146507711447286,
+          "p": 1.9158442047216308e-07
+        },
+        "originality (general captions)": {
+          "value": -0.42841361724711097,
+          "ci_low": -0.5172405311436568,
+          "ci_high": -0.3395867033505652,
+          "p": 3.294528447685712e-21
+        },
+        "originality x explicit (extra)": {
+          "value": 0.1790752708433055,
+          "ci_low": 0.12582016914568447,
+          "ci_high": 0.2323303725409265,
+          "p": 4.381630067179389e-11
+        },
+        "originality x implicit (extra)": {
+          "value": 0.06938911702582773,
+          "ci_low": 0.026463651804557772,
+          "ci_high": 0.11231458224709769,
+          "p": 0.0015334034893907786
+        },
+        "log(number of words)": {
+          "value": -0.03130843076084626,
+          "ci_low": -0.04311911348004392,
+          "ci_high": -0.019497748041648597,
+          "p": 2.0407792363389177e-07
+        },
+        "originality squared": {
+          "value": -0.1813432666506005,
+          "ci_low": -0.2460949002228024,
+          "ci_high": -0.1165916330783986,
+          "p": 4.0405470090722464e-08
+        }
+      },
+      "vertex_originality_general": -1.1812228409686374
+    }
+  },
+  "f14": {
+    "O": {
+      "n": 642272,
+      "mean_z": {
+        "value": -0.16294102858605577,
+        "ci_low": -0.17187607823886694,
+        "ci_high": -0.15367709871406995
+      },
+      "box": {
+        "min": -3.0558364423077493,
+        "lower_fence": -2.3945119224597335,
+        "Q1": -0.7893843784426093,
+        "median": -0.3051110854914778,
+        "Q3": 0.2856929062939459,
+        "upper_fence": 1.89830458450258,
+        "max": 14.337167361696462
+      }
+    },
+    "C": {
+      "n": 1498007,
+      "mean_z": {
+        "value": 0.06986112902811777,
+        "ci_low": 0.06589351043041,
+        "ci_high": 0.07369087464407217
+      },
+      "box": {
+        "min": -3.0870237370909996,
+        "lower_fence": -2.380566233541665,
+        "Q1": -0.6169179702650129,
+        "median": -0.09504431492443849,
+        "Q3": 0.5605809666933088,
+        "upper_fence": 2.326807192922241,
+        "max": 11.362557860282825
+      }
+    },
+    "difference_O_minus_C": {
+      "value": -0.23280215761417355,
+      "ci_low": -0.24556695288293912,
+      "ci_high": -0.21957060914447998
+    }
+  },
+  "f18": {
+    "points": [
+      {
+        "humour_type": "explicit",
+        "words": 2,
+        "mean_z": -0.01938614240308774,
+        "n": 1645
+      },
+      {
+        "humour_type": "explicit",
+        "words": 3,
+        "mean_z": -0.127649533114111,
+        "n": 4066
+      },
+      {
+        "humour_type": "explicit",
+        "words": 4,
+        "mean_z": -0.04959559699519169,
+        "n": 9627
+      },
+      {
+        "humour_type": "explicit",
+        "words": 5,
+        "mean_z": -0.02412627176954631,
+        "n": 18187
+      },
+      {
+        "humour_type": "explicit",
+        "words": 6,
+        "mean_z": -0.001184835198426702,
+        "n": 28582
+      },
+      {
+        "humour_type": "explicit",
+        "words": 7,
+        "mean_z": 0.005577355439049375,
+        "n": 37924
+      },
+      {
+        "humour_type": "explicit",
+        "words": 8,
+        "mean_z": 0.011110354637302661,
+        "n": 43186
+      },
+      {
+        "humour_type": "explicit",
+        "words": 9,
+        "mean_z": 0.00811833435639403,
+        "n": 44445
+      },
+      {
+        "humour_type": "explicit",
+        "words": 10,
+        "mean_z": 0.002017127549988346,
+        "n": 42373
+      },
+      {
+        "humour_type": "explicit",
+        "words": 11,
+        "mean_z": 0.0035087117783252015,
+        "n": 38460
+      },
+      {
+        "humour_type": "explicit",
+        "words": 12,
+        "mean_z": -0.017583783356474647,
+        "n": 33338
+      },
+      {
+        "humour_type": "explicit",
+        "words": 13,
+        "mean_z": -0.025945948396755972,
+        "n": 28303
+      },
+      {
+        "humour_type": "explicit",
+        "words": 14,
+        "mean_z": -0.040356834124143676,
+        "n": 23588
+      },
+      {
+        "humour_type": "explicit",
+        "words": 15,
+        "mean_z": -0.06346316254007624,
+        "n": 19198
+      },
+      {
+        "humour_type": "explicit",
+        "words": 16,
+        "mean_z": -0.09006860936325206,
+        "n": 15449
+      },
+      {
+        "humour_type": "explicit",
+        "words": 17,
+        "mean_z": -0.10870493256080331,
+        "n": 12551
+      },
+      {
+        "humour_type": "explicit",
+        "words": 18,
+        "mean_z": -0.1328590418830985,
+        "n": 10010
+      },
+      {
+        "humour_type": "explicit",
+        "words": 19,
+        "mean_z": -0.145822481785072,
+        "n": 7768
+      },
+      {
+        "humour_type": "explicit",
+        "words": 20,
+        "mean_z": -0.19062025246710443,
+        "n": 6038
+      },
+      {
+        "humour_type": "explicit",
+        "words": 21,
+        "mean_z": -0.21277312706756446,
+        "n": 4733
+      },
+      {
+        "humour_type": "explicit",
+        "words": 22,
+        "mean_z": -0.26183517180917365,
+        "n": 3779
+      },
+      {
+        "humour_type": "explicit",
+        "words": 23,
+        "mean_z": -0.26861213634058717,
+        "n": 3100
+      },
+      {
+        "humour_type": "explicit",
+        "words": 24,
+        "mean_z": -0.2850009029371905,
+        "n": 2489
+      },
+      {
+        "humour_type": "explicit",
+        "words": 25,
+        "mean_z": -0.3105929325137278,
+        "n": 1972
+      },
+      {
+        "humour_type": "explicit",
+        "words": 26,
+        "mean_z": -0.32134205378381114,
+        "n": 1612
+      },
+      {
+        "humour_type": "explicit",
+        "words": 27,
+        "mean_z": -0.3554388666135617,
+        "n": 1242
+      },
+      {
+        "humour_type": "explicit",
+        "words": 28,
+        "mean_z": -0.34202955646587097,
+        "n": 1074
+      },
+      {
+        "humour_type": "explicit",
+        "words": 29,
+        "mean_z": -0.3865498072303496,
+        "n": 865
+      },
+      {
+        "humour_type": "explicit",
+        "words": 30,
+        "mean_z": -0.37656788871573377,
+        "n": 743
+      },
+      {
+        "humour_type": "explicit",
+        "words": 31,
+        "mean_z": -0.4208888218775952,
+        "n": 580
+      },
+      {
+        "humour_type": "explicit",
+        "words": 32,
+        "mean_z": -0.4243239713495042,
+        "n": 532
+      },
+      {
+        "humour_type": "explicit",
+        "words": 33,
+        "mean_z": -0.5327418953661932,
+        "n": 437
+      },
+      {
+        "humour_type": "explicit",
+        "words": 34,
+        "mean_z": -0.524438843145789,
+        "n": 342
+      },
+      {
+        "humour_type": "explicit",
+        "words": 35,
+        "mean_z": -0.4662690898046161,
+        "n": 324
+      },
+      {
+        "humour_type": "explicit",
+        "words": 36,
+        "mean_z": -0.46934104128294213,
+        "n": 288
+      },
+      {
+        "humour_type": "explicit",
+        "words": 37,
+        "mean_z": -0.48267145912718196,
+        "n": 270
+      },
+      {
+        "humour_type": "explicit",
+        "words": 38,
+        "mean_z": -0.5321015654543361,
+        "n": 219
+      },
+      {
+        "humour_type": "explicit",
+        "words": 40,
+        "mean_z": -0.5516303295366382,
+        "n": 1457
+      },
+      {
+        "humour_type": "general",
+        "words": 1,
+        "mean_z": -0.3110703182571671,
+        "n": 2767
+      },
+      {
+        "humour_type": "general",
+        "words": 2,
+        "mean_z": -0.1529129378099913,
+        "n": 6811
+      },
+      {
+        "humour_type": "general",
+        "words": 3,
+        "mean_z": -0.059267709940838256,
+        "n": 13922
+      },
+      {
+        "humour_type": "general",
+        "words": 4,
+        "mean_z": -0.020427009372844945,
+        "n": 24879
+      },
+      {
+        "humour_type": "general",
+        "words": 5,
+        "mean_z": 0.019114642991697735,
+        "n": 36603
+      },
+      {
+        "humour_type": "general",
+        "words": 6,
+        "mean_z": 0.03737956325992247,
+        "n": 46416
+      },
+      {
+        "humour_type": "general",
+        "words": 7,
+        "mean_z": 0.04268746405185778,
+        "n": 51292
+      },
+      {
+        "humour_type": "general",
+        "words": 8,
+        "mean_z": 0.05101572589571126,
+        "n": 50464
+      },
+      {
+        "humour_type": "general",
+        "words": 9,
+        "mean_z": 0.0533639793089955,
+        "n": 45533
+      },
+      {
+        "humour_type": "general",
+        "words": 10,
+        "mean_z": 0.06262517375756547,
+        "n": 39185
+      },
+      {
+        "humour_type": "general",
+        "words": 11,
+        "mean_z": 0.04974097870340163,
+        "n": 31584
+      },
+      {
+        "humour_type": "general",
+        "words": 12,
+        "mean_z": 0.02634048557298482,
+        "n": 25083
+      },
+      {
+        "humour_type": "general",
+        "words": 13,
+        "mean_z": 0.01244263828794794,
+        "n": 19533
+      },
+      {
+        "humour_type": "general",
+        "words": 14,
+        "mean_z": 1.654516131160953e-05,
+        "n": 15105
+      },
+      {
+        "humour_type": "general",
+        "words": 15,
+        "mean_z": -0.04630682910658786,
+        "n": 11154
+      },
+      {
+        "humour_type": "general",
+        "words": 16,
+        "mean_z": -0.06568458034736693,
+        "n": 8466
+      },
+      {
+        "humour_type": "general",
+        "words": 17,
+        "mean_z": -0.07933993218653242,
+        "n": 6332
+      },
+      {
+        "humour_type": "general",
+        "words": 18,
+        "mean_z": -0.13563126798872918,
+        "n": 4677
+      },
+      {
+        "humour_type": "general",
+        "words": 19,
+        "mean_z": -0.11977972273240604,
+        "n": 3490
+      },
+      {
+        "humour_type": "general",
+        "words": 20,
+        "mean_z": -0.20772802672851443,
+        "n": 2556
+      },
+      {
+        "humour_type": "general",
+        "words": 21,
+        "mean_z": -0.16215628484110112,
+        "n": 1919
+      },
+      {
+        "humour_type": "general",
+        "words": 22,
+        "mean_z": -0.25105748524569166,
+        "n": 1438
+      },
+      {
+        "humour_type": "general",
+        "words": 23,
+        "mean_z": -0.308982531727683,
+        "n": 1140
+      },
+      {
+        "humour_type": "general",
+        "words": 24,
+        "mean_z": -0.34674362803882985,
+        "n": 850
+      },
+      {
+        "humour_type": "general",
+        "words": 25,
+        "mean_z": -0.317672230522532,
+        "n": 636
+      },
+      {
+        "humour_type": "general",
+        "words": 26,
+        "mean_z": -0.32910958483953945,
+        "n": 556
+      },
+      {
+        "humour_type": "general",
+        "words": 27,
+        "mean_z": -0.3469353555209086,
+        "n": 410
+      },
+      {
+        "humour_type": "general",
+        "words": 28,
+        "mean_z": -0.4256267450681095,
+        "n": 301
+      },
+      {
+        "humour_type": "general",
+        "words": 29,
+        "mean_z": -0.4706447946604888,
+        "n": 255
+      },
+      {
+        "humour_type": "general",
+        "words": 30,
+        "mean_z": -0.5009256777738387,
+        "n": 203
+      },
+      {
+        "humour_type": "general",
+        "words": 40,
+        "mean_z": -0.5680772928026224,
+        "n": 342
+      },
+      {
+        "humour_type": "implicit",
+        "words": 1,
+        "mean_z": -0.18063383408379752,
+        "n": 1482
+      },
+      {
+        "humour_type": "implicit",
+        "words": 2,
+        "mean_z": -0.057262749462995664,
+        "n": 4537
+      },
+      {
+        "humour_type": "implicit",
+        "words": 3,
+        "mean_z": -0.018502163748430115,
+        "n": 10154
+      },
+      {
+        "humour_type": "implicit",
+        "words": 4,
+        "mean_z": 0.0255663154903333,
+        "n": 19879
+      },
+      {
+        "humour_type": "implicit",
+        "words": 5,
+        "mean_z": 0.04921944196820892,
+        "n": 31616
+      },
+      {
+        "humour_type": "implicit",
+        "words": 6,
+        "mean_z": 0.05877313651477582,
+        "n": 42011
+      },
+      {
+        "humour_type": "implicit",
+        "words": 7,
+        "mean_z": 0.057499792872825264,
+        "n": 47972
+      },
+      {
+        "humour_type": "implicit",
+        "words": 8,
+        "mean_z": 0.06965209943305874,
+        "n": 49698
+      },
+      {
+        "humour_type": "implicit",
+        "words": 9,
+        "mean_z": 0.06849510947565464,
+        "n": 46072
+      },
+      {
+        "humour_type": "implicit",
+        "words": 10,
+        "mean_z": 0.0653269526194864,
+        "n": 40377
+      },
+      {
+        "humour_type": "implicit",
+        "words": 11,
+        "mean_z": 0.056169193236511615,
+        "n": 33995
+      },
+      {
+        "humour_type": "implicit",
+        "words": 12,
+        "mean_z": 0.03703265495526239,
+        "n": 27477
+      },
+      {
+        "humour_type": "implicit",
+        "words": 13,
+        "mean_z": 0.02714765186109018,
+        "n": 21582
+      },
+      {
+        "humour_type": "implicit",
+        "words": 14,
+        "mean_z": -0.008073072280849034,
+        "n": 16611
+      },
+      {
+        "humour_type": "implicit",
+        "words": 15,
+        "mean_z": -0.020646412570105424,
+        "n": 12921
+      },
+      {
+        "humour_type": "implicit",
+        "words": 16,
+        "mean_z": -0.05465522335527697,
+        "n": 9665
+      },
+      {
+        "humour_type": "implicit",
+        "words": 17,
+        "mean_z": -0.07543313857503373,
+        "n": 7448
+      },
+      {
+        "humour_type": "implicit",
+        "words": 18,
+        "mean_z": -0.09991340069964291,
+        "n": 5697
+      },
+      {
+        "humour_type": "implicit",
+        "words": 19,
+        "mean_z": -0.13650196838468429,
+        "n": 4198
+      },
+      {
+        "humour_type": "implicit",
+        "words": 20,
+        "mean_z": -0.16854945420467374,
+        "n": 3242
+      },
+      {
+        "humour_type": "implicit",
+        "words": 21,
+        "mean_z": -0.17396117656829765,
+        "n": 2444
+      },
+      {
+        "humour_type": "implicit",
+        "words": 22,
+        "mean_z": -0.17258699908157962,
+        "n": 1861
+      },
+      {
+        "humour_type": "implicit",
+        "words": 23,
+        "mean_z": -0.2998738757166683,
+        "n": 1424
+      },
+      {
+        "humour_type": "implicit",
+        "words": 24,
+        "mean_z": -0.2260316746737687,
+        "n": 1098
+      },
+      {
+        "humour_type": "implicit",
+        "words": 25,
+        "mean_z": -0.2586291998824596,
+        "n": 787
+      },
+      {
+        "humour_type": "implicit",
+        "words": 26,
+        "mean_z": -0.32696180854103063,
+        "n": 632
+      },
+      {
+        "humour_type": "implicit",
+        "words": 27,
+        "mean_z": -0.3006483275409329,
+        "n": 461
+      },
+      {
+        "humour_type": "implicit",
+        "words": 28,
+        "mean_z": -0.3626859278984421,
+        "n": 388
+      },
+      {
+        "humour_type": "implicit",
+        "words": 29,
+        "mean_z": -0.43679023747437495,
+        "n": 333
+      },
+      {
+        "humour_type": "implicit",
+        "words": 30,
+        "mean_z": -0.3346060618417964,
+        "n": 244
+      },
+      {
+        "humour_type": "implicit",
+        "words": 31,
+        "mean_z": -0.42616917272628485,
+        "n": 200
+      },
+      {
+        "humour_type": "implicit",
+        "words": 40,
+        "mean_z": -0.5080545393848864,
+        "n": 342
+      }
+    ],
+    "spearman_n_words_originality": 0.06431219926125205,
+    "spearman_n_words_z": -0.057029876362907704
+  }
+}

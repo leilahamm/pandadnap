@@ -1406,6 +1406,39 @@ footer .footer-links .fa-stack-2x {
   font-size: 0.8rem;
 }
 
+/* ============================================= chapter 4: originality */
+.dataset-stats.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jackpot-odds.is-three dt {
+  text-transform: none;
+}
+.jackpot-odds .cat-dot.cat-original {
+  color: var(--cat-original); /* the dark gold would vanish on the dark tile */
+}
+.neighbours-table th,
+.neighbours-table td {
+  vertical-align: top;
+}
+.neighbours-table tbody + tbody {
+  border-top: 2px solid var(--line);
+}
+.neighbours-table .neighbours-main th {
+  font-weight: 700;
+  text-align: left;
+}
+.neighbours-table tbody tr:not(.neighbours-main) td:first-child {
+  padding-left: 1.2rem;
+}
+.neighbours-slot {
+  display: block;
+  color: #a7841d; /* as .cat-dot.cat-original */
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* ============================================== chapter 6 winners wall */
 .winners-wall {
   display: grid;
@@ -1665,7 +1698,8 @@ footer .footer-links .fa-stack-2x {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .category-guide dl,
-  .dataset-stats {
+  .dataset-stats,
+  .dataset-stats.is-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
