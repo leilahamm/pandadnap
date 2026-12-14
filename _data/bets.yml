@@ -28,18 +28,17 @@ bet2:
 
 bet3:
   number: 3
-  question: "Are implicit captions more likely to end up both in the top 1 % AND in the bottom half?"
+  question: "Subtle and original: implicit captions that nobody else wrote. Where does this strategy land?"
   options:
-    - key: both
-      label: "Yes, more jackpots and more flops"
-    - key: jackpots
-      label: "Only more jackpots"
-    - key: flops
-      label: "Only more flops"
-    - key: none
-      label: "Neither"
-  answer:
-  explanation: "Figure 14 compares each category with the 1 % and 50 % reference lines."
+    - key: funny-risky
+      label: "Funny but risky"
+    - key: funny-safe
+      label: "Funny and safe"
+    - key: risky-flop
+      label: "Risky for nothing"
+    - key: safe-flop
+      label: "Neither funny nor risky"
+  # answer and explanation: passed by chapter 5 from _data/ch5_numbers.json
 
 bet4:
   number: 4
@@ -51,5 +50,4 @@ bet4:
       label: "No different"
     - key: less
       label: "Less divisive: it pleases everyone"
-  answer:
-  explanation: "Figure 15 compares the polarisation P of the winners with ranks 2–50."
+  # answer and explanation: passed by chapter 6 from _data/ch6_numbers.json

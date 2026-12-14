@@ -1464,8 +1464,44 @@ footer .footer-links .fa-stack-2x {
   margin: 0.5rem 0 0;
   color: var(--muted-ink);
 }
+.winner-card img {
+  display: block;
+  width: 100%;
+  height: 7.5rem;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+.winner-card .winner-caption {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+.winner-card .winner-meta {
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.winner-side {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.winner-card.is-divisive .winner-side { color: var(--red); }
+.winner-card.is-consensual .winner-side { color: var(--felt); }
 
-/* ================================================ chapter 7: advice */
+/* ============================================ chapter 7: the fine print */
+.fine-print {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  padding-left: 1.2rem;
+}
+.fine-print li {
+  margin-bottom: 0.45rem;
+}
+
+/* ================================================ chapter 8: advice */
 .advice-list {
   display: grid;
   gap: 0.9rem;

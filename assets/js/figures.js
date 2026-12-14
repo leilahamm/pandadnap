@@ -195,6 +195,58 @@
     },
     "f18.json": { trace: byCategory },
     "f11.json": { trace: byCategory, narrowStack: true, narrowHeight: 640, layout: { margin: { b: 84 }, legend: { traceorder: "normal", y: -0.2, yanchor: "top" } } },
+    // chapter 5: one bubble per strategy, coloured by kind; filled = original, open = common
+    "f19.json": {
+      trace: function (t) {
+        const c = CAT[t.legendgroup] || C.ink;
+        return {
+          marker: { color: c, line: { color: c } },
+          textfont: { color: C.ink, size: 12 },
+          error_x: { color: C.mutedInk, thickness: 1 },
+          error_y: { color: C.mutedInk, thickness: 1 },
+        };
+      },
+      narrowText: function (s) { return s; },
+      narrowHeight: 480,
+    },
+    // the three votes in greys, light to dark (not category colours)
+    "f20.json": {
+      trace: function (t) {
+        return { marker: { color: { "not funny": "#cfc6b4", "somewhat funny": "#8f877a", funny: C.ink }[t.name] } };
+      },
+      // the captions under the bars wrap; "mean … / P* = …" keeps its two short lines
+      narrowText: function (s) { return s.charAt(0) === "“" ? wrapMiddle(s) : s; },
+      narrowHeight: 360,
+      layout: { margin: { r: 80, b: 70 }, legend: { traceorder: "normal" } },
+    },
+    "f21.json": {
+      trace: function (t) {
+        if (t.type === "heatmap") return { colorscale: [[0, C.line], [1, C.ink]] };
+        return { line: { color: /largest/.test(t.name) ? C.ink : C.mutedInk } };
+      },
+      narrowHeight: 420,
+      layout: { legend: { y: -0.22, yanchor: "top" }, margin: { b: 96 } },
+    },
+    "f23.json": {
+      trace: function (t) { return merge(byCategory(t), { line: { color: CAT[t.name], width: 2 }, marker: { size: 7 } }); },
+    },
+    "f23b.json": {
+      trace: function (t) { return merge(byCategory(t), { line: { color: CAT[t.name], width: 2 }, marker: { size: 7 } }); },
+    },
+    // chapter 6: neutral boxes, the winners' points by kind
+    "f24.json": {
+      trace: function (t) {
+        if (t.type === "box") return { line: { color: C.ink, width: 1.5 }, fillcolor: "rgba(184, 145, 58, 0.12)" };
+        if (t.legendgroup === "no label") return { marker: { color: C.grey, symbol: "circle-open" } };
+        return CAT[t.legendgroup] ? { marker: { color: CAT[t.legendgroup] } } : {};
+      },
+      layout: { legend: { y: -0.16, yanchor: "top" }, margin: { b: 80 } },
+    },
+    // chapter 7: drawn panel by panel (data-panel); the main setting is the diamond
+    "f25.json": {
+      trace: function () { return { marker: { color: C.felt }, error_x: { color: C.mutedInk, thickness: 1.5, width: 4 } }; },
+      layout: { margin: { t: 8, b: 44 }, yaxis: { showticklabels: true, gridcolor: "rgba(0,0,0,0)", tickfont: { size: 12, color: C.ink } } },
+    },
   };
 
   const CONFIG = { responsive: true, displayModeBar: false };

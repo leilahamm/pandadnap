@@ -130,60 +130,49 @@ fig10d:
 
 fig11:
   number: 11
-  title: "Standard deviation follows the mean"
-  input: "mean, standard deviation of votes"
-  axes: "hexbin · x: mean rating (1–3) · y: SD of votes · ρ = 0.96"
-  message: "Raw standard deviation does not measure polarisation."
-  owner: "To assign"
-  src:
-  height: 400
+  title: "Return and risk of each strategy"
+  json: f19.json
+  message: "Filled = original, open = common, bigger = more often in the top 1 %. The common strategies sit at the top right, the original ones at the bottom left: less funny and less risky."
+  height: 520
 
 fig12:
   number: 12
-  title: "The vote triangle"
-  input: "shares of not_funny, somewhat_funny, funny (sample of 5,000)"
-  axes: "ternary plot zoomed on the “not funny” corner · dashed lines of equal mean · colour: category"
-  message: "On one line: consensual on one side, divisive on the other."
-  owner: "To assign"
-  src:
-  height: 480
+  title: "Same mean, two ways to get there"
+  json: f20.json
+  message: "The first caption gets a calm “meh”. The second splits the room between “not funny” and “funny”. The mean alone cannot tell them apart."
+  height: 300
 
 fig13:
   number: 13
-  title: "Risk and return"
-  input: "one point per strategy (4, or 9 = category × originality tercile)"
-  axes: "x: risk (median P, or IQR of z: pick one) · y: mean z · size: P(top 1 %)"
-  message: "The answer in a single picture."
-  owner: "To assign"
-  src:
-  height: 440
+  title: "Why not the raw standard deviation?"
+  json: f21.json
+  message: "The spread of the votes is boxed in by the mean: between the two dashed curves. P* says where a caption sits between them."
+  height: 460
 
 fig14:
   number: 14
-  title: "The payout table"
-  input: "share in the top 1 % and in the bottom half, by category"
-  axes: "grouped bars · y: probability (%) · reference lines at 1 % and 50 %"
-  message: "Above both lines = truly risky and rewarding."
-  owner: "To assign"
-  src:
+  title: "Do implicit captions split the room more, at equal mean?"
+  json: f23.json
+  message: "The three curves lie on top of each other: at equal mean, implicit captions divide the voters no more than the others."
+  height: 420
+
+fig14b:
+  number: "14b"
+  title: "The same comparison with P"
+  json: f23b.json
+  message: "Same conclusion with the other measure."
   height: 380
 
 fig15:
   number: 15
-  title: "How divisive are the winners?"
-  input: "P of the #1 captions and of ranks 2–50"
-  axes: "box plot and points · y: P (above 0 = more divisive than its mean predicts) · line at 0"
-  message: "Do winners divide the room or bring it together?"
-  owner: "To assign"
-  src:
-  height: 380
+  title: "Are the winners more divisive than their followers?"
+  json: f24.json
+  message: "The box of the winners sits higher: the #1 tends to split the room more than the captions just behind it."
+  height: 460
 
 fig16:
   number: 16
-  title: "Robustness to the vote filter"
-  input: "results of figures 6 and 13 with a 0-, 10- and 20-vote filter"
-  axes: "small multiples, side by side"
-  message: "Do the conclusions survive a different filter?"
-  owner: "Fabio"
-  src:
-  height: 340
+  title: "Checking the dice"
+  json: f25.json
+  message: "Every setting keeps each result on the same side of zero."
+  height: 300

@@ -1,0 +1,145 @@
+{
+  "followers": [
+    2,
+    20
+  ],
+  "n_contests": 362,
+  "mean_difference": {
+    "value": 0.03540691573697994,
+    "ci_low": 0.02640518613589928,
+    "ci_high": 0.044332838402449073
+  },
+  "median_difference": 0.038582228125143725,
+  "share_winner_more_divisive": {
+    "value": 0.7209944751381215,
+    "ci_low": 0.6740331491712708,
+    "ci_high": 0.7652624309392264
+  },
+  "answer": "more",
+  "median_mean_winners": 1.8978900986264735,
+  "median_mean_followers": 1.7614025218041367,
+  "same_mean_check": {
+    "width": 0.02,
+    "min_captions": 30,
+    "median_reference_size": 702,
+    "n_contests": 306,
+    "mean_difference": {
+      "value": 0.04300827719806173,
+      "ci_low": 0.03516263298921249,
+      "ci_high": 0.05058124241821388
+    },
+    "median_difference": 0.03860411888701942,
+    "share_winner_more_divisive": {
+      "value": 0.7777777777777778,
+      "ci_low": 0.7287581699346405,
+      "ci_high": 0.8202614379084967
+    },
+    "answer": "more"
+  },
+  "median_p_star_winners": 0.6077931609508165,
+  "median_p_star_followers": 0.5714285714285715,
+  "winners_by_label": {
+    "implicit": {
+      "n": 67,
+      "median_difference": 0.02343424156302576
+    },
+    "explicit": {
+      "n": 81,
+      "median_difference": 0.013426387504154147
+    },
+    "general": {
+      "n": 74,
+      "median_difference": 0.016074108085509853
+    }
+  },
+  "wall": [
+    {
+      "contest_id": 535,
+      "caption": "You and your surfaris.",
+      "label": "implicit",
+      "mean": 2.017933390264731,
+      "votes": 1171,
+      "p_star": 0.96,
+      "followers_p_star": 0.6261980830670927,
+      "difference": 0.3338019169329073,
+      "side": "divisive"
+    },
+    {
+      "contest_id": 581,
+      "caption": "Expect a chilly reception at the circumcision symposium.",
+      "label": "explicit",
+      "mean": 1.9355966050923614,
+      "votes": 2003,
+      "p_star": 0.8772678762006404,
+      "followers_p_star": 0.5714285714285714,
+      "difference": 0.305839304772069,
+      "side": "divisive"
+    },
+    {
+      "contest_id": 555,
+      "caption": "I'll never let go.",
+      "label": "general",
+      "mean": 2.6341961852861036,
+      "votes": 1468,
+      "p_star": 0.9087523277467412,
+      "followers_p_star": 0.6224489795918366,
+      "difference": 0.28630334815490455,
+      "side": "divisive"
+    },
+    {
+      "contest_id": 531,
+      "caption": "Let's stay in tonight. It's a zoo out there.",
+      "label": "implicit",
+      "mean": 2.1731551423590934,
+      "votes": 1721,
+      "p_star": 0.7926914968376669,
+      "followers_p_star": 0.5490196078431372,
+      "difference": 0.24367188899452974,
+      "side": "divisive"
+    },
+    {
+      "contest_id": 544,
+      "caption": "Given Mr Tell's declining accuracy with his bow and arrow, we're lucky the guys don't use Apples.",
+      "label": "implicit",
+      "mean": 1.9569536423841059,
+      "votes": 302,
+      "p_star": 0.4775086505190311,
+      "followers_p_star": 0.8292682926829268,
+      "difference": -0.3517596421638957,
+      "side": "consensual"
+    },
+    {
+      "contest_id": 665,
+      "caption": "Lunch is on me.",
+      "label": "general",
+      "mean": 2.5178380094448194,
+      "votes": 25200,
+      "p_star": 0.3593415637860081,
+      "followers_p_star": 0.6008076146524371,
+      "difference": -0.24146605086642903,
+      "side": "consensual"
+    },
+    {
+      "contest_id": 725,
+      "caption": "Wait, dad! Your glasses!",
+      "label": "explicit",
+      "mean": 2.241806492080916,
+      "votes": 6377,
+      "p_star": 0.6055842812823163,
+      "followers_p_star": 0.8083273510409189,
+      "difference": -0.20274306975860257,
+      "side": "consensual"
+    },
+    {
+      "contest_id": 709,
+      "caption": "You might want to try the stairs. This one only goes down and takes an eternity.",
+      "label": "implicit",
+      "mean": 2.2363737486095663,
+      "votes": 12590,
+      "p_star": 0.44615544688377884,
+      "followers_p_star": 0.6249719122163133,
+      "difference": -0.17881646533253448,
+      "side": "consensual"
+    }
+  ]
+}
