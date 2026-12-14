@@ -75,7 +75,7 @@ plotly: true
           <span class="eyebrow">Your dealer</span>
         </div>
         <h3 id="dealer-title">The hand is yours</h3>
-        <p id="dealer-message" aria-live="polite">Each hand costs nothing to play. Pick the crowd's favourite to win 2× the 10-token wager, the runner-up to win 1×; anything else loses the wager.</p>
+        <p id="dealer-message" aria-live="polite">Each hand costs nothing to play. Pick the crowd's favourite to win 2× the 10-token wager, the runner-up to win 1×. Anything else loses the wager.</p>
         <div class="result-panel" id="result-panel" aria-live="polite" hidden>
           <img id="pan-mood" class="result-marker" alt="" width="56" height="56" hidden>
           <span class="result-label">Hand result</span>
@@ -336,7 +336,7 @@ plotly: true
       <summary>Under the hood: E and R</summary>
       <p><strong>E (word level).</strong> For every pair of a caption word and a word of the cartoon's description, we compare their word vectors ({{ ch2.models.words }}). Each match is weighted so that words common to many cartoons' descriptions count less. E is the strongest of these matches. A caption is explicit if E ≥ {% include number.html value=ch2_th.E decimals=2 %}.</p>
       <p><strong>R (sentence level).</strong> We compare the whole caption with the description of each cartoon, as sentence vectors ({{ ch2.models.sentences }}). R is the share of the other {% include number.html value=ch2_others %} cartoons that are less similar to the caption than its own cartoon. A caption that is not explicit is implicit if R ≥ {% include number.html value=ch2_th.R decimals=2 %}, general otherwise.</p>
-      <p><strong>Choosing the thresholds.</strong> We labelled {% include number.html value=ch2.hand_labels.captions_labelled %} captions from {{ ch2_cal.labelled_contests | size }} contests by hand ({% include number.html value=ch2_hum.n_labellers %} labellers). The thresholds were chosen on {{ ch2_cal.calibration_contests | size }} calibration contests; for R, with a {% include number.html value=ch2_cal.implicitness_step.folds %}-fold cross-validation grouped by contest, on implicit and general captions only. The {{ ch2_cal.held_out_contests | size }} held-out contests ({{ ch2_cal.held_out_contests | join: ", " }}) were only used to test them:</p>
+      <p><strong>Choosing the thresholds.</strong> We labelled {% include number.html value=ch2.hand_labels.captions_labelled %} captions from {{ ch2_cal.labelled_contests | size }} contests by hand ({% include number.html value=ch2_hum.n_labellers %} labellers). The thresholds were chosen on {{ ch2_cal.calibration_contests | size }} calibration contests. For R, we used a {% include number.html value=ch2_cal.implicitness_step.folds %}-fold cross-validation grouped by contest, on implicit and general captions only. The {{ ch2_cal.held_out_contests | size }} held-out contests ({{ ch2_cal.held_out_contests | join: ", " }}) were only used to test them:</p>
       <div class="funnel-scroll">
         <table class="hood-table">
           <thead>
@@ -383,11 +383,11 @@ plotly: true
       <p>Back to the {% include number.html value=ch3.n_contests %} contests where every caption has a kind ({% include number.html value=ch3.n_captions %} captions). Inside each contest, we compare the z-scores of the three kinds.</p>
       {% assign v_imp = ch3_mz.implicit.value %}{% assign v_exp = ch3_mz.explicit.value | abs %}
       <p>On average, implicit captions sit {% include number.html value=v_imp decimals=2 %} standard deviations above the average caption of their contest, and explicit ones {% include number.html value=v_exp decimals=2 %} below it (general: {% include number.html value=ch3_mz.general.value decimals=2 %}). Contest by contest, implicit captions beat explicit ones in <strong>{% include number.html value=ch3_ie_share %}&nbsp;%</strong> of the {% include number.html value=ch3_ie.n_contests %} contests.</p>
-      <p>The effect is consistent, but <strong>small</strong>: the gap between implicit and explicit is about {% include number.html value=ch3_hundredths %} hundredths of a standard deviation ({% include number.html value=ch3_ie.mean_difference.value decimals=2 %}). It tilts the table a little; it is not a recipe.</p>
+      <p>The effect is consistent, but <strong>small</strong>: the gap between implicit and explicit is about {% include number.html value=ch3_hundredths %} hundredths of a standard deviation ({% include number.html value=ch3_ie.mean_difference.value decimals=2 %}). It tilts the table a little, but it is not a recipe.</p>
     </div>
     {% include story-figure.html id="fig5" %}
 
-    {% capture ch3_b1_expl %}In all captions, {% include number.html value=ch3_b1_all decimals=1 %}&nbsp;% are implicit; in the top 1&nbsp;%, {% include number.html value=ch3_b1_top decimals=1 %}&nbsp;%. {% case ch3_b1.answer %}{% when "more" %}That is {% include number.html value=ch3_b1_d decimals=1 %} points more, and the 95&nbsp;% interval of the difference ({% include number.html value=ch3_b1_lo decimals=1 %} to {% include number.html value=ch3_b1_hi decimals=1 %} points) stays above zero: there are <strong>more</strong> implicit captions at the top, but only a few more.{% when "fewer" %}The 95&nbsp;% interval of the difference stays below zero: there are <strong>fewer</strong> implicit captions at the top.{% else %}The difference is within the noise: its 95&nbsp;% interval includes zero, so the share is <strong>about the same</strong>.{% endcase %} <a href="#fig6">Figure {{ site.data.figures.fig6.number }}</a> shows it bracket by bracket.{% endcapture %}
+    {% capture ch3_b1_expl %}In all captions, {% include number.html value=ch3_b1_all decimals=1 %}&nbsp;% are implicit, and in the top 1&nbsp;%, {% include number.html value=ch3_b1_top decimals=1 %}&nbsp;%. {% case ch3_b1.answer %}{% when "more" %}That is {% include number.html value=ch3_b1_d decimals=1 %} points more, and the 95&nbsp;% interval of the difference ({% include number.html value=ch3_b1_lo decimals=1 %} to {% include number.html value=ch3_b1_hi decimals=1 %} points) stays above zero: there are <strong>more</strong> implicit captions at the top, but only a few more.{% when "fewer" %}The 95&nbsp;% interval of the difference stays below zero: there are <strong>fewer</strong> implicit captions at the top.{% else %}The difference is within the noise: its 95&nbsp;% interval includes zero, so the share is <strong>about the same</strong>.{% endcase %} <a href="#fig6">Figure {{ site.data.figures.fig6.number }}</a> shows it bracket by bracket.{% endcapture %}
     {% include story-bet.html id="bet1" answer=ch3_b1.answer explanation=ch3_b1_expl %}
 
     <div class="bet-gate" data-bet="bet1">
@@ -609,7 +609,7 @@ plotly: true
 
     <details class="under-hood">
       <summary>Under the hood: polarisation P at equal mean</summary>
-      <p>The standard deviation of votes follows the mean almost exactly (ρ = 0.96), so we compare each caption with captions of the same mean: P is its residual spread once the mean is accounted for. Jackpot = top 1 % of its contest; flop = bottom half.</p>
+      <p>The standard deviation of votes follows the mean almost exactly (ρ = 0.96), so we compare each caption with captions of the same mean: P is its residual spread once the mean is accounted for. Jackpot = top 1 % of its contest. Flop = bottom half.</p>
     </details>
   </section>
 

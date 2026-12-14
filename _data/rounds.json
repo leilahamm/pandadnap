@@ -6,7 +6,7 @@
     {
       "contest": 515,
       "image": "/assets/img/cartoons/515.jpg",
-      "alt": "Two men covered in casts and bandages sit in armchairs on railway tracks while a train approaches; one of them takes notes.",
+      "alt": "Two men covered in casts and bandages sit in armchairs on railway tracks while a train approaches. One of them takes notes.",
       "note": "Illustration cartoon: only 5 votes per caption (median), so it is excluded from the statistics.",
       "captions": [
         { "text": "Tell me about your childhood very quickly.", "category": "implicit", "original": false, "mean": 2.00, "votes": 27, "rank": 1, "mock": false },

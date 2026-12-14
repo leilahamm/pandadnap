@@ -40,21 +40,21 @@ fig3:
   title: "What R measures"
   json: f7.json
   thumbs: true
-  message: "The implicit caption puts its own cartoon near the top without sharing its words; the general one leaves it in the crowd."
+  message: "The implicit caption puts its own cartoon near the top without sharing its words. The general one leaves it in the crowd."
   height: 640
 
 fig4:
   number: 4
   title: "The machine against our hand labels"
   json: f8.json
-  message: "Explicit captions are well recognised; many implicit ones end up labelled general."
+  message: "Explicit captions are well recognised, but many implicit ones end up labelled general."
   height: 420
 
 fig5:
   number: 5
   title: "Which kind of joke scores higher?"
   json: f9.json
-  message: "Implicit captions score a little higher than explicit ones, in most contests; the gap is small."
+  message: "Implicit captions score a little higher than explicit ones, in most contests. The gap is small."
   height: 420
 
 fig5b:
@@ -71,7 +71,7 @@ fig6:
   zoom_json: f10_zoom.json
   zoom_title: "how many more implicit captions than in all captions, in points, for each part of the ranking"
   zoom_height: 360
-  message: "Top: the share of each kind along the ranking. Bottom: how many more implicit captions than in all captions, in points (above 0 = more); the top 1 % stands out most."
+  message: "Top: the share of each kind along the ranking. Bottom: how many more implicit captions than in all captions, in points (above 0 = more). The top 1 % stands out most."
   height: 440
 
 fig7:
