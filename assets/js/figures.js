@@ -105,7 +105,8 @@
      trace(t, i, narrow): returns a patch merged into each trace (e.g. its colours);
      narrowText(s): rewrites an annotation on phones (default: first line, wrapped);
      narrowStack: on phones, stack two side-by-side subplots (xaxis, xaxis2);
-     narrowHeight: plot height in px on phones (default: the page's height). */
+     narrowHeight: plot height in px on phones (default: the page's height);
+     shape: merged into each of the figure's shapes. */
   const noGrid = { showgrid: false, showline: false, ticks: "" };
   const FIGURE_OVERRIDES = {
     "f3.json": { layout: { xaxis: { tickangle: 0 } } },
@@ -119,10 +120,13 @@
       narrowText: function (s) { return s.replace(" (R =", "<br>(R ="); },
       layout: { margin: { t: 40 }, legend: { y: -0.13, yanchor: "top" } },
     },
+    // rows: our label, % per row. One hue, from the box's background to the
+    // site's red; Plotly picks dark or light cell text for each cell
     "f8.json": {
       trace: function () {
-        return { colorscale: [[0, C.card], [1, C.felt]], showscale: false, xgap: 3, ygap: 3 };
+        return { colorscale: [[0, C.card], [1, C.red]], showscale: false, xgap: 3, ygap: 3, textfont: { size: 13 } };
       },
+      shape: { line: { color: C.ink, width: 3 } }, // the outlined diagonal
       layout: { xaxis: noGrid, yaxis: noGrid },
     },
     "f9.json": {
@@ -285,7 +289,7 @@
     layout.title = SITE_LAYOUT.title;
 
     layout.shapes = (own.shapes || []).map(function (s) {
-      return merge({ line: SHAPE_LINE }, s);
+      return merge(merge({ line: SHAPE_LINE }, s), extra.shape);
     });
     layout.annotations = (own.annotations || []).map(function (a) {
       const out = merge({ font: ANNOTATION_FONT }, a);
@@ -495,6 +499,9 @@
     // a figure split in panels shows its title once, above the first one
     if (el.dataset.panel && el.dataset.panel !== "1") return;
     const before = el.dataset.panel ? el.closest(".figure-panel") || el : el;
+    // the page may write the subtitle itself (story-figure.html, subtitle=)
+    const prev = before.previousElementSibling;
+    if (prev && prev.classList.contains("figure-plot-title")) return;
     const text = titleText(fig.layout && fig.layout.title);
     if (!text) return;
     const p = document.createElement("p");

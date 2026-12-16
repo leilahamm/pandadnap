@@ -47,7 +47,7 @@ fig4:
   number: 4
   title: "The machine against our hand labels"
   json: f8.json
-  message: "Explicit captions are well recognised, but many implicit ones end up labelled general."
+  message: "Read each row: our label, then how the machine sorted those captions." # chapter 2 passes its own, with numbers
   height: 420
 
 fig5:

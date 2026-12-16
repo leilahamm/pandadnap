@@ -281,15 +281,23 @@ plotly: true
   {% assign ch2_leaves = ch2.f6.leaves %}
   {% assign ch2_cal = ch2.calibration %}
   {% assign ch2_hum = ch2.human_agreement %}
-  {% assign ch2_m = ch2.f8.matrix_rows_nlp_columns_human %}
-  {% assign ch2_impl_total = ch2_m[0][1] | plus: ch2_m[1][1] | plus: ch2_m[2][1] %}
-  {% assign ch2_impl_as_general = ch2_m[2][1] %}
+  {% comment %} Figure 4 reads by row: our label (order explicit, implicit, general), then the machine's {% endcomment %}
+  {% assign ch2_rows = ch2.f8.matrix_rows_human_columns_nlp %}
+  {% assign ch2_impl_row = ch2_rows[1] %}
+  {% assign ch2_impl_total = ch2_impl_row[0] | plus: ch2_impl_row[1] | plus: ch2_impl_row[2] %}
+  {% assign ch2_impl_found = ch2_impl_row[1] %}
+  {% assign ch2_impl_as_general = ch2_impl_row[2] %}
+  {% assign ch2_impl_found_pct = ch2_impl_found | times: 100.0 | divided_by: ch2_impl_total %}
+  {% assign ch2_impl_general_pct = ch2_impl_as_general | times: 100.0 | divided_by: ch2_impl_total %}
+  {% assign ch2_agree = ch2.f8.agreement | times: 100 %}
+  {% assign ch2_hum_agree = ch2_hum.raw_agreement | times: 100 %}
+  {% assign ch2_ties_pct = ch2_hum.ties_share | times: 100 %}
   {% assign ch2_miss = ch2.machine_miss %}
   <section class="story-section" id="three-ways" aria-labelledby="ways-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 2</p>
       <h2 id="ways-title">Three ways to bet</h2>
-      <p>We sort every joke into three kinds. The machine that does it agrees with us almost as often as we agree with each other.</p>
+      <p>We sort every joke into three kinds, with a machine. The machine is far from perfect, but neither are we: it matches our label {% include number.html value=ch2_agree %}&nbsp;% of the time (κ = {% include number.html value=ch2.f8.kappa decimals=2 %}), against {% include number.html value=ch2_hum_agree %}&nbsp;% between two of us (κ = {% include number.html value=ch2_hum.kappa decimals=2 %}), and it finds only {% include number.html value=ch2_impl_found_pct %}&nbsp;% of the jokes we called implicit.</p>
     </div>
 
     <div class="figure-with-cartoon">
@@ -388,17 +396,15 @@ plotly: true
 
     <div class="story-text">
       <p>Does the machine sort like we do? We tuned its thresholds on {{ ch2_cal.calibration_contests | size }} contests we labelled by hand, and kept {{ ch2_cal.held_out_contests | size }} others aside: it never saw them while being tuned. Contest {{ ch2_ex.contest_id }} is one of them.</p>
-      {% assign ch2_agree = ch2.f8.agreement | times: 100 %}
-      {% assign ch2_hum_agree = ch2_hum.raw_agreement | times: 100 %}
-      {% assign ch2_ties_pct = ch2_hum.ties_share | times: 100 %}
-      <p>On the {% include number.html value=ch2.f8.n %} hand-labelled captions of these contests, the machine gives our label <strong>{% include number.html value=ch2_agree %}&nbsp;%</strong> of the time. That is close to how often two of us agree with each other: our two most active labellers, on the {% include number.html value=ch2_hum.n_shared %} captions they both labelled, agree {% include number.html value=ch2_hum_agree %}&nbsp;% of the time (Cohen's κ = {% include number.html value=ch2_hum.kappa decimals=2 %}). Some jokes we could not sort at all: on {% include number.html value=ch2_hum.ties %} of our {% include number.html value=ch2_hum.labelled_captions %} captions ({% include number.html value=ch2_ties_pct %}&nbsp;%), our votes were tied.</p>
+      <p>On the {% include number.html value=ch2.f8.n %} hand-labelled captions of these contests, the machine matches our label <strong>{% include number.html value=ch2_agree %}&nbsp;%</strong> of the time (Cohen's κ = {% include number.html value=ch2.f8.kappa decimals=2 %}). Two of us do a little better: our two most active labellers agree {% include number.html value=ch2_hum_agree %}&nbsp;% of the time (κ = {% include number.html value=ch2_hum.kappa decimals=2 %}), on the {% include number.html value=ch2_hum.n_shared %} captions they both labelled. These two agreements are measured on different captions, so compare them loosely. Some jokes we could not sort at all: on {% include number.html value=ch2_hum.ties %} of our {% include number.html value=ch2_hum.labelled_captions %} captions ({% include number.html value=ch2_ties_pct %}&nbsp;%), our votes were tied.</p>
       <p>In contest {{ ch2_ex.contest_id }}, we labelled {% include number.html value=ch2_ex.n_hand_labelled %} captions: {% include number.html value=ch2_ex.n_decided %} got a clear label ({% include number.html value=ch2_ex.n_ties %} ties), and the machine matched {% include number.html value=ch2_ex.n_nlp_same_as_hand %} of those {% include number.html value=ch2_ex.n_decided %}.</p>
     </div>
-    {% include story-figure.html id="fig4" %}
+    {% capture ch2_f8_sub %}Each row is our label, split by the machine's label: {% include number.html value=ch2.f8.n %} captions from {{ ch2_cal.held_out_contests | size }} held-out contests, % of each row{% endcapture %}
+    {% capture ch2_f8_msg %}The machine is far from perfect: it finds {% include number.html value=ch2_impl_found_pct %}&nbsp;% of the captions we called implicit, and files {% include number.html value=ch2_impl_general_pct %}&nbsp;% of them as general.{% endcapture %}
+    {% include story-figure.html id="fig4" subtitle=ch2_f8_sub message=ch2_f8_msg %}
 
-    {% assign ch2_impl_recall = ch2.f8.recall.implicit | times: 100 %}
     <div class="story-text">
-      <p>The weak spot is implicit humour. Of the {% include number.html value=ch2_impl_total %} held-out captions we called implicit, the machine recognises only <strong>{% include number.html value=ch2_impl_recall %}&nbsp;%</strong>, and labels {% include number.html value=ch2_impl_as_general %} of them general. In contest {{ ch2_miss.contest_id }}, we read <span class="inline-caption">“{{ ch2_miss.caption | escape }}”</span> as {{ ch2_miss.hand_label }}. The machine finds no scene word in it (E = {% include number.html value=ch2_miss.E decimals=2 %}), and the sentence points to its own cartoon less than to many others (R = {% include number.html value=ch2_miss.R decimals=2 %}), so it says {{ ch2_miss.nlp_label }}. The subtext a reader gets is out of its reach.</p>
+      <p>The weak spot is implicit humour. Read the middle row of figure {{ site.data.figures.fig4.number }}: of the {% include number.html value=ch2_impl_total %} held-out captions we called implicit, the machine finds only <strong>{% include number.html value=ch2_impl_found %}</strong> ({% include number.html value=ch2_impl_found_pct %}&nbsp;%), and labels {% include number.html value=ch2_impl_as_general %} of them general ({% include number.html value=ch2_impl_general_pct %}&nbsp;%). In contest {{ ch2_miss.contest_id }}, we read <span class="inline-caption">“{{ ch2_miss.caption | escape }}”</span> as {{ ch2_miss.hand_label }}. The machine finds no scene word in it (E = {% include number.html value=ch2_miss.E decimals=2 %}), and the sentence points to its own cartoon less than to many others (R = {% include number.html value=ch2_miss.R decimals=2 %}), so it says {{ ch2_miss.nlp_label }}. The subtext a reader gets is out of its reach.</p>
     </div>
 
     <details class="under-hood">

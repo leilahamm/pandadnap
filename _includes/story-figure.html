@@ -4,6 +4,9 @@
   (drawn by assets/js/figures.js), the Plotly iframe when `src` is set,
   otherwise a placeholder that shows the figure's specification.
   `zoom_json` (and `zoom_height`) adds a second plot in the same figure.
+  Optional: subtitle="…" replaces the figure JSON's title above the plot,
+  and message="…" replaces the message of _data/figures.yml (both HTML,
+  e.g. with numbers from a chapter's data).
 {% endcomment %}
 {% assign fig = site.data.figures[include.id] %}
 <figure class="story-figure{% unless fig.src or fig.json %} is-pending{% endunless %}" id="{{ include.id }}">
@@ -12,6 +15,7 @@
     <span class="figure-title">{{ fig.title }}</span>
   </figcaption>
   {% if fig.json %}
+    {% if include.subtitle %}<p class="figure-plot-title">{{ include.subtitle }}</p>{% endif %}
     <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: fig.json | relative_url }}" role="img" aria-label="Figure {{ fig.number }}: {{ fig.title }}" style="height: {{ fig.height | default: 420 }}px"></div>
     {% if fig.zoom_json %}
     <div class="figure-plot" data-figure="{{ '/assets/figures/' | append: fig.zoom_json | relative_url }}" role="img" aria-label="Figure {{ fig.number }}, detail: {{ fig.zoom_title }}" style="height: {{ fig.zoom_height | default: 360 }}px"></div>
@@ -27,5 +31,5 @@
       </dl>
     </div>
   {% endif %}
-  <p class="figure-message">{{ fig.message }}</p>
+  <p class="figure-message">{{ include.message | default: fig.message }}</p>
 </figure>

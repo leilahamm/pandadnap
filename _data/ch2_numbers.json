@@ -154,6 +154,7 @@
   "f8": {
     "n": 96,
     "agreement": 0.5625,
+    "kappa": 0.34139170205815095,
     "recall": {
       "explicit": 0.7878787878787878,
       "implicit": 0.41304347826086957,
@@ -164,6 +165,23 @@
       "implicit": 0.6333333333333333,
       "general": 0.3103448275862069
     },
+    "matrix_rows_human_columns_nlp": [
+      [
+        26,
+        5,
+        2
+      ],
+      [
+        9,
+        19,
+        18
+      ],
+      [
+        2,
+        6,
+        9
+      ]
+    ],
     "matrix_rows_nlp_columns_human": [
       [
         26,
@@ -197,6 +215,20 @@
     "source": "online sheet (src.data.labels.load_labels)",
     "ties_share": 0.20418848167539266,
     "n_labellers": 9
+  },
+  "agreement_comparison": {
+    "machine_vs_our_labels": {
+      "kappa": 0.34139170205815095,
+      "raw_agreement": 0.5625,
+      "n": 96,
+      "data": "held-out contests (F8)"
+    },
+    "labeller_vs_labeller": {
+      "kappa": 0.36288088642659283,
+      "raw_agreement": 0.6166666666666667,
+      "n": 120,
+      "data": "captions labelled by both"
+    }
   },
   "machine_miss": {
     "from": "contest 750",
