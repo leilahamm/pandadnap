@@ -11,7 +11,7 @@
   "contests_with_description": 240,
   "contests_without_description": 144,
   "contests_with_humour_type": 222,
-  "why_240_to_222": "Of the 240 contests with a description, 14 are removed by the vote filters (median under 20 votes per caption) and 4 are contests excluded by the TA (591, 592, 599, 600).",
+  "why_240_to_222": "Of the 240 contests with a description, 14 are removed by the vote filters (median under 20 votes per caption) and 4 have broken vote counts (591, 592, 599, 600).",
   "hand_labels": {
     "captions_labelled": 382,
     "captions_decided": 304,

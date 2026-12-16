@@ -10,6 +10,20 @@
     599,
     600
   ],
+  "duplicate_contests": [
+    {
+      "contest_id": 644,
+      "repeats": 643
+    },
+    {
+      "contest_id": 647,
+      "repeats": 646
+    },
+    {
+      "contest_id": 656,
+      "repeats": 655
+    }
+  ],
   "contests_range": {
     "raw": {
       "first": 510,
@@ -194,8 +208,8 @@
       "captions_left": 2175078
     },
     {
-      "step": "contests excluded by the TA",
-      "reason": "Broken vote counts (591, 592, 599, 600) or copies of another contest (644, 647, 656).",
+      "step": "Broken or duplicated contests",
+      "reason": "4 contests with broken vote counts (591, 592, 599, 600) and 3 contests that repeat another contest's captions (644, 647, 656). We decided to drop them with our TA.",
       "contests_removed": 7,
       "captions_removed": 34799,
       "contests_left": 362,
