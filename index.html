@@ -169,7 +169,7 @@ plotly: true
     <div class="dataset-details">
       <article>
         <h3>The table</h3>
-        <p>Our dataset holds {% include number.html value=ch1_raw.contests_left %} contests and {% include number.html value=ch1_raw.captions_left scale=1000000 decimals=2 %} million captions. After cleaning we keep {% include number.html value=ch1_final.contests_left %} contests, with {% include number.html value=ch1_final.captions_left scale=1000000 decimals=2 %} million captions and {% include number.html value=ch1.total_votes_kept scale=1000000 %} million votes. For {% include number.html value=ch1.contests_with_description %} contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
+        <p>Our dataset holds {% include number.html value=ch1_raw.contests_left %} contests and {% include number.html value=ch1_raw.captions_left scale=1000000 decimals=2 %} million captions. After cleaning (see <a href="#how-we-cleaned">how we cleaned the data</a> below), here is what we play with:</p>
       </article>
     </div>
 
@@ -187,10 +187,19 @@ plotly: true
         <dd>{% include number.html value=ch1.total_votes_kept scale=1000000 %}&nbsp;M</dd>
       </div>
       <div class="dataset-stat">
-        <dt>median rating (not funny = 1, funny = 3)</dt>
-        <dd>{% include number.html value=ch1.median_rating_kept decimals=2 %}</dd>
+        <dt>cartoons with a description</dt>
+        <dd>{% include number.html value=ch1.n_descriptions %}</dd>
       </div>
     </dl>
+
+    <div class="story-text">
+      <p>We ask three questions:</p>
+      <ul class="roadmap">
+        <li>Do implicit jokes score higher? <a href="#subtle-bet">Chapter 3: The subtle bet</a></li>
+        <li>Does an original idea pay? <a href="#lonely-number">Chapter 4: The number nobody plays</a></li>
+        <li>Are subtle jokes a riskier bet? <a href="#variance">Chapter 5: The variance</a> and <a href="#jackpot">Chapter 6: The jackpot</a></li>
+      </ul>
+    </div>
 
     <div class="story-text">
       <p>Start with the raw score. The median caption is rated <strong>{% include number.html value=ch1.median_rating_kept decimals=2 %}</strong> out of 3: barely above “not funny”. Almost no caption reaches “somewhat funny” on average.</p>
