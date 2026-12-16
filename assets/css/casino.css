@@ -524,13 +524,6 @@ footer .footer-links .fa-stack-2x {
   height: 100%;
   object-fit: contain;
 }
-.round-note {
-  margin: 0.6rem 0 0;
-  padding: 0 1.2rem;
-  color: var(--muted-ink);
-  font-size: 0.82rem;
-  font-style: italic;
-}
 .caption-area {
   padding: 0.6rem 1.2rem 1.3rem;
 }
@@ -624,10 +617,6 @@ footer .footer-links .fa-stack-2x {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
-}
-.caption-score {
-  font-size: 0.8rem;
-  font-weight: 700;
 }
 .caption-finish {
   font-family: var(--serif);
