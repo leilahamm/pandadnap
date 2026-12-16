@@ -835,9 +835,6 @@ footer .footer-links .fa-stack-2x {
 .story-text strong {
   color: var(--bulb);
 }
-.verbatim {
-  white-space: pre-wrap; /* keep the caption exactly as submitted */
-}
 /* A caption quoted inside a sentence: same look as the example captions (.tree-example blockquote) */
 .inline-caption {
   font-family: var(--serif);
@@ -881,6 +878,100 @@ footer .footer-links .fa-stack-2x {
   box-shadow: none;
 }
 
+/* Chapter 1: one contest up close (the cartoon, then three caption cards
+   with their vote split) */
+.up-close {
+  margin-top: 2.4rem;
+}
+.up-close > h3 {
+  margin-bottom: 1rem;
+  color: var(--ivory);
+  font-size: 1.5rem;
+  text-align: center;
+}
+.up-close-cartoon {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.vote-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin: 1.2rem 0 0.8rem;
+  color: var(--muted-felt);
+  font-size: 0.8rem;
+}
+.vote-key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.vote-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.vote-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  color: var(--ink);
+  background: var(--card);
+}
+.vote-card-label {
+  margin: 0 0 0.4rem;
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.casino-page .vote-card-caption {
+  flex: 1;
+  margin: 0 0 0.8rem;
+  border: 0;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.vote-bar {
+  display: flex;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+.vote-seg.is-not-funny,
+.vote-key.is-not-funny { background: #cbbfa6; }
+.vote-seg.is-somewhat,
+.vote-key.is-somewhat { background: var(--brass); }
+.vote-seg.is-funny,
+.vote-key.is-funny { background: var(--red-dark); }
+.vote-split {
+  margin: 0.3rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+}
+.vote-facts {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.up-close-note {
+  margin: 1rem 0 0;
+  color: var(--muted-felt);
+  font-size: 0.9rem;
+  text-align: center;
+}
 
 /* Chapter 1 cleaning funnel (inside an under-hood box) */
 .funnel-scroll {
@@ -1807,6 +1898,7 @@ footer .footer-links .fa-stack-2x {
   .figure-row,
   .figure-with-cartoon,
   .decision-tree,
+  .vote-cards,
   .your-caption-body {
     grid-template-columns: 1fr;
   }

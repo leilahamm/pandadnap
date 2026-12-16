@@ -138,6 +138,34 @@ plotly: true
       </article>
     </div>
 
+    <div class="up-close">
+      <h3>One contest up close</h3>
+      <figure class="cartoon-card up-close-cartoon">
+        <img src="{{ '/assets/img/' | append: ch1_ex.contest_id | append: '.jpg' | relative_url }}" alt="Cartoon of contest {{ ch1_ex.contest_id }}: two dogs, each wearing a cone collar, face each other." width="2560" height="950" loading="lazy">
+        <figcaption>The cartoon of contest {{ ch1_ex.contest_id }}</figcaption>
+      </figure>
+      <p class="vote-legend" aria-hidden="true"><span><span class="vote-key is-not-funny"></span>not funny</span><span><span class="vote-key is-somewhat"></span>somewhat funny</span><span><span class="vote-key is-funny"></span>funny</span></p>
+      <div class="vote-cards">
+        {% assign ch1_744_keys = "winner,middle,flop" | split: "," %}
+        {% assign ch1_744_labels = "The winner,In the middle,Near the bottom" | split: "," %}
+        {% for key in ch1_744_keys %}
+        {% assign ch1_card = ch1.example_744[key] %}
+        {% assign ch1_not = ch1_card.not_funny_share | times: 100 %}{% assign ch1_some = ch1_card.somewhat_funny_share | times: 100 %}{% assign ch1_fun = ch1_card.funny_share | times: 100 %}
+        {% capture ch1_not_txt %}{% include number.html value=ch1_not %}{% endcapture %}{% capture ch1_some_txt %}{% include number.html value=ch1_some %}{% endcapture %}{% capture ch1_fun_txt %}{% include number.html value=ch1_fun %}{% endcapture %}
+        <article class="vote-card">
+          <p class="vote-card-label">{{ ch1_744_labels[forloop.index0] }}</p>
+          <blockquote class="vote-card-caption">“{{ ch1_card.caption | replace: "  ", " " | escape }}”</blockquote>
+          <div class="vote-bar" role="img" aria-label="Not funny {{ ch1_not_txt | strip }} %, somewhat funny {{ ch1_some_txt | strip }} %, funny {{ ch1_fun_txt | strip }} %">
+            <span class="vote-seg is-not-funny" style="width: {{ ch1_not }}%"></span><span class="vote-seg is-somewhat" style="width: {{ ch1_some }}%"></span><span class="vote-seg is-funny" style="width: {{ ch1_fun }}%"></span>
+          </div>
+          <p class="vote-split">{{ ch1_not_txt | strip }}&nbsp;% · {{ ch1_some_txt | strip }}&nbsp;% · {{ ch1_fun_txt | strip }}&nbsp;%</p>
+          <p class="vote-facts">{% include number.html value=ch1_card.votes %} votes · {% include number.html value=ch1_card.mean decimals=2 %} / 3 · rank {% include number.html value=ch1_card.rank_in_contest %} of {% include number.html value=ch1_card.n_captions %}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="up-close-note">This is what one row of our data looks like: a caption, its votes and its rating.</p>
+    </div>
+
     <div class="dataset-details">
       <article>
         <h3>The table</h3>
@@ -176,7 +204,7 @@ plotly: true
     {% include story-figure.html id="fig1b" %}
 
     <div class="story-text">
-      <p>Take contest {{ ch1_ex.contest_id }}, with {% include number.html value=ch1_ex.n_captions_kept %} captions. Its winner, <q class="verbatim">{{ ch1_ex.winner_caption | escape }}</q>, is rated {% include number.html value=ch1_ex.winner_mean decimals=2 %} on average, over {% include number.html value=ch1_ex.winner_votes %} votes. Within its contest, it sits <strong>{% include number.html value=ch1_ex.winner_z decimals=1 %}</strong> standard deviations above the average caption. Over all contests, the median winner sits about <strong>{% include number.html value=ch1.median_winner_z_all_contests decimals=1 %}</strong> standard deviations above.</p>
+      <p>Back to contest {{ ch1_ex.contest_id }} and its {% include number.html value=ch1_ex.n_captions_kept %} captions. Its winner, {% if ch1_ex.winner_caption == ch1.example_744.winner.caption %}the first card above{% else %}<span class="inline-caption">“{{ ch1_ex.winner_caption | replace: "  ", " " | escape }}”</span>{% endif %}, is rated {% include number.html value=ch1_ex.winner_mean decimals=2 %} on average, over {% include number.html value=ch1_ex.winner_votes %} votes. Within its contest, it sits <strong>{% include number.html value=ch1_ex.winner_z decimals=1 %}</strong> standard deviations above the average caption. Over all contests, the median winner sits about <strong>{% include number.html value=ch1.median_winner_z_all_contests decimals=1 %}</strong> standard deviations above.</p>
     </div>
     <div class="figure-with-cartoon">
       <figure class="cartoon-card">
