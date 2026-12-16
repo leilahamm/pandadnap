@@ -541,6 +541,14 @@
     }, 150);
   });
 
+  // A link to an "under the hood" box opens it (its figures then load)
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    if (target && target.tagName === "DETAILS") target.open = true;
+  });
+
   function init() {
     if (typeof Plotly === "undefined") {
       if (window.console) console.error("figures.js: plotly.js is not loaded");

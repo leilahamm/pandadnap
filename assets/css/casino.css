@@ -761,10 +761,10 @@ footer .footer-links .fa-stack-2x {
   font-size: 0.78rem;
   font-weight: 600;
 }
+/* Chapter 1 text cards: one centred card (is-wide: a wider one) */
 .dataset-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
+  max-width: 760px;
+  margin: 2.4rem auto 0;
 }
 .dataset-details article {
   padding: 1.4rem;
@@ -772,6 +772,56 @@ footer .footer-links .fa-stack-2x {
 .dataset-details p {
   margin: 0;
   font-size: 0.93rem;
+}
+.dataset-details p + p {
+  margin-top: 0.7rem;
+}
+.dataset-details a {
+  color: var(--red-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dataset-details.is-wide {
+  max-width: 860px;
+  margin-top: 0;
+}
+/* Numbered steps (how a contest runs): the number in a gold chip */
+.contest-steps {
+  counter-reset: step;
+  margin: 0.9rem 0;
+  padding: 0;
+  list-style: none;
+}
+.contest-steps li {
+  position: relative;
+  margin-bottom: 0.7rem;
+  padding-left: 2.4rem;
+  font-size: 0.93rem; /* as the card's paragraphs */
+  line-height: 1.5;
+}
+.contest-steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  top: -0.05rem;
+  left: 0;
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--gold);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.data-step {
+  border-left: 4px solid var(--red);
+  padding: 0.5rem 0.8rem;
+  background: rgba(192, 32, 47, 0.07);
+  font-weight: 700;
 }
 
 /* Prose between the chapter 1 figures */
@@ -830,6 +880,7 @@ footer .footer-links .fa-stack-2x {
 .under-hood .story-figure {
   box-shadow: none;
 }
+
 
 /* Chapter 1 cleaning funnel (inside an under-hood box) */
 .funnel-scroll {
@@ -1756,7 +1807,6 @@ footer .footer-links .fa-stack-2x {
   .figure-row,
   .figure-with-cartoon,
   .decision-tree,
-  .dataset-details,
   .your-caption-body {
     grid-template-columns: 1fr;
   }

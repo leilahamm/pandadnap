@@ -111,6 +111,7 @@ plotly: true
   {% assign ch1_pct_bottom = ch1_by_rank["75-100%"] %}
   {% assign ch1_pct_top = ch1_by_rank["top 1%"] %}
   {% assign ch1_ex = ch1.example_contest %}
+  {% assign ch1_early = ch1.early_contests %}
   {% assign ch1_min_votes = ch1.params.min_votes %}
   {% assign ch1_raw = ch1.funnel | first %}
   {% assign ch1_final = ch1.funnel | last %}
@@ -121,11 +122,23 @@ plotly: true
       <p>Being funny is very hard: almost every bet loses, and the house deals the most votes to captions that are already doing well.</p>
     </div>
 
-    <div class="dataset-details">
+    <div class="dataset-details is-wide">
       <article>
-        <h3>The game</h3>
-        <p>Every week, The New Yorker publishes a cartoon without a caption. Anyone can submit one, and other readers rate the captions they are shown as not funny, somewhat funny or funny (1, 2 or 3). For each caption we know its votes, its average rating and its rank.</p>
+        <h3>How a contest runs</h3>
+        <p>The contest has been weekly since April 2005. Each contest runs in four steps:</p>
+        <ol class="contest-steps">
+          <li>The New Yorker publishes a cartoon without a caption, and anyone can send one: often thousands per cartoon.</li>
+          <li><strong>The crowd rates them.</strong> Online, visitors are shown submitted captions one at a time and rate each one as unfunny (1), somewhat funny (2) or funny (3). The system shows well-rated captions more often (see <a href="#who-gets-the-votes">who gets the votes</a>). It has worked this way since contest {{ ch1_early.first_adaptive_contest }}.</li>
+          <li>The editors pick three finalists, using these ratings.</li>
+          <li>Readers vote among the three finalists for the official winner, printed in the magazine.</li>
+        </ol>
+        <p class="data-step">Our data is step 2: the crowd's ratings of every caption, from contest {{ ch1.contests_range.raw.first }} to {{ ch1.contests_range.raw.last }}.</p>
+        <p>The earliest contests, before {{ ch1_early.first_adaptive_contest }}, were rated another way, and the cleaning drops {% include number.html value=ch1_early.removed_by_low_vote_filter %} of these {% include number.html value=ch1_early.raw %} for having too few votes per caption.</p>
+        <p>In this story, <strong>the winner</strong> of a contest is the caption the crowd rated highest (step 2), not necessarily the official winner of step 4.</p>
       </article>
+    </div>
+
+    <div class="dataset-details">
       <article>
         <h3>The table</h3>
         <p>Our dataset holds {% include number.html value=ch1_raw.contests_left %} contests and {% include number.html value=ch1_raw.captions_left scale=1000000 decimals=2 %} million captions. After cleaning we keep {% include number.html value=ch1_final.contests_left %} contests, with {% include number.html value=ch1_final.captions_left scale=1000000 decimals=2 %} million captions and {% include number.html value=ch1.total_votes_kept scale=1000000 %} million votes. For {% include number.html value=ch1.contests_with_description %} contests, hand-written descriptions of the cartoon are also available (Hessel et al.).</p>
@@ -173,7 +186,7 @@ plotly: true
       {% include story-figure.html id="fig1c" %}
     </div>
 
-    <details class="under-hood">
+    <details class="under-hood" id="how-we-cleaned">
       <summary>Under the hood: how we cleaned the data</summary>
       <div class="funnel-scroll">
         <table class="funnel-table">
@@ -204,11 +217,11 @@ plotly: true
       <p><strong>z-score.</strong> {{ ch1.z_score }}</p>
     </details>
 
-    <details class="under-hood">
+    <details class="under-hood" id="who-gets-the-votes">
       <summary>Under the hood: who gets the votes</summary>
       <p>Voters do not see every caption. The contest's algorithm shows well-rated captions more often, so the number of votes a caption gets depends on its place in the ranking. Badly rated captions get few votes, and their score is unreliable.</p>
       {% include story-figure.html id="fig2" %}
-      <p>We therefore keep only captions with at least {{ ch1_min_votes }} votes. In the data of figure 2, {% include number.html value=ch1.pct_raw_captions_under_20_votes decimals=1 %}&nbsp;% of the captions have fewer votes than that: {% include number.html value=ch1_pct_bottom decimals=1 %}&nbsp;% of the bottom quarter of the ranking, but only {% include number.html value=ch1_pct_top decimals=1 %}&nbsp;% of the top 1&nbsp;%. The median kept caption has {% include number.html value=ch1.median_votes_per_caption_kept %} votes.</p>
+      <p>We therefore keep only captions with at least {{ ch1_min_votes }} votes. In the data of figure {{ site.data.figures.fig2.number }}, {% include number.html value=ch1.pct_raw_captions_under_20_votes decimals=1 %}&nbsp;% of the captions have fewer votes than that: {% include number.html value=ch1_pct_bottom decimals=1 %}&nbsp;% of the bottom quarter of the ranking, but only {% include number.html value=ch1_pct_top decimals=1 %}&nbsp;% of the top 1&nbsp;%. The median kept caption has {% include number.html value=ch1.median_votes_per_caption_kept %} votes.</p>
     </details>
   </section>
 

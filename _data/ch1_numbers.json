@@ -10,6 +10,34 @@
     599,
     600
   ],
+  "contests_range": {
+    "raw": {
+      "first": 510,
+      "last": 895
+    },
+    "kept": {
+      "first": 514,
+      "last": 895
+    },
+    "years": null,
+    "years_note": "the dataset has no publication dates"
+  },
+  "early_contests": {
+    "first_adaptive_contest": 530,
+    "raw": 19,
+    "kept": 11,
+    "removed_by_low_vote_filter": 8,
+    "removed_contest_ids": [
+      510,
+      511,
+      512,
+      513,
+      515,
+      516,
+      517,
+      519
+    ]
+  },
   "captions_in_dataset": 2292678,
   "captions_raw": 2251317,
   "captions_raw_note": "all captions of the 377 contests left after dropping BAD_CONTESTS, unusable rows dropped, no vote filter (the F3 data)",
@@ -40,6 +68,50 @@
     "winner_mean": 1.8905075187969924,
     "winner_votes": 2128,
     "winner_z": 7.262885397417405
+  },
+  "example_744": {
+    "winner": {
+      "caption": "Your going as a satellite dish?  I'm going as a pilgrim.",
+      "votes": 2128,
+      "not_funny": 817,
+      "somewhat_funny": 736,
+      "funny": 575,
+      "not_funny_share": 0.38392857142857145,
+      "somewhat_funny_share": 0.3458646616541353,
+      "funny_share": 0.27020676691729323,
+      "mean": 1.8905075187969924,
+      "z_score": 7.262885397417405,
+      "rank_in_contest": 1,
+      "n_captions": 12354
+    },
+    "middle": {
+      "caption": "Mark my words - by next week, everyone will be wearing it like this.",
+      "votes": 86,
+      "not_funny": 68,
+      "somewhat_funny": 16,
+      "funny": 2,
+      "not_funny_share": 0.7906976744186046,
+      "somewhat_funny_share": 0.18604651162790697,
+      "funny_share": 0.023255813953488372,
+      "mean": 1.2325581395348837,
+      "z_score": -0.10293560971741832,
+      "rank_in_contest": 6179,
+      "n_captions": 12354
+    },
+    "flop": {
+      "caption": "You must pay the rent.",
+      "votes": 98,
+      "not_funny": 93,
+      "somewhat_funny": 5,
+      "funny": 0,
+      "not_funny_share": 0.9489795918367347,
+      "somewhat_funny_share": 0.05102040816326531,
+      "funny_share": 0.0,
+      "mean": 1.0510204081632653,
+      "z_score": -2.1352719527113257,
+      "rank_in_contest": 12341,
+      "n_captions": 12354
+    }
   },
   "median_winner_z_all_contests": 6.240220052662542,
   "pct_raw_captions_under_20_votes": 4.538721113019624,
