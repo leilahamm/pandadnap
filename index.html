@@ -125,16 +125,25 @@ plotly: true
     <div class="dataset-details is-wide">
       <article>
         <h3>How a contest runs</h3>
-        <p>The contest has been weekly since April 2005. Each contest runs in four steps:</p>
+        <p>The contest has been weekly since April 2005.<sup class="cite"><a href="#contest-source-1" title="Lawrence Wood, Your Caption Has Been Selected, 2024">1</a></sup> Each contest runs in four steps:</p>
         <ol class="contest-steps">
-          <li>The New Yorker publishes a cartoon without a caption, and anyone can send one: often thousands per cartoon.</li>
-          <li><strong>The crowd rates them.</strong> Online, visitors are shown submitted captions one at a time and rate each one as unfunny (1), somewhat funny (2) or funny (3). The system shows well-rated captions more often (see <a href="#who-gets-the-votes">who gets the votes</a>). It has worked this way since contest {{ ch1_early.first_adaptive_contest }}.</li>
-          <li>The editors pick three finalists, using these ratings.</li>
-          <li>Readers vote among the three finalists for the official winner, printed in the magazine.</li>
+          <li>The New Yorker publishes a cartoon without a caption, and anyone can send one: often thousands per cartoon.<sup class="cite"><a href="#contest-source-2" title="Hessel et al., Do Androids Laugh at Electric Sheep?, 2023">2</a></sup></li>
+          <li><strong>The crowd rates them.</strong> Online, visitors are shown submitted captions one at a time and rate each one as unfunny (1), somewhat funny (2) or funny (3). The system shows well-rated captions more often (see <a href="#who-gets-the-votes">who gets the votes</a>). It has worked this way since contest {{ ch1_early.first_adaptive_contest }}.<sup class="cite"><a href="#contest-source-3" title="Humor in AI: Massive Scale Crowd-Sourced Preferences and Benchmarks for Cartoon Captioning, 2024">3</a></sup></li>
+          <li>The editors pick three finalists, using these ratings.<sup class="cite"><a href="#contest-source-2" title="Hessel et al., Do Androids Laugh at Electric Sheep?, 2023">2</a>, <a href="#contest-source-3" title="Humor in AI: Massive Scale Crowd-Sourced Preferences and Benchmarks for Cartoon Captioning, 2024">3</a></sup></li>
+          <li>Readers vote among the three finalists for the official winner, printed in the magazine.<sup class="cite"><a href="#contest-source-2" title="Hessel et al., Do Androids Laugh at Electric Sheep?, 2023">2</a></sup></li>
         </ol>
-        <p class="data-step">Our data is step 2: the crowd's ratings of every caption, from contest {{ ch1.contests_range.raw.first }} to {{ ch1.contests_range.raw.last }}.</p>
+        <p class="data-step">Our data is step 2: the crowd's ratings of every caption, from contest {{ ch1.contests_range.raw.first }} to {{ ch1.contests_range.raw.last }}.<sup class="cite"><a href="#contest-source-4" title="Jain et al., The New Yorker Cartoon Caption Contest Dataset (NEXT), 2020">4</a></sup></p>
         <p>The earliest contests, before {{ ch1_early.first_adaptive_contest }}, were rated another way, and the cleaning drops {% include number.html value=ch1_early.removed_by_low_vote_filter %} of these {% include number.html value=ch1_early.raw %} for having too few votes per caption.</p>
         <p>In this story, <strong>the winner</strong> of a contest is the caption the crowd rated highest (step 2), not necessarily the official winner of step 4.</p>
+        <div class="box-sources">
+          <p>Sources</p>
+          <ol>
+            <li id="contest-source-1">Lawrence Wood, <a href="https://us.macmillan.com/books/9781250333407"><cite>Your Caption Has Been Selected</cite></a>, 2024.</li>
+            <li id="contest-source-2">Hessel et al., <a href="https://arxiv.org/abs/2209.06293"><cite>Do Androids Laugh at Electric Sheep?</cite></a>, 2023.</li>
+            <li id="contest-source-3"><a href="https://arxiv.org/abs/2406.10522"><cite>Humor in AI: Massive Scale Crowd-Sourced Preferences and Benchmarks for Cartoon Captioning</cite></a>, 2024.</li>
+            <li id="contest-source-4">Jain et al., <a href="https://nextml.github.io/caption-contest-data/"><cite>The New Yorker Cartoon Caption Contest Dataset (NEXT)</cite></a>, 2020.</li>
+          </ol>
+        </div>
       </article>
     </div>
 

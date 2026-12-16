@@ -823,6 +823,42 @@ footer .footer-links .fa-stack-2x {
   background: rgba(192, 32, 47, 0.07);
   font-weight: 700;
 }
+/* Numbered notes and the sources at the bottom of the box */
+.cite {
+  margin-left: 0.1em;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 0;
+}
+.casino-page .dataset-details .cite a {
+  text-decoration: none;
+}
+.box-sources {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+  color: var(--muted-ink);
+}
+.dataset-details .box-sources p {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.box-sources ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+.box-sources li {
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.box-sources li:target {
+  color: var(--ink);
+  background: rgba(212, 175, 55, 0.25);
+}
 
 /* Prose between the chapter 1 figures */
 .story-text {
