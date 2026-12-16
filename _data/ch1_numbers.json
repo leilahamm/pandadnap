@@ -3,6 +3,13 @@
   "contests_kept": 362,
   "contests_with_description": 240,
   "contests_with_humour_type": 222,
+  "n_descriptions": 240,
+  "broken_vote_contests": [
+    591,
+    592,
+    599,
+    600
+  ],
   "captions_in_dataset": 2292678,
   "captions_raw": 2251317,
   "captions_raw_note": "all captions of the 377 contests left after dropping BAD_CONTESTS, unusable rows dropped, no vote filter (the F3 data)",
@@ -83,7 +90,7 @@
     },
     {
       "step": "contests with a median under 20 votes per caption",
-      "reason": "Too few votes per caption to trust the scores. Many are early contests whose votes were split with a non-adaptive algorithm.",
+      "reason": "Too few votes per caption to trust the scores. Many are early contests, whose votes were split with a non-adaptive algorithm.",
       "contests_removed": 15,
       "captions_removed": 91196,
       "contests_left": 369,
@@ -134,7 +141,7 @@
   ],
   "kept_on_purpose": {
     "identical_captions_within_a_contest": {
-      "reason": "Different people sent the same text. Kept because these are the common ideas that the originality analysis looks for.",
+      "reason": "Different people sent the same text. They are kept because these are the common ideas that the originality analysis looks for.",
       "captions_sharing_their_text": 19697,
       "share_of_kept_captions": 0.009203005776349719,
       "distinct_texts_shared": 9667,

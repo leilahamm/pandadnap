@@ -193,6 +193,7 @@ plotly: true
           </tbody>
         </table>
       </div>
+      <p>The TA's {{ ch1.broken_vote_contests | size }} contests with broken vote counts ({{ ch1.broken_vote_contests | join: ", " }}) are removed from every caption statistic. Their cartoons stay among the {% include number.html value=ch1.n_descriptions %} descriptions that R compares a caption with in <a href="#three-ways">chapter 2</a>: the descriptions themselves are fine.</p>
       <p><strong>Kept on purpose.</strong></p>
       <ul>
         {% for item in ch1.kept_on_purpose %}
