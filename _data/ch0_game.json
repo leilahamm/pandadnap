@@ -1,0 +1,209 @@
+{
+  "payout": {
+    "rule": "by finishing position among the 4 shown captions",
+    "multipliers": [
+      3,
+      1.5,
+      0.5,
+      0
+    ]
+  },
+  "start_tokens": 100,
+  "rounds": [
+    {
+      "contest_id": 750,
+      "image": "750.jpg",
+      "alt": "A bunch of sheep are gathered in front of some sheep dogs. The sheep dogs are talking to each other.",
+      "description_source": "image_descriptions",
+      "n_captions": 7216,
+      "captions": [
+        {
+          "role": "explicit",
+          "caption": "The shear audacity of the herd scares me.",
+          "mean": 1.3373493975903614,
+          "votes": 83,
+          "z_score": 0.7451008960297132,
+          "rank_in_contest": 1142,
+          "rank_pct": 0.15825942350332595,
+          "originality_pct": 0.6148835920177383,
+          "oc": "C",
+          "hand_label": "explicit",
+          "nlp_label": "explicit",
+          "finish": 3
+        },
+        {
+          "role": "implicit",
+          "caption": "You count them this time. Last time when I woke up half of them were gone.",
+          "mean": 1.5739130434782609,
+          "votes": 230,
+          "z_score": 2.5883102602240475,
+          "rank_in_contest": 236,
+          "rank_pct": 0.03270509977827051,
+          "originality_pct": 0.09153270509977827,
+          "oc": "C",
+          "hand_label": "implicit",
+          "nlp_label": "implicit",
+          "finish": 2
+        },
+        {
+          "role": "general",
+          "caption": "No,no,no. OUR Mary is not contrary.",
+          "mean": 1.2054794520547945,
+          "votes": 73,
+          "z_score": -0.2823770055500364,
+          "rank_in_contest": 3862,
+          "rank_pct": 0.5351995565410199,
+          "originality_pct": 0.5125415742793792,
+          "oc": "C",
+          "hand_label": "general",
+          "nlp_label": "general",
+          "finish": 4
+        },
+        {
+          "role": "original",
+          "caption": "You’re very calm, given we had 500 this morning.",
+          "mean": 1.823956442831216,
+          "votes": 2755,
+          "z_score": 4.536548474986552,
+          "rank_in_contest": 20,
+          "rank_pct": 0.002771618625277162,
+          "originality_pct": 0.8368209534368071,
+          "oc": "O",
+          "hand_label": "implicit",
+          "nlp_label": "implicit",
+          "finish": 1
+        }
+      ]
+    },
+    {
+      "contest_id": 649,
+      "image": "649.jpg",
+      "alt": "Two women are sitting in a living room talking. There are train tracks going through the room and into the next one.",
+      "description_source": "image_descriptions",
+      "n_captions": 7500,
+      "captions": [
+        {
+          "role": "explicit",
+          "caption": "I’m much happier since we moved to the other side of the tracks",
+          "mean": 1.3641975308641976,
+          "votes": 162,
+          "z_score": 0.985006795074154,
+          "rank_in_contest": 1151,
+          "rank_pct": 0.15346666666666667,
+          "originality_pct": 0.11346666666666666,
+          "oc": "C",
+          "hand_label": "explicit",
+          "nlp_label": "explicit",
+          "finish": 2
+        },
+        {
+          "role": "implicit",
+          "caption": "Don’t home improvement projects seem never-ending?",
+          "mean": 1.2595419847328244,
+          "votes": 131,
+          "z_score": -0.20519703073154377,
+          "rank_in_contest": 4113,
+          "rank_pct": 0.5484,
+          "originality_pct": 0.6954666666666667,
+          "oc": "C",
+          "hand_label": "implicit",
+          "nlp_label": "implicit",
+          "finish": 3
+        },
+        {
+          "role": "general",
+          "caption": "And that's when Ralph said I don't know what Eminent Domain means and I don't want to know.",
+          "mean": 1.516778523489933,
+          "votes": 149,
+          "z_score": 2.720246711938351,
+          "rank_in_contest": 78,
+          "rank_pct": 0.0104,
+          "originality_pct": 0.07293333333333334,
+          "oc": "C",
+          "hand_label": "general",
+          "nlp_label": "general",
+          "finish": 1
+        },
+        {
+          "role": "original",
+          "caption": "I think Elijah might come by train.",
+          "mean": 1.178343949044586,
+          "votes": 157,
+          "z_score": -1.1286283852699348,
+          "rank_in_contest": 6619,
+          "rank_pct": 0.8825333333333333,
+          "originality_pct": 0.8142,
+          "oc": "O",
+          "hand_label": "explicit",
+          "nlp_label": "explicit",
+          "finish": 4
+        }
+      ]
+    },
+    {
+      "contest_id": 702,
+      "image": "702.jpg",
+      "alt": "A man has come into a barber shop for a haircut. The man has a pigeon sitting on top of his head.",
+      "description_source": "image_descriptions",
+      "n_captions": 4769,
+      "captions": [
+        {
+          "role": "explicit",
+          "caption": "Be extra careful around the bird.  I can’t find my way home without him.",
+          "mean": 1.5633333333333332,
+          "votes": 900,
+          "z_score": 2.555275967386485,
+          "rank_in_contest": 80,
+          "rank_pct": 0.01677500524218914,
+          "originality_pct": 0.47085342839169636,
+          "oc": "C",
+          "hand_label": "explicit",
+          "nlp_label": "explicit",
+          "finish": 1
+        },
+        {
+          "role": "implicit",
+          "caption": "Your suggestion for hiding my bald spot is working perfectly.",
+          "mean": 1.3917525773195876,
+          "votes": 194,
+          "z_score": 0.9998767176838868,
+          "rank_in_contest": 595,
+          "rank_pct": 0.12476410148878171,
+          "originality_pct": 0.08303627594883624,
+          "oc": "C",
+          "hand_label": "implicit",
+          "nlp_label": "implicit",
+          "finish": 3
+        },
+        {
+          "role": "general",
+          "caption": "It's the original DA.",
+          "mean": 1.2659574468085106,
+          "votes": 94,
+          "z_score": -0.14047058092280926,
+          "rank_in_contest": 2454,
+          "rank_pct": 0.5145732858041518,
+          "originality_pct": 0.6379744181170056,
+          "oc": "C",
+          "hand_label": "general",
+          "nlp_label": "general",
+          "finish": 4
+        },
+        {
+          "role": "original",
+          "caption": "We do not sit, Sir.  We perch.",
+          "mean": 1.4634146341463414,
+          "votes": 328,
+          "z_score": 1.6495014891911786,
+          "rank_in_contest": 236,
+          "rank_pct": 0.04948626546445796,
+          "originality_pct": 0.8069825959320612,
+          "oc": "O",
+          "hand_label": "implicit",
+          "nlp_label": "implicit",
+          "finish": 2
+        }
+      ]
+    }
+  ]
+}

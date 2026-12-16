@@ -7,8 +7,21 @@
   const BASE = window.PANDADNAP_BASE || "/";
   const CATEGORY_LABEL = { explicit: "Explicit", implicit: "Implicit", general: "General" };
 
+  function readGameData() {
+    const node = document.getElementById("game-data");
+    if (!node) return null;
+    try {
+      return JSON.parse(node.textContent);
+    } catch (error) {
+      console.error("Could not parse the game data", error);
+      return null;
+    }
+  }
+  const GAME = readGameData();
+  const START_TOKENS = GAME ? GAME.start_tokens : 100;
+
   const state = {
-    tokens: 100,
+    tokens: START_TOKENS,
     betsPlaced: 0,
     betsWon: 0,
     betsPending: 0,
@@ -53,87 +66,114 @@
   }
 
   /* ---------------------------------------------------- chapter 0 game */
-  function initGame() {
-    const dataNode = $("rounds-data");
-    const container = $("caption-options");
-    if (!dataNode || !container) return;
+  const ORDINALS = ["1st", "2nd", "3rd", "4th"];
+  const WAGERS = [10, 20, 40]; // multiples of 10, so every payout is whole tokens
+  const fmtInt = (n) => Number(n).toLocaleString("en-US");
+  const ordinal = (n) => {
+    const tens = n % 100;
+    const suffix = tens >= 11 && tens <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+    return `${fmtInt(n)}${suffix}`;
+  };
+  const kindName = (k) => (CATEGORY_LABEL[k] || k || "").toLowerCase();
 
-    let data;
-    try {
-      data = JSON.parse(dataNode.textContent);
-    } catch (error) {
+  // our hand label and the machine's
+  function kindText(c) {
+    if (!c.hand_label) return `the machine says ${kindName(c.nlp_label)}`;
+    return c.hand_label === c.nlp_label
+      ? `we and the machine both say ${kindName(c.hand_label)}`
+      : `we say ${kindName(c.hand_label)}, the machine says ${kindName(c.nlp_label)}`;
+  }
+
+  function shuffled(list) {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function initGame(data) {
+    const container = $("caption-options");
+    if (!container) return;
+    if (!data) {
       container.replaceChildren(el("p", "loading-message", "The table could not load its rounds."));
       return;
     }
 
     const rounds = data.rounds || [];
-    const wager = data.wager || 10;
-    const payouts = data.payouts || [2, 1, -1, -1];
+    const multipliers = (data.payout && data.payout.multipliers) || [];
+    const wagerSelect = $("game-wager");
+    wagerSelect.replaceChildren(...WAGERS.map((w, i) => {
+      const option = el("option", "", `${w} tokens`);
+      option.value = String(w);
+      option.selected = i === 0;
+      return option;
+    }));
+    const dealer = $("dealer-message");
+    const firstMessage = dealer.textContent;
     let index = 0;
     let done = false;
-
-    if (rounds.some((r) => r.captions.some((c) => c.mock))) $("global-mock-banner").hidden = false;
 
     function showRound() {
       const round = rounds[index];
       done = false;
       $("round-number").textContent = `Round ${index + 1} of ${rounds.length}`;
-      $("round-contest").textContent = round.contest ? `Cartoon ${round.contest}` : "Data contest: to be chosen";
-      $("round-note").textContent = round.note || "";
+      $("round-contest").textContent = `Cartoon ${round.contest_id}`;
       const img = $("cartoon-image");
-      if (round.image) {
-        img.src = assetUrl(round.image);
-        img.alt = round.alt;
-        img.hidden = false;
-        $("cartoon-empty-state").hidden = true;
-      } else {
-        img.hidden = true;
-        $("cartoon-empty-state").hidden = false;
-      }
+      img.src = assetUrl(`assets/img/${round.image}`);
+      img.alt = round.alt || `The cartoon of contest ${round.contest_id}`;
+      img.hidden = false;
       $("result-panel").hidden = true;
       $("next-round").hidden = true;
-      $("dealer-message").textContent = "Pick the caption you think the crowd rated highest.";
+      const callback = $("game-callback");
+      if (callback) callback.hidden = true;
+      wagerSelect.disabled = false;
+      dealer.textContent = firstMessage;
 
-      // Shuffle so the funniest caption is not always first.
-      const order = round.captions.map((c, i) => i).sort(() => Math.random() - 0.5);
-      container.replaceChildren(...order.map((i) => captionCard(round.captions[i], i)));
+      // a new random order on each load, whatever the captions' roles
+      container.replaceChildren(...shuffled(round.captions).map(captionCard));
     }
 
-    function captionCard(caption, i) {
+    function captionCard(caption) {
       const button = el("button", "caption-option is-hidden");
       button.type = "button";
-      button.dataset.index = String(i);
-      button.append(el("span", "caption-copy", caption.text));
+      button.append(el("span", "caption-copy", caption.caption));
       const reveal = el("span", "caption-reveal");
       reveal.hidden = true;
       button.append(reveal);
-      button.addEventListener("click", () => pick(i));
+      button._caption = caption;
+      button.addEventListener("click", () => pick(caption));
       return button;
     }
 
-    function pick(i) {
+    function pick(chosen) {
       if (done) return;
       done = true;
       const round = rounds[index];
-      const ranked = round.captions.map((c, k) => k).sort((a, b) => round.captions[b].mean - round.captions[a].mean);
-      const place = ranked.indexOf(i);
-      const delta = wager * (payouts[place] ?? -1);
-      const chosen = round.captions[i];
-      state.picks.push({ category: chosen.category, original: chosen.original });
+      const wager = Math.min(Number(wagerSelect.value), state.tokens);
+      wagerSelect.disabled = true;
+      const multiplier = multipliers[chosen.finish - 1] ?? 0;
+      const back = Math.round(wager * multiplier);
+      const delta = back - wager;
+      state.picks.push({ category: chosen.hand_label || chosen.nlp_label, original: chosen.role === "original" });
 
       container.querySelectorAll(".caption-option").forEach((button) => {
-        const c = round.captions[Number(button.dataset.index)];
+        const c = button._caption;
+        const kind = c.hand_label || c.nlp_label;
         button.disabled = true;
         button.classList.remove("is-hidden");
-        button.classList.add("is-revealed", `cat-border-${c.category}`);
-        if (Number(button.dataset.index) === i) button.classList.add("is-picked");
+        button.classList.add("is-revealed", `cat-border-${kind}`);
+        if (c === chosen) button.classList.add("is-picked");
         const reveal = button.querySelector(".caption-reveal");
-        reveal.replaceChildren();
-        const tag = el("span", `cat-tag cat-${c.category}`, CATEGORY_LABEL[c.category]);
-        reveal.append(tag);
-        if (c.original) reveal.append(el("span", "cat-tag cat-original", "Original"));
-        reveal.append(el("span", "caption-score", `${c.mean.toFixed(2)} / 3${c.rank ? ` · rank ${c.rank}` : ""}`));
-        if (c.mock) reveal.append(el("span", "placeholder-label", "MOCK"));
+        reveal.replaceChildren(
+          el("span", "caption-finish", `${ORDINALS[c.finish - 1]} of 4`),
+          el("span", `cat-tag cat-${kind}`, CATEGORY_LABEL[kind] || kind)
+        );
+        if (c.role === "original") reveal.append(el("span", "cat-tag cat-original", "Original"));
+        reveal.append(
+          el("span", "caption-facts", `${ordinal(c.rank_in_contest)} of ${fmtInt(round.n_captions)} · ${c.mean.toFixed(2)} / 3 on average · ${kindText(c)}`)
+        );
         reveal.hidden = false;
       });
 
@@ -144,13 +184,20 @@
       mood.alt = won ? "Pan is pleased" : "Pan is disappointed";
       mood.hidden = false;
       $("result-payout").textContent = `${fmtSigned(delta)} tokens`;
-      $("result-detail").textContent = place === 0
-        ? "You picked the crowd's favourite."
-        : `Your pick came ${["first", "second", "third", "fourth"][place]} of four. The favourite was “${round.captions[ranked[0]].text}”`;
+      const favourite = round.captions.find((c) => c.finish === 1);
+      const signed = fmtSigned(delta).replace("-", "−");
+      const result = back > 0
+        ? `Your ${wager} tokens come back ×${multiplier}: ${back} tokens (${signed}).`
+        : `Nothing comes back (${signed}).`;
+      $("result-detail").textContent = chosen.finish === 1
+        ? `${result} You picked the crowd's favourite.`
+        : `${result} The crowd's favourite was “${favourite.caption}”`;
       $("result-panel").hidden = false;
-      $("dealer-message").textContent = index + 1 < rounds.length
+      const callback = $("game-callback");
+      if (callback && index === 0) callback.hidden = false;
+      dealer.textContent = index + 1 < rounds.length
         ? "Look at the cards: which kind of caption won?"
-        : "That was the last hand. Now let's see what 2.29 million captions say.";
+        : dealer.dataset.last;
       $("next-round").hidden = index + 1 >= rounds.length;
     }
 
@@ -252,7 +299,7 @@
 
   function renderReceipt() {
     if (!$("receipt")) return;
-    $("receipt-tokens").textContent = `${state.tokens} tokens (${fmtSigned(state.tokens - 100)})`;
+    $("receipt-tokens").textContent = `${state.tokens} tokens (${fmtSigned(state.tokens - START_TOKENS)})`;
     const pending = state.betsPending ? `, ${state.betsPending} pending` : "";
     $("receipt-bets").textContent = `${state.betsWon} of 4${pending}`;
     const counts = {};
@@ -290,7 +337,7 @@
     }
   }
 
-  initGame();
+  initGame(GAME);
   initBets();
   initCaptionPicks();
   initReceiptCopy();

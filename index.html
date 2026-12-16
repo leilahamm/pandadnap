@@ -19,7 +19,7 @@ plotly: true
     </div>
     <p class="hero-intro">Every caption sent to the New Yorker Cartoon Caption Contest is a bet on what will make strangers laugh. Is subtle humour <em>high risk, high reward</em>? Play along, wager on each result, and see what the crowd paid for.</p>
     <a class="button button-primary" href="#play">Take a seat</a>
-    <p class="play-money-note">You start with 100 play tokens. They have no monetary value.</p>
+    <p class="play-money-note">You start with {{ site.data.ch0_game.start_tokens }} play tokens. They have no monetary value.</p>
   </section>
 
   <div class="mock-banner" id="global-mock-banner" role="note" hidden>Work in progress: items marked MOCK or “in progress” are placeholders, not our results.</div>
@@ -38,6 +38,10 @@ plotly: true
   </nav>
 
   <!-- ===================================================== 0 -->
+  {% assign ch0 = site.data.ch0_game %}
+  {% assign ch0_first = ch0.rounds | first %}
+  {% assign ch0_raw = site.data.ch1_numbers.funnel | first %}
+  {% assign ch0_places = "if the crowd's favourite,for second,for third,for last" | split: "," %}
   <section class="story-section table-section" id="play" aria-labelledby="play-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 0</p>
@@ -47,23 +51,25 @@ plotly: true
 
     <aside class="bankroll-hud" id="bankroll-hud" aria-label="Your play balance">
       <span class="chip chip-gold" aria-hidden="true"></span>
-      <span class="hud-tokens"><strong id="bankroll">100</strong> tokens</span>
+      <span class="hud-tokens"><strong id="bankroll">{{ ch0.start_tokens }}</strong> tokens</span>
       <span class="hud-bets"><span id="bets-won">0</span>/4 bets won</span>
     </aside>
 
     <div class="table-layout">
       <div class="round-card">
         <div class="round-topline">
-          <span id="round-number">Round 1 of 2</span>
+          <span id="round-number">Round 1 of {{ ch0.rounds | size }}</span>
           <span id="round-contest" class="round-contest"></span>
         </div>
         <div class="cartoon-frame">
-          <img id="cartoon-image" class="cartoon-image" alt="" width="720" height="532" hidden>
-          <p id="cartoon-empty-state" class="cartoon-empty-state" role="status" hidden>The cartoon for this round is chosen once the pipeline has run.</p>
+          <img id="cartoon-image" class="cartoon-image" alt="" hidden>
         </div>
         <p id="round-note" class="round-note"></p>
         <div class="caption-area">
           <h3>Which caption did the crowd prefer?</h3>
+          <label class="bet-control game-wager">Wager
+            <select id="game-wager" aria-label="Tokens to wager on this hand"></select>
+          </label>
           <div class="caption-grid" id="caption-options" role="group" aria-label="Caption options">
             <p class="loading-message" role="status">Shuffling the deck…</p>
           </div>
@@ -76,7 +82,8 @@ plotly: true
           <span class="eyebrow">Your dealer</span>
         </div>
         <h3 id="dealer-title">The hand is yours</h3>
-        <p id="dealer-message" aria-live="polite">Each hand costs nothing to play. Pick the crowd's favourite to win 2× the 10-token wager, the runner-up to win 1×. Anything else loses the wager.</p>
+        {% capture ch0_total %}{% include number.html value=ch0_raw.captions_left scale=1000000 decimals=2 %}{% endcapture %}
+        <p id="dealer-message" aria-live="polite" data-last="That was the last hand. Now let's see what {{ ch0_total | strip }} million captions say.">Pick a caption and a wager. You get back {% for m in ch0.payout.multipliers %}{% if m == 0 %}nothing{% else %}{{ m }}×{% if forloop.first %} your wager{% endif %}{% endif %} {{ ch0_places[forloop.index0] }}{% if forloop.last %}.{% else %}, {% endif %}{% endfor %}</p>
         <div class="result-panel" id="result-panel" aria-live="polite" hidden>
           <img id="pan-mood" class="result-marker" alt="" width="56" height="56" hidden>
           <span class="result-label">Hand result</span>
@@ -84,6 +91,7 @@ plotly: true
           <p id="result-detail"></p>
         </div>
         <button class="button button-secondary next-round-button" id="next-round" type="button" hidden>Next hand</button>
+        {% if ch0_first.contest_id == site.data.ch2_numbers.example_contest.contest_id %}<p class="game-callback" id="game-callback" hidden>You'll meet this cartoon again in <a href="#three-ways">chapter 2</a>.</p>{% endif %}
       </aside>
     </div>
 
@@ -821,6 +829,6 @@ plotly: true
   </section>
 </main>
 
-<script type="application/json" id="rounds-data">{{ site.data.rounds | jsonify }}</script>
+<script type="application/json" id="game-data">{{ site.data.ch0_game | jsonify }}</script>
 <script>window.PANDADNAP_BASE = "{{ '/' | relative_url }}";</script>
 <script defer src="{{ '/assets/js/game.js' | relative_url }}"></script>

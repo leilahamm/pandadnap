@@ -524,14 +524,6 @@ footer .footer-links .fa-stack-2x {
   height: 100%;
   object-fit: contain;
 }
-.cartoon-empty-state {
-  margin: 0;
-  padding: 1rem;
-  color: var(--muted-ink);
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  text-align: center;
-}
 .round-note {
   margin: 0.6rem 0 0;
   padding: 0 1.2rem;
@@ -636,6 +628,26 @@ footer .footer-links .fa-stack-2x {
 .caption-score {
   font-size: 0.8rem;
   font-weight: 700;
+}
+.caption-finish {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.caption-facts {
+  flex-basis: 100%;
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.bet-control.game-wager {
+  margin-bottom: 0.8rem;
+  color: var(--muted-ink);
+}
+.game-callback {
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
 }
 
 /* Dealer */
