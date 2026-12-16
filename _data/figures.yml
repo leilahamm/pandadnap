@@ -67,12 +67,9 @@ fig5b:
 fig6:
   number: 6
   title: "Who sits at the top of the ranking?"
-  json: f10.json
-  zoom_json: f10_zoom.json
-  zoom_title: "how many more implicit captions than in all captions, in points, for each part of the ranking"
-  zoom_height: 360
-  message: "Top: the share of each kind along the ranking. Bottom: how many more implicit captions than in all captions, in points (above 0 = more). The top 1 % stands out most."
-  height: 440
+  json: f10_zoom.json
+  message: "Above 0: more implicit captions than in all captions. The top 1 % stands out most."
+  height: 360
 
 fig7:
   number: "7b"

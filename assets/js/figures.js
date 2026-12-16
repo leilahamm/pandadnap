@@ -139,12 +139,6 @@
       narrowHeight: 620,
     },
     "f9_hand.json": { trace: byCategory },
-    "f10.json": {
-      // the implicit bars carry the error bars: light on the dark red
-      trace: function (t) {
-        return merge(byCategory(t), t.error_y ? { error_y: { color: C.card, thickness: 1.5, width: 6 } } : {});
-      },
-    },
     "f10_zoom.json": {
       trace: function (t) { return merge(byCategory(t), { marker: { size: 10 } }); },
     },

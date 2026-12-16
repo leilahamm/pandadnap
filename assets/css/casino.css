@@ -1153,10 +1153,6 @@ footer .footer-links .fa-stack-2x {
   color: var(--muted-ink);
   font-size: 0.8rem;
 }
-/* a second plot in the same figure (zoom_json): its title sits under the first plot */
-.figure-plot + .figure-plot-title {
-  margin-top: 1.5rem;
-}
 .figure-placeholder {
   display: flex;
   flex-direction: column;

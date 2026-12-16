@@ -432,13 +432,13 @@ plotly: true
   {% assign ch3 = site.data.ch3_numbers %}
   {% assign ch3_mz = ch3.f9.mean_z %}
   {% assign ch3_ie = ch3.f9.implicit_minus_explicit %}
-  {% assign ch3_ig = ch3.f9.implicit_minus_general %}
   {% assign ch3_ie_share = ch3_ie.share_of_contests_implicit_higher.value | times: 100 %}
-  {% assign ch3_ig_share = ch3_ig.share_of_contests_implicit_higher.value | times: 100 %}
   {% assign ch3_hundredths = ch3_ie.mean_difference.value | times: 100 %}
-  {% assign ch3_all = ch3.f10["all captions"] %}
-  {% assign ch3_top = ch3.f10["top 1%"] %}
-  {% assign ch3_win = ch3.f10.winners %}
+  {% comment %} Chapter 2's held-out check, read by row (our label: explicit, implicit, general) {% endcomment %}
+  {% assign ch3_impl_row = site.data.ch2_numbers.f8.matrix_rows_human_columns_nlp[1] %}
+  {% assign ch3_impl_total = ch3_impl_row[0] | plus: ch3_impl_row[1] | plus: ch3_impl_row[2] %}
+  {% assign ch3_impl_found = ch3_impl_row[1] %}
+  {% assign ch3_impl_as_general = ch3_impl_row[2] %}
   {% assign ch3_jp = ch3.jackpot.top_1pct %}
   {% assign ch3_hand = ch3.hand_label_check %}
   {% assign ch3_b1 = ch3.bet1 %}
@@ -459,6 +459,8 @@ plotly: true
       {% assign v_imp = ch3_mz.implicit.value %}{% assign v_exp = ch3_mz.explicit.value | abs %}
       <p>On average, implicit captions sit {% include number.html value=v_imp decimals=2 %} standard deviations above the average caption of their contest, and explicit ones {% include number.html value=v_exp decimals=2 %} below it (general: {% include number.html value=ch3_mz.general.value decimals=2 %}). Contest by contest, implicit captions beat explicit ones in <strong>{% include number.html value=ch3_ie_share %}&nbsp;%</strong> of the {% include number.html value=ch3_ie.n_contests %} contests.</p>
       <p>The effect is consistent, but <strong>small</strong>: the gap between implicit and explicit is about {% include number.html value=ch3_hundredths %} hundredths of a standard deviation ({% include number.html value=ch3_ie.mean_difference.value decimals=2 %}). It tilts the table a little, but it is not a recipe.</p>
+      {% assign ch3_found_x2 = ch3_impl_found | times: 2 %}
+      <p>These kinds are the machine's labels, and it finds {% if ch3_found_x2 < ch3_impl_total %}fewer than half{% else %}only part{% endif %} of the implicit jokes ({% include number.html value=ch3_impl_found %} of {% include number.html value=ch3_impl_total %} in our check, see <a href="#three-ways">chapter 2</a>). So the result is about captions the machine classifies as implicit.</p>
     </div>
     {% include story-figure.html id="fig5" %}
 
@@ -466,22 +468,17 @@ plotly: true
     {% include story-bet.html id="bet1" answer=ch3_b1.answer explanation=ch3_b1_expl %}
 
     <div class="bet-gate" data-bet="bet1">
-      {% include story-figure.html id="fig6" %}
+      {% capture ch3_f6_sub %}Share of implicit captions in each part of the ranking, minus their share in all captions, in percentage points{% endcapture %}
+      {% include story-figure.html id="fig6" subtitle=ch3_f6_sub %}
 
-      {% assign s_all = ch3_all.implicit.value | times: 100 %}{% assign s_top = ch3_top.implicit.value | times: 100 %}
-      {% assign s_win = ch3_win.implicit.value | times: 100 %}{% assign s_win_lo = ch3_win.implicit.ci_low | times: 100 %}{% assign s_win_hi = ch3_win.implicit.ci_high | times: 100 %}
       <div class="story-text">
         {% case ch3_b1.answer %}{% when "more" %}
-        <p>Climbing the ranking, the implicit share grows: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%. Explicit captions go the other way.</p>
-        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual. The bottom half of the ranking sits below 0, and each step up sits higher. The top 1&nbsp;% is the clearest: {% include number.html value=ch3_b1_d decimals=1 %} points more (95&nbsp;% interval {% include number.html value=ch3_b1_lo decimals=1 %} to {% include number.html value=ch3_b1_hi decimals=1 %}). Real, but small.</p>
+        <p>The bottom half of the ranking sits below the overall share, and each step up sits higher. Real, but small.</p>
         {% when "fewer" %}
-        <p>Climbing the ranking, the implicit share shrinks: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%.</p>
-        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual.</p>
+        <p>The top of the ranking sits below 0: fewer implicit captions there than overall.</p>
         {% else %}
-        <p>Climbing the ranking, the implicit share moves a little: from <strong>{% include number.html value=s_all decimals=1 %}&nbsp;%</strong> of all captions to <strong>{% include number.html value=s_top decimals=1 %}&nbsp;%</strong> of the top 1&nbsp;%.</p>
-        <p>The lower plot shows, for each part of the ranking (winners aside), how many more implicit captions there are than in all captions, in points: above 0 means more implicit captions than usual. The difference stays within the noise.</p>
+        <p>The differences stay within the noise.</p>
         {% endcase %}
-        <p>The last bar, the winners, rests on only {% include number.html value=ch3_win.n %} captions, one per contest: its implicit share ({% include number.html value=s_win decimals=0 %}&nbsp;%) could be anywhere from {% include number.html value=s_win_lo decimals=0 %} to {% include number.html value=s_win_hi decimals=0 %}&nbsp;%. Too few to draw a conclusion.</p>
       </div>
 
       <h3 class="subheading jackpot-title">Jackpot odds</h3>
@@ -501,19 +498,18 @@ plotly: true
           <dd>1 in {% include number.html value=one_in %}</dd>
         </div>
       </dl>
-      {% assign jp_ie = ch3_jp.differences_pp.implicit_minus_explicit %}{% assign jp_ig = ch3_jp.differences_pp.implicit_minus_general %}
-      <p class="jackpot-lead">Implicit against explicit: {% include number.html value=jp_ie.value decimals=2 %} points (95&nbsp;% interval {% include number.html value=jp_ie.ci_low decimals=2 %} to {% include number.html value=jp_ie.ci_high decimals=2 %}), {% if jp_ie.ci_low > 0 %}so implicit captions really hit the jackpot a little more often.{% else %}an interval that includes zero.{% endif %} Implicit against general: {% include number.html value=jp_ig.value decimals=2 %} points, {% if jp_ig.ci_low > 0 %}with an interval above zero too.{% else %}but its interval includes zero, so we cannot say implicit beats general.{% endif %}</p>
+      {% assign jp_ie = ch3_jp.differences_pp.implicit_minus_explicit %}
+      <p class="jackpot-lead">Implicit against explicit: {% include number.html value=jp_ie.value decimals=2 %} points (95&nbsp;% interval {% include number.html value=jp_ie.ci_low decimals=2 %} to {% include number.html value=jp_ie.ci_high decimals=2 %}), {% if jp_ie.ci_low > 0 %}so implicit captions really hit the jackpot a little more often.{% else %}an interval that includes zero.{% endif %}</p>
     </div>
 
     <div class="story-text">
-      {% assign v_ig = ch3_ig.mean_difference.value %}
-      <p><strong>A limit.</strong> Chapter 2 showed that the machine often files implicit jokes as general. So the “general” group contains implicit jokes, and the gap between implicit and general (only {% include number.html value=v_ig decimals=2 %} standard deviations, implicit higher in {% include number.html value=ch3_ig_share %}&nbsp;% of contests) is probably underestimated. Implicit against explicit is the cleanest comparison.</p>
+      <p><strong>A limit.</strong> The machine's general group also holds implicit jokes it missed ({% include number.html value=ch3_impl_as_general %} of the {% include number.html value=ch3_impl_total %} implicit captions in our held-out check were labelled general), so we don't interpret the difference between general and implicit.</p>
     </div>
 
     <details class="under-hood">
       <summary>Under the hood: is it the machine?</summary>
       {% assign h = ch3_hand.mean_z %}
-      <p>The same comparison on the {% include number.html value=ch3_hand.n_captions %} captions we labelled ourselves, in {% include number.html value=ch3_hand.n_contests %} contests. Implicit captions again score higher than explicit ones ({% include number.html value=h.implicit.value decimals=2 %} against {% include number.html value=h.explicit.value decimals=2 %}), but the intervals are wide: the general one runs from {% include number.html value=h.general.ci_low decimals=2 %} to {% include number.html value=h.general.ci_high decimals=2 %}. These captions are not a random sample: all three averages are well above 0. Read it as a check of the direction only.</p>
+      <p>The same comparison on the {% include number.html value=ch3_hand.n_captions %} captions we labelled ourselves, in {% include number.html value=ch3_hand.n_contests %} contests. Implicit captions again score higher than explicit ones ({% include number.html value=h.implicit.value decimals=2 %} against {% include number.html value=h.explicit.value decimals=2 %}), but the intervals are wide: the general one runs from {% include number.html value=h.general.ci_low decimals=2 %} to {% include number.html value=h.general.ci_high decimals=2 %}. These captions are not a random sample: we drew many of them from the top of each ranking on purpose, so that we had enough of every kind, and all three averages are well above 0. Read it as a check of the direction only.</p>
       {% include story-figure.html id="fig5b" %}
     </details>
 
