@@ -30,7 +30,7 @@ plotly: true
     <a href="#three-ways" title="Three ways to bet"><span class="nav-num" aria-hidden="true">2</span><span class="nav-label">Three ways to bet</span></a>
     <a href="#subtle-bet" title="The subtle bet"><span class="nav-num" aria-hidden="true">3</span><span class="nav-label">The subtle bet</span></a>
     <a href="#lonely-number" title="The number nobody plays"><span class="nav-num" aria-hidden="true">4</span><span class="nav-label">The number nobody plays</span></a>
-    <a href="#variance" title="The variance"><span class="nav-num" aria-hidden="true">5</span><span class="nav-label">The variance</span></a>
+    <a href="#gamble" title="The gamble"><span class="nav-num" aria-hidden="true">5</span><span class="nav-label">The gamble</span></a>
     <a href="#jackpot" title="The jackpot"><span class="nav-num" aria-hidden="true">6</span><span class="nav-label">The jackpot</span></a>
     <a href="#check" title="What if we were wrong?"><span class="nav-num" aria-hidden="true">7</span><span class="nav-label">What if we were wrong?</span></a>
     <a href="#advice" title="The dealer's advice"><span class="nav-num" aria-hidden="true">8</span><span class="nav-label">The dealer's advice</span></a>
@@ -206,7 +206,7 @@ plotly: true
       <ul class="roadmap">
         <li>Do implicit jokes score higher? <a href="#subtle-bet">Chapter 3: The subtle bet</a></li>
         <li>Does an original idea pay? <a href="#lonely-number">Chapter 4: The number nobody plays</a></li>
-        <li>Are subtle jokes a riskier bet? <a href="#variance">Chapter 5: The variance</a> and <a href="#jackpot">Chapter 6: The jackpot</a></li>
+        <li>Are subtle jokes a riskier bet? <a href="#gamble">Chapter 5: The gamble</a> and <a href="#jackpot">Chapter 6: The jackpot</a></li>
       </ul>
     </div>
 
@@ -612,7 +612,7 @@ plotly: true
       </dl>
       <div class="story-text">
         <p>Our measure only says that a caption is far from the others. A caption that is off-topic or makes no sense is far from everything too: a string of random letters typed on the keyboard would be perfectly original, and not funny at all. That is likely part of why the most original tenth scores lowest. We did not label these captions, so we can't say how many are like that.</p>
-        <p>An average can hide the spread, though. Original captions could flop more often and still hit big now and then: that is a question of risk, for <a href="#variance">chapter 5</a>.</p>
+        <p>An average can hide the spread, though. Original captions could flop more often and still hit big now and then: that is a question of risk, for <a href="#gamble">chapter 5</a>.</p>
       </div>
     </div>
 
@@ -664,10 +664,10 @@ plotly: true
   {% assign ch5_io = ch5.f19["implicit · original"] %}
   {% assign ch5_gc = ch5.f19["general · common"] %}
   {% assign ch5_b3 = ch5.bet3 %}
-  <section class="story-section is-dark" id="variance" aria-labelledby="variance-title">
+  <section class="story-section is-dark" id="gamble" aria-labelledby="gamble-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 5 · Research question 3</p>
-      <h2 id="variance-title">The variance</h2>
+      <h2 id="gamble-title">The gamble</h2>
       <p><em>High risk, high reward</em>: is subtle humour a gamble that wins big or loses big?</p>
     </div>
 
@@ -693,7 +693,7 @@ plotly: true
       {% assign ch5_go = ch5.f19["general · original"] %}{% assign ch5_eo = ch5.f19["explicit · original"] %}
       <div class="story-text">
         <p>The three original strategies sit at the bottom right: more flops <em>and</em> fewer hits. So the answer to chapter 4's question is no. Being alone on your idea does not buy you a jackpot: from {% assign f1 = ch5_io.flop_value | times: 100 %}{% include number.html value=f1 decimals=1 %} to {% assign f2 = ch5_eo.flop_value | times: 100 %}{% include number.html value=f2 decimals=1 %}&nbsp;% of these captions are flops, and only {% assign h1 = ch5_go.top1_value | times: 100 %}{% include number.html value=h1 decimals=2 %} to {% assign h2 = ch5_io.top1_value | times: 100 %}{% include number.html value=h2 decimals=2 %}&nbsp;% are hits. The subtle and original caption is no exception.</p>
-        <p>The common ideas sit at the top left: general ({% assign p1 = ch5_gc.top1_value | times: 100 %}{% include number.html value=p1 decimals=2 %}&nbsp;% hits, {% assign q1 = ch5_gc.flop_value | times: 100 %}{% include number.html value=q1 decimals=1 %}&nbsp;% flops) and implicit ({% assign p2 = ch5_ic.top1_value | times: 100 %}{% include number.html value=p2 decimals=2 %}&nbsp;% and {% assign q2 = ch5_ic.flop_value | times: 100 %}{% include number.html value=q2 decimals=1 %}&nbsp;%). No strategy reaches the top right corner, <em>high risk, high reward</em>. In these numbers, the jackpot goes to an idea that many people had, told well, rather than to the idea nobody had.</p>
+        <p>The common ideas sit at the top left: general ({% assign p1 = ch5_gc.top1_value | times: 100 %}{% include number.html value=p1 decimals=2 %}&nbsp;% hits, {% assign q1 = ch5_gc.flop_value | times: 100 %}{% include number.html value=q1 decimals=1 %}&nbsp;% flops) and implicit ({% assign p2 = ch5_ic.top1_value | times: 100 %}{% include number.html value=p2 decimals=2 %}&nbsp;% and {% assign q2 = ch5_ic.flop_value | times: 100 %}{% include number.html value=q2 decimals=1 %}&nbsp;%). No strategy reaches the top right corner, <em>high risk, high reward</em>. In these numbers, the jackpot goes to an idea that many people had rather than to the idea nobody had. What makes one version of a common idea beat the others is a question we leave open (chapter 7).</p>
       </div>
     </div>
 
@@ -715,16 +715,15 @@ plotly: true
 
     <div class="story-text">
       <p>That missing middle is our measure. For each caption, we take the {% include number.html value=ch5.params.neighbours %} captions with the closest mean and the median of their share of “somewhat funny”: the <em>usual share</em> for that mean. The <strong>polarization</strong> is how many points of “somewhat funny” the caption has fewer than usual. “{{ ch5_ex.caption }}” scores {% include number.html value=ch5_ex_u %} − {% include number.html value=ch5_ex_s %} = {% include number.html value=ch5_ex.polarization %} points: the most divisive winner of all. Above zero, the caption splits the room; below zero, the voters agree more than usual.</p>
-      <p>Why not simply the standard deviation of the votes? With only three possible votes, it follows the mean almost perfectly (Spearman ρ = {% include number.html value=ch5.measure.sd_spearman_with_mean decimals=2 %}). The polarization does not: ρ = {% include number.html value=ch5.measure.spearman_with_mean decimals=2 %} with the mean, and {% include number.html value=ch5.measure.spearman_with_votes decimals=2 %} with the number of votes. A funny caption and a flop can be compared.</p>
+      <p>Why not simply the standard deviation of the votes? With only three possible votes, it follows the mean almost perfectly (Spearman ρ = {% include number.html value=ch5.measure.sd_spearman_with_mean decimals=2 %}). The polarization does not: ρ = {% include number.html value=ch5.measure.spearman_with_mean decimals=2 %} with the mean, and {% include number.html value=ch5.measure.spearman_with_votes decimals=2 %} with the number of votes. A funny caption and a flop can be compared. This does not mean that the best captions never divide more (figures {{ site.data.figures.fig15.number }} and {{ site.data.figures.fig17.number }} show they do): at every mean, the typical caption sits at zero, which is what ρ sees over two million captions, while the few thousand captions at the top of their contest sit in the tail above zero.</p>
     </div>
     {% include story-figure.html id="fig13" %}
 
     {% assign ch5_ch = ch5.chance %}
     {% assign ch5_pol_x = ch5_ch.polarizing | divided_by: ch5_ch.expected_each_side %}
     <div class="story-text">
-      <p>With a few hundred votes, a caption sits a little off the line by luck alone. So we also express the gap in units of this chance error (a z-score). If chance were the only reason, about {% include number.html value=ch5_ch.expected_each_side %} captions would be beyond {{ ch5.params.strong }} on each side. In fact {% include number.html value=ch5_ch.polarizing %} captions strongly split the voters, {% include number.html value=ch5_pol_x decimals=1 %} times more, and {% include number.html value=ch5_ch.consensual %} strongly bring them together. The divided room is real, for a small minority of captions.</p>
+      <p>Is it more than luck? With a few hundred votes, a caption sits a little off the line by chance alone. Yet {% include number.html value=ch5_ch.polarizing %} captions split the voters far more than chance allows, where chance would give about {% include number.html value=ch5_ch.expected_each_side %} (details under the hood). The divided room is real, for a small minority of captions.</p>
     </div>
-    {% include story-figure.html id="fig14" %}
 
     {% assign ch5_lab = ch5.labels %}
     {% assign ch5_ie = ch5_lab.implicit_minus_explicit %}
@@ -751,7 +750,8 @@ plotly: true
     <details class="under-hood">
       <summary>Under the hood: the polarization</summary>
       <p>The usual share of “somewhat funny” is a moving median over the {% include number.html value=ch5.params.neighbours %} captions with the closest mean, over all contests, plus a small offset per contest (some cartoons get more middle votes than others). Captions are only compared with captions of the same mean, which is why the polarization does not follow the mean. With the votes 1, 2 and 3, the share of “somewhat funny” cannot exceed 1 − |mean − 2|: the grey area of figure {{ site.data.figures.fig13.number }} is impossible.</p>
-      <p>The z-score divides the gap by its chance error, √(s(1 − s) / votes), where s is the usual share: a caption with many votes can be far from the line in z for a small gap in points. That is why we compare averages in points, and count strong cases in z (beyond ±{{ ch5.params.strong }}). Means and their 95&nbsp;% intervals come from a bootstrap over contests.</p>
+      <p><strong>More than chance?</strong> We also express the gap in units of its chance error, √(s(1 − s) / votes), where s is the usual share: a z-score. If chance were the only reason, about {% include number.html value=ch5_ch.expected_each_side %} captions would be beyond {{ ch5.params.strong }} on each side. In fact {% include number.html value=ch5_ch.polarizing %} captions strongly split the voters, {% include number.html value=ch5_pol_x decimals=1 %} times more, and {% include number.html value=ch5_ch.consensual %} strongly bring them together. A caption with many votes can be far from the line in z for a small gap in points, so we compare averages in points and count strong cases in z. Means and their 95&nbsp;% intervals come from a bootstrap over contests.</p>
+      {% include story-figure.html id="fig14" %}
       <p class="hood-note">Original = the {% include number.html value=ch5_top %}&nbsp;% most original captions of the contest, as in chapter 4. Six strategies are used because each has more than {% include number.html value=ch5.params.min_group %} captions (the smallest: {% assign ch5_min = ch5.groups.sizes["explicit · original"] %}{% include number.html value=ch5_min %}). Figure {{ site.data.figures.fig15.number }} uses the machine labels of the {% include number.html value=ch5.n_contests %} contests with a description.</p>
     </details>
   </section>
@@ -785,7 +785,7 @@ plotly: true
         <p>The closer to the top, the more the caption divides. The winners get {% include number.html value=ch6_r1.mean decimals=1 %} points of “somewhat funny” fewer than usual (95&nbsp;% interval {% include number.html value=ch6_r1.ci_low decimals=1 %} to {% include number.html value=ch6_r1.ci_high decimals=1 %}), the captions ranked 2nd and 3rd {% assign r2 = ch6.by_rank["2nd"] %}{% include number.html value=r2.mean decimals=1 %} and {% assign r3 = ch6.by_rank["3rd"] %}{% include number.html value=r3.mean decimals=1 %}, and those beyond 500 only {% assign r500 = ch6.by_rank["500+"] %}{% include number.html value=r500.mean decimals=1 %}. {% include number.html value=ch6.winners_below_line %} of the {% include number.html value=ch6.n_contests %} winners sit below the usual line.</p>
         <p><strong>Is it just because the winner is funnier?</strong> No: the polarization compares each caption with captions of the same mean, so it does not follow the mean. <strong>Or because it has more votes?</strong> The gap in points does not depend on the number of votes either, and we also compare the winners with the {% include number.html value=ch6.n_others %} other captions with at least {% include number.html value=ch6.others_min_votes %} votes: {% include number.html value=ch6_sp_w %}&nbsp;% of the winners strongly split the room, against {% include number.html value=ch6_sp_o %}&nbsp;% of these captions. Strongly consensual winners are no rarer than usual ({% include number.html value=ch6_sc_w %}&nbsp;% against {% include number.html value=ch6_sc_o %}&nbsp;%).</p>
         {% assign ch6_sp = ch6.split %}{% assign ch6_sp_same = ch6_sp.same_winner | times: 100 %}
-        <p><strong>Or is it luck?</strong> A caption whose votes are split has a noisier mean, so it has more chances to end up first by luck, and the same luck could make it look divisive. To rule this out, we cut the votes of every caption at random in two halves, as if the voters had been sent to two rooms. The winner is picked in the first room, and its polarization measured in the second one, where the luck of the first room cannot follow it. The first room picks the real winner in {% include number.html value=ch6_sp_same %}&nbsp;% of the contests. In the second room, the winners still divide the voters more than the other captions, by {% include number.html value=ch6_sp.winners_minus_others.value decimals=1 %} points (95&nbsp;% interval {% include number.html value=ch6_sp.winners_minus_others.ci_low decimals=1 %} to {% include number.html value=ch6_sp.winners_minus_others.ci_high decimals=1 %}), against {% include number.html value=ch6_d.value decimals=1 %} with all the votes. Luck explains a small part at most: with {{ ch6.split_seeds }} different random cuts, the gap stays between {% assign sr0 = ch6.split_range | first %}{% include number.html value=sr0 decimals=1 %} and {% assign sr1 = ch6.split_range | last %}{% include number.html value=sr1 decimals=1 %} points.</p>
+        <p><strong>Or is it luck?</strong> A caption whose votes are split has a noisier mean, so it has more chances to end up first by luck, and the same luck could make it look divisive. To rule this out, we cut the votes of every caption at random in two halves, as if the voters had been sent to two rooms. The winner is picked in the first room, and its polarization measured in the second one, where the luck of the first room cannot follow it. The first room picks the real winner in {% include number.html value=ch6_sp_same %}&nbsp;% of the contests. In the second room, the winners still divide the voters more than the other captions, by {% include number.html value=ch6_sp.winners_minus_others.value decimals=1 %} points (95&nbsp;% interval {% include number.html value=ch6_sp.winners_minus_others.ci_low decimals=1 %} to {% include number.html value=ch6_sp.winners_minus_others.ci_high decimals=1 %}), against {% include number.html value=ch6_d.value decimals=1 %} with all the votes. The same holds down the whole ranking (dotted line of figure {{ site.data.figures.fig17.number }}): ranked in the first room, the 1st place still gets {% assign ch6_sr1 = ch6.split_by_rank["1st"] %}{% include number.html value=ch6_sr1.mean decimals=1 %} points of polarization in the second, the 2nd {% assign ch6_sr2 = ch6.split_by_rank["2nd"] %}{% include number.html value=ch6_sr2.mean decimals=1 %} and the 3rd {% assign ch6_sr3 = ch6.split_by_rank["3rd"] %}{% include number.html value=ch6_sr3.mean decimals=1 %}. Luck explains a small part at most: with {{ ch6.split_seeds }} different random cuts, the gap stays between {% assign sr0 = ch6.split_range | first %}{% include number.html value=sr0 decimals=1 %} and {% assign sr1 = ch6.split_range | last %}{% include number.html value=sr1 decimals=1 %} points.</p>
         <p>The #1 does not win by pleasing everyone a little: it gets fewer lukewarm “somewhat funny” votes than its mean would allow. To win, you need a part of the room to love it, even if another part does not.</p>
       </div>
     </div>
@@ -851,6 +851,7 @@ plotly: true
       <li><strong>For which cartoons does subtlety pay?</strong> Implicit captions beat explicit ones in {% include number.html value=ch7_ie_share %}&nbsp;% of the contests, not in all of them. Linking this gap to the cartoon (a busy or a simple scene, a hard or an easy one, many or few captions) would tell when to let the reader finish the joke.</li>
       <li><strong>Better labels for subtle jokes.</strong> Our machine finds only part of the jokes we call implicit. More hand labels, or a language model asked to explain the joke, could give a cleaner test of chapter 3 and of the divided room.</li>
       <li><strong>Who loves the winners?</strong> The data counts the votes, not the voters. With one line per voter, we could see whether the same people love the divisive winners, and whether a divided room is two kinds of readers or one reader in two moods.</li>
+      <li><strong>Same idea, different luck.</strong> Many captions share one idea, and one of them wins. We showed that common ideas pay, not which version of an idea wins. Comparing the captions of one group of close ideas (chapter 4) on their wording, length or rhythm would test whether “telling it best” matters.</li>
       <li><strong>Original, but on topic.</strong> Originality measures how far an idea is from the others, so it also catches captions that miss the cartoon. Separating the new ideas from the off-topic ones could show whether a truly new idea pays more than chapter 4 says.</li>
     </ul>
 
@@ -897,7 +898,7 @@ plotly: true
         <span class="advice-q">Originality</span>
         <div>
           <p class="advice-answer"><strong>Does it pay to have the idea nobody else had?</strong> No. The most original tenth of the captions score {% include number.html value=ch8_d10 decimals=2 %} standard deviations below the most common tenth, and reach the top 1&nbsp;% about three times less often ({% include number.html value=ch8_j10 decimals=2 %}&nbsp;% against {% include number.html value=ch8_j1 decimals=2 %}&nbsp;%). There is no sweet spot in between.</p>
-          <p class="advice-line">“Take the idea everybody had, and tell it best.”</p>
+          <p class="advice-line">“Take the idea everybody had: it is the safer bet.”</p>
         </div>
       </li>
       <li>

@@ -147,35 +147,35 @@ fig13:
   height: 500
 
 fig14:
-  number: 14
+  number: "13b"
   title: "More than chance?"
   json: f22.json
   message: "With a few hundred votes, a caption falls a little above or below the line by chance alone (the curve). The tails are fatter than chance: some captions really divide the room, others really bring it together."
   height: 420
 
 fig15:
-  number: 15
+  number: 14
   title: "Do implicit captions split the room more?"
   json: f23.json
   message: "The three curves lie on top of each other: at the same place in the ranking, implicit captions divide the voters no more than the others. The funnier the caption, the more it divides."
   height: 440
 
 fig16:
-  number: 16
+  number: 15
   title: "Originality divides the room"
   json: f26.json
   message: "Red = splits the voters, green = brings them together. In every row, the most original ideas (right) split the voters more than the most common ones (left), and most of all in the top 1 %."
   height: 380
 
 fig17:
-  number: 17
+  number: 16
   title: "How does the #1 win?"
   json: f24.json
-  message: "Mean polarization by rank, with 95 % intervals. The #1 (star) divides the room the most; captions ranked beyond 500 hardly at all."
-  height: 440
+  message: "Mean polarization by rank, with 95 % intervals. Solid: all the votes. Dotted: the rank from one half of the votes, the polarization from the other half, so luck cannot make a caption both rank high and look divisive. Both lines fall from the #1 (star) to the captions ranked beyond 500."
+  height: 500
 
 fig18:
-  number: 18
+  number: 17
   title: "Checking the dice"
   json: f25.json
   message: "Every setting keeps each result on the same side of zero."

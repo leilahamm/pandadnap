@@ -330,7 +330,7 @@
     const implicit = state.picks.filter((p) => p.category === "implicit").length;
     if (original / n >= 0.5) return "The maverick: you back the idea nobody else had.";
     if (implicit / n >= 0.5) return "The subtle one: you let the reader finish the joke.";
-    return "The cautious bettor: you like to see the train.";
+    return "The straight talker: you like the joke spelled out.";
   }
 
   /* the end of the game: the balance against the start, in the words of the story */
