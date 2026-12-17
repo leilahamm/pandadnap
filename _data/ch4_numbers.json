@@ -273,7 +273,7 @@
       "ci_high": 0.44031874500880724
     },
     "answer": "false",
-    "rule": "sweet-spot if the best decile is in 2-9 and its differences with decile 1 and decile 10 both have a 95% CI above 0; else true if decile 10 - decile 1 has a CI above 0; else false"
+    "rule": "sweet-spot if the best decile is in 2-9 and its differences with decile 1 and decile 10 both have a 95% CI above 0. Otherwise true if decile 10 - decile 1 has a CI above 0. Otherwise false."
   },
   "f15": {
     "implicit": {
@@ -469,6 +469,19 @@
         }
       },
       "vertex_originality_general": -1.1812228409686374
+    },
+    "label_differences": {
+      "originality_pct": 0.5,
+      "implicit_minus_explicit": {
+        "value": 0.09073436621560926,
+        "ci_low": 0.07627813809555577,
+        "ci_high": 0.10519059433566276
+      },
+      "implicit_minus_general": {
+        "value": -0.0487525995796324,
+        "ci_low": -0.06303906874598668,
+        "ci_high": -0.03446613041327811
+      }
     }
   },
   "f14": {
@@ -1122,6 +1135,30 @@
       }
     ],
     "spearman_n_words_originality": 0.06431219926125205,
-    "spearman_n_words_z": -0.057029876362907704
+    "spearman_n_words_z": -0.057029876362907704,
+    "length": {
+      "best_length_per_label": {
+        "implicit": {
+          "words": 8,
+          "mean_z": 0.06965209943305874
+        },
+        "explicit": {
+          "words": 8,
+          "mean_z": 0.011110354637302661
+        },
+        "general": {
+          "words": 10,
+          "mean_z": 0.06262517375756547
+        }
+      },
+      "1_word": {
+        "mean_z": -0.26493668042579466,
+        "n": 4432
+      },
+      "40_or_more_words": {
+        "mean_z": -0.5472968130513824,
+        "n": 2141
+      }
+    }
   }
 }

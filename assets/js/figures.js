@@ -181,14 +181,19 @@
       },
     },
     "f15.json": { trace: byCategory },
-    "f16.json": {
-      trace: function (t, i, narrow) {
+    // one line per kind, over its 95 % band
+    "f16_curves.json": {
+      trace: function (t) {
+        const c = CAT[t.legendgroup] || C.ink;
+        if (t.fill) return { fillcolor: CAT_FILL[t.legendgroup], opacity: 1 };
         return {
-          marker: { color: C.ink, size: 9 },
-          error_x: { color: C.mutedInk, thickness: 1.5 },
-          // on phones the long coefficient names go on two lines
-          y: narrow ? t.y.map(function (s) { return String(s).replace(" (", "<br>("); }) : t.y,
+          line: { color: c, width: 2.5 },
+          hovertemplate: String(t.hovertemplate).replace("%{x:.2f}", "%{x:.0%}"),
         };
+      },
+      layout: {
+        xaxis: { title: { text: "originality (percentile in its contest)" }, tickformat: ".0%" },
+        yaxis: { title: { text: "predicted z-score" } },
       },
     },
     "f18.json": { trace: byCategory },

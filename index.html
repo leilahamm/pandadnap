@@ -529,7 +529,6 @@ plotly: true
   {% assign ch4_d1 = ch4_dec | first %}
   {% assign ch4_d10 = ch4_dec | last %}
   {% assign ch4_b2 = ch4.bet2 %}
-  {% assign ch4_f16 = ch4.f16.coefficients %}
   {% assign ch4_eff = ch4.f16.originality_effect_least_to_most_original %}
   <section class="story-section" id="lonely-number" aria-labelledby="lonely-title">
     <div class="section-heading">
@@ -612,6 +611,7 @@ plotly: true
         </div>
       </dl>
       <div class="story-text">
+        <p>Our measure only says that a caption is far from the others. A caption that is off-topic or makes no sense is far from everything too: a string of random letters typed on the keyboard would be perfectly original, and not funny at all. That is likely part of why the most original tenth scores lowest. We did not label these captions, so we can't say how many are like that.</p>
         <p>An average can hide the spread, though. Original captions could flop more often and still hit big now and then: that is a question of risk, for <a href="#variance">chapter 5</a>.</p>
       </div>
     </div>
@@ -624,13 +624,12 @@ plotly: true
     {% include story-figure.html id="fig10" %}
 
     {% assign e_g = ch4_eff.general.value | abs %}{% assign e_i = ch4_eff.implicit.value | abs %}{% assign e_e = ch4_eff.explicit.value | abs %}
-    {% assign c_exp = ch4_f16["explicit (vs general)"].value | abs %}{% assign c_imp = ch4_f16["implicit (vs general)"].value | abs %}
-    {% assign c_len = ch4_f16["log(number of words)"].value | times: 0.693147 %}
+    {% assign ie = ch4.f16.label_differences.implicit_minus_explicit %}
     {% assign r2 = ch4.f16.r_squared | times: 100 %}
     {% assign vertex = ch4.f16.squared.vertex_originality_general %}
     <div class="story-text">
       <p>To pull these threads apart, we look at kind, originality and length together, on the {% include number.html value=ch4.f16.n_captions %} captions with a kind.</p>
-      <p>At equal kind and length, going from the least to the most original caption lowers the z-score by {% include number.html value=e_g decimals=2 %} for general captions, {% include number.html value=e_i decimals=2 %} for implicit ones and {% include number.html value=e_e decimals=2 %} for explicit ones. Among the least original captions, explicit ones score {% include number.html value=c_exp decimals=2 %} below general ones, and implicit ones {% include number.html value=c_imp decimals=2 %} below. Length hardly matters: doubling the number of words changes the z-score by {% include number.html value=c_len decimals=2 %}.</p>
+      <p>At equal kind and length, going from the least to the most original caption lowers the z-score by {% include number.html value=e_g decimals=2 %} for general captions, {% include number.html value=e_i decimals=2 %} for implicit ones and {% include number.html value=e_e decimals=2 %} for explicit ones. At equal originality, implicit captions stay above explicit ones: {% include number.html value=ie.value decimals=2 %} higher at median originality (95&nbsp;% interval {% include number.html value=ie.ci_low decimals=2 %} to {% include number.html value=ie.ci_high decimals=2 %}). General and implicit captions almost overlap, but as in <a href="#subtle-bet">chapter 3</a>, the general group holds implicit jokes the machine missed, so we don't interpret that gap. Length does not change the originality result, but it matters on its own (see the box below).</p>
       <p>All together, these explain only {% include number.html value=r2 decimals=1 %}&nbsp;% of the differences in score: most of what makes a caption win lies elsewhere. And a sweet spot, a little original but not too much? With a squared term, {% if vertex < 0 or vertex > 1 %}the top of the curve falls outside the range of originality: the score only goes down.{% else %}the curve peaks inside the range of originality.{% endif %}</p>
     </div>
     {% include story-figure.html id="fig10b" %}
@@ -646,9 +645,13 @@ plotly: true
 
     {% assign f18 = ch4.f18 %}
     {% assign wl = ch4.f16.without_length.originality_effect_least_to_most_original.general.value %}
+    {% assign best = f18.length.best_length_per_label %}
+    {% assign best_lo = best.implicit.words | at_most: best.explicit.words | at_most: best.general.words %}
+    {% assign best_hi = best.implicit.words | at_least: best.explicit.words | at_least: best.general.words %}
+    {% assign one_word = f18.length["1_word"].mean_z %}{% assign long_words = f18.length["40_or_more_words"].mean_z %}
     <details class="under-hood">
       <summary>Under the hood: is it just length?</summary>
-      <p>A long caption says more, so it could look original to the method just because of its length. In fact length and originality barely move together (Spearman {% include number.html value=f18.spearman_n_words_originality decimals=2 %}), and length and score hardly either ({% include number.html value=f18.spearman_n_words_z decimals=2 %}). The figure shows the mean score by number of words for each kind (lengths with at least {% include number.html value=ch4.params.f18_min_captions %} captions, and {{ ch4.params.f18_max_words }} means {{ ch4.params.f18_max_words }} words or more).</p>
+      <p>A long caption says more, so it could look original to the method just because of its length. In fact length and originality barely move together (Spearman {% include number.html value=f18.spearman_n_words_originality decimals=2 %}), and length and score hardly either ({% include number.html value=f18.spearman_n_words_z decimals=2 %}). But the relation is not a straight line: captions of about {% include number.html value=best_lo %}{% if best_hi != best_lo %} to {% include number.html value=best_hi %}{% endif %} words score best, while one-word captions and captions of {{ ch4.params.f18_max_words }} words or more score far lower (mean z-score {% include number.html value=one_word decimals=2 %} and {% include number.html value=long_words decimals=2 %}). The figure shows the mean score by number of words for each kind (lengths with at least {% include number.html value=ch4.params.f18_min_captions %} captions, and {{ ch4.params.f18_max_words }} means {{ ch4.params.f18_max_words }} words or more).</p>
       <p>We still keep length in the model of <a href="#fig10b">figure {{ site.data.figures.fig10b.number }}</a>: the z-score against kind, originality, their product and the logarithm of the number of words, with intervals clustered by contest ({% include number.html value=ch4.f16.n_left_out_no_word %} captions without a word are left out). Without length, the originality effect for general captions is {% include number.html value=wl decimals=3 %} instead of {% include number.html value=ch4_eff.general.value decimals=3 %}.</p>
       {% include story-figure.html id="fig10d" %}
     </details>
