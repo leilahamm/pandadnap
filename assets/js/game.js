@@ -313,28 +313,6 @@
     $("receipt-verdict").textContent = verdict();
   }
 
-  function initReceiptCopy() {
-    const button = $("receipt-copy");
-    if (!button) return;
-    button.addEventListener("click", async () => {
-      const text = [
-        "PANDADNAP · Place Your Bets",
-        `Balance: ${$("receipt-tokens").textContent}`,
-        `Bets won: ${$("receipt-bets").textContent}`,
-        `Favoured: ${$("receipt-picks").textContent}`,
-        `Profile: ${$("receipt-profile").textContent}`,
-        `Verdict: ${$("receipt-verdict").textContent}`
-      ].join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        button.textContent = "Copied";
-      } catch (error) {
-        button.textContent = "Copy failed: take a screenshot";
-      }
-      setTimeout(() => (button.textContent = "Copy my receipt"), 2000);
-    });
-  }
-
   function initPendingBanner() {
     if (document.querySelector(".story-figure.is-pending, .winner-card.is-pending")) {
       $("global-mock-banner").hidden = false;
@@ -343,7 +321,6 @@
 
   initGame(GAME);
   initBets();
-  initReceiptCopy();
   initPendingBanner();
   render();
 })();
