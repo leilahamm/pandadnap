@@ -41,7 +41,7 @@ plotly: true
   {% assign ch0 = site.data.ch0_game %}
   {% assign ch0_first = ch0.rounds | first %}
   {% assign ch0_raw = site.data.ch1_numbers.funnel | first %}
-  {% assign ch0_places = "if the crowd's favourite,for second,for third,for last" | split: "," %}
+  {% assign ch0_places = "if you pick the crowd's favourite,for second,for third,for last" | split: "," %}
   <section class="story-section table-section" id="play" aria-labelledby="play-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 0</p>
@@ -82,7 +82,7 @@ plotly: true
         </div>
         <h3 id="dealer-title">The hand is yours</h3>
         {% capture ch0_total %}{% include number.html value=ch0_raw.captions_left scale=1000000 decimals=2 %}{% endcapture %}
-        <p id="dealer-message" aria-live="polite" data-last="That was the last hand. Now let's see what {{ ch0_total | strip }} million captions say.">Pick a caption and a wager. You get back {% for m in ch0.payout.multipliers %}{% if m == 0 %}nothing{% else %}{{ m }}×{% if forloop.first %} your wager{% endif %}{% endif %} {{ ch0_places[forloop.index0] }}{% if forloop.last %}.{% else %}, {% endif %}{% endfor %}</p>
+        <p id="dealer-message" aria-live="polite" data-last="That was the last hand. Now let's see what {{ ch0_total | strip }} million captions say.">Pick a caption and a wager. You get back {% for m in ch0.payout.multipliers %}{% if m == 0 %}nothing{% elsif m == 1 %}your wager{% else %}{{ m }}×{% if forloop.first %} your wager{% endif %}{% endif %} {{ ch0_places[forloop.index0] }}{% if forloop.last %}.{% else %}, {% endif %}{% endfor %}</p>
         <div class="result-panel" id="result-panel" aria-live="polite" hidden>
           <img id="pan-mood" class="result-marker" alt="" width="56" height="56" hidden>
           <span class="result-label">Hand result</span>

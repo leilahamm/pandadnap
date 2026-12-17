@@ -2,9 +2,9 @@
   "payout": {
     "rule": "by finishing position among the 4 shown captions",
     "multipliers": [
-      3,
+      2.5,
       1,
-      0,
+      0.5,
       0
     ]
   },

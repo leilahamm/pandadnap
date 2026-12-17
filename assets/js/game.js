@@ -91,7 +91,7 @@
 
   /* ---------------------------------------------------- chapter 0 game */
   const ORDINALS = ["1st", "2nd", "3rd", "4th"];
-  const WAGERS = [10, 20, 40]; // multiples of 10, so every payout is whole tokens
+  const WAGERS = [10, 20, 40]; // multiples of 10: with multipliers in steps of 0.5, payouts are whole tokens
   const fmtInt = (n) => Number(n).toLocaleString("en-US");
   const ordinal = (n) => {
     const tens = n % 100;
@@ -178,6 +178,7 @@
       const wager = Math.min(Number(wagerSelect.value), state.tokens);
       wagerSelect.disabled = true;
       const multiplier = multipliers[chosen.finish - 1] ?? 0;
+      // a wager capped by a small balance can give half a token: Math.round rounds it up
       const back = Math.round(wager * multiplier);
       const delta = back - wager;
       state.picks.push({ category: chosen.hand_label || chosen.nlp_label, original: chosen.role === "original" });
@@ -208,12 +209,14 @@
       mood.src = assetUrl(`assets/icons/pan-${face}.svg`);
       mood.alt = { happy: "Pan is pleased", sad: "Pan is disappointed", neutral: "Pan shrugs: your wager comes back" }[face];
       mood.hidden = false;
-      $("result-payout").textContent = `${fmtSigned(delta)} tokens`;
-      const favourite = round.captions.find((c) => c.finish === 1);
       const signed = fmtSigned(delta).replace("-", "−");
-      const result = back > 0
-        ? `Your ${wager} tokens come back ×${multiplier}: ${back} tokens (${signed}).`
-        : `Nothing comes back (${signed}).`;
+      $("result-payout").textContent = `${delta === 0 ? "±0" : signed} tokens`;
+      const favourite = round.captions.find((c) => c.finish === 1);
+      let result;
+      if (back === 0) result = `Nothing comes back (${signed}).`;
+      else if (multiplier === 1) result = `Your ${wager} tokens come back: no gain, no loss.`;
+      else if (multiplier === 0.5) result = `Half your wager comes back: ${back} tokens (${signed}).`;
+      else result = `Your ${wager} tokens come back ×${multiplier}: ${back} tokens (${signed}).`;
       $("result-detail").textContent = chosen.finish === 1
         ? `${result} You picked the crowd's favourite.`
         : `${result} The crowd's favourite was “${favourite.caption}”`;
