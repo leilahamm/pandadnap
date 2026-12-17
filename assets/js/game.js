@@ -211,10 +211,11 @@
       });
 
       changeTokens(delta);
-      const won = delta > 0;
+      // Pan is pleased by a gain, sad at a loss, and shrugs when the wager just comes back
       const mood = $("pan-mood");
-      mood.src = assetUrl(`assets/icons/pan-${won ? "happy" : "sad"}.svg`);
-      mood.alt = won ? "Pan is pleased" : "Pan is disappointed";
+      const face = delta > 0 ? "happy" : delta < 0 ? "sad" : "neutral";
+      mood.src = assetUrl(`assets/icons/pan-${face}.svg`);
+      mood.alt = { happy: "Pan is pleased", sad: "Pan is disappointed", neutral: "Pan shrugs: your wager comes back" }[face];
       mood.hidden = false;
       $("result-payout").textContent = `${fmtSigned(delta)} tokens`;
       const favourite = round.captions.find((c) => c.finish === 1);
