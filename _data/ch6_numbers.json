@@ -1,56 +1,108 @@
 {
-  "followers": [
-    2,
-    20
-  ],
   "n_contests": 362,
-  "mean_difference": {
-    "value": 0.03540691573697994,
-    "ci_low": 0.02640518613589928,
-    "ci_high": 0.044332838402449073
-  },
-  "median_difference": 0.038582228125143725,
-  "share_winner_more_divisive": {
-    "value": 0.7209944751381215,
-    "ci_low": 0.6740331491712708,
-    "ci_high": 0.7652624309392264
-  },
-  "answer": "more",
-  "median_mean_winners": 1.8978900986264735,
-  "median_mean_followers": 1.7614025218041367,
-  "same_mean_check": {
-    "width": 0.02,
-    "min_captions": 30,
-    "median_reference_size": 702,
-    "n_contests": 306,
-    "mean_difference": {
-      "value": 0.04300827719806173,
-      "ci_low": 0.03516263298921249,
-      "ci_high": 0.05058124241821388
+  "by_rank": {
+    "1st": {
+      "mean": 3.1215391107224124,
+      "ci_low": 2.5028185928299425,
+      "ci_high": 3.7637580929758077,
+      "n": 362,
+      "contests": 362
     },
-    "median_difference": 0.03860411888701942,
-    "share_winner_more_divisive": {
-      "value": 0.7777777777777778,
-      "ci_low": 0.7287581699346405,
-      "ci_high": 0.8202614379084967
+    "2nd": {
+      "mean": 2.5168418588646317,
+      "ci_low": 2.0499162213898767,
+      "ci_high": 3.041490279298519,
+      "n": 362,
+      "contests": 362
     },
-    "answer": "more"
-  },
-  "median_p_star_winners": 0.6077931609508165,
-  "median_p_star_followers": 0.5714285714285715,
-  "winners_by_label": {
-    "implicit": {
-      "n": 67,
-      "median_difference": 0.02343424156302576
+    "3rd": {
+      "mean": 2.2622348799988665,
+      "ci_low": 1.8110435752835417,
+      "ci_high": 2.7060131991197975,
+      "n": 362,
+      "contests": 362
     },
-    "explicit": {
-      "n": 81,
-      "median_difference": 0.013426387504154147
+    "4th": {
+      "mean": 2.2609605872880656,
+      "ci_low": 1.8506135909185708,
+      "ci_high": 2.6990879823475726,
+      "n": 362,
+      "contests": 362
     },
-    "general": {
-      "n": 74,
-      "median_difference": 0.016074108085509853
+    "5th": {
+      "mean": 1.9516170151966725,
+      "ci_low": 1.5160345626129115,
+      "ci_high": 2.4212470575926517,
+      "n": 362,
+      "contests": 362
+    },
+    "6-10": {
+      "mean": 1.56642883328104,
+      "ci_low": 1.2718525734302908,
+      "ci_high": 1.8394994796231157,
+      "n": 1810,
+      "contests": 362
+    },
+    "11-20": {
+      "mean": 0.9773499874121918,
+      "ci_low": 0.7080329782930354,
+      "ci_high": 1.246169011857969,
+      "n": 3620,
+      "contests": 362
+    },
+    "21-50": {
+      "mean": 0.5866113451289933,
+      "ci_low": 0.3657601293168654,
+      "ci_high": 0.8100364989558179,
+      "n": 10860,
+      "contests": 362
+    },
+    "51-100": {
+      "mean": 0.7104795720165886,
+      "ci_low": 0.5384289181087261,
+      "ci_high": 0.8996286943572677,
+      "n": 18100,
+      "contests": 362
+    },
+    "101-500": {
+      "mean": 0.5377795854903776,
+      "ci_low": 0.40778490280038704,
+      "ci_high": 0.6618899677731742,
+      "n": 144796,
+      "contests": 362
+    },
+    "500+": {
+      "mean": 0.15294190532739327,
+      "ci_low": 0.09996838349541404,
+      "ci_high": 0.20471097169571062,
+      "n": 1959283,
+      "contests": 362
     }
+  },
+  "winners_below_line": 259,
+  "max_winner_polarization": 34.01089933498914,
+  "others_min_votes": 1000,
+  "n_others": 18037,
+  "winners_minus_others": {
+    "value": 2.6447264206583716,
+    "ci_low": 2.0731163026563926,
+    "ci_high": 3.2709380751863972
+  },
+  "strongly_polarizing": {
+    "winners": 0.4861878453038674,
+    "others": 0.20502300826079725
+  },
+  "strongly_consensual": {
+    "winners": 0.143646408839779,
+    "others": 0.1526861451460886
+  },
+  "median_originality": {
+    "winners": 0.4308199562691861,
+    "others": 0.4042828685258964
+  },
+  "median_mean": {
+    "winners": 1.8978900986264735,
+    "others": 1.6654812180484553
   },
   "wall": [
     {
@@ -59,21 +111,15 @@
       "label": "implicit",
       "mean": 2.017933390264731,
       "votes": 1171,
-      "p_star": 0.96,
-      "followers_p_star": 0.6261980830670927,
-      "difference": 0.3338019169329073,
-      "side": "divisive"
-    },
-    {
-      "contest_id": 581,
-      "caption": "Expect a chilly reception at the circumcision symposium.",
-      "label": "explicit",
-      "mean": 1.9355966050923614,
-      "votes": 2003,
-      "p_star": 0.8772678762006404,
-      "followers_p_star": 0.5714285714285714,
-      "difference": 0.305839304772069,
-      "side": "divisive"
+      "polarization": 34.01089933498914,
+      "polarization_z": 23.98522905930648,
+      "usual_somewhat": 0.37939165773930217,
+      "shares": {
+        "not funny": 0.4713919726729291,
+        "somewhat funny": 0.03928266438941076,
+        "funny": 0.4893253629376601
+      },
+      "side": "polarizing"
     },
     {
       "contest_id": 555,
@@ -81,21 +127,47 @@
       "label": "general",
       "mean": 2.6341961852861036,
       "votes": 1468,
-      "p_star": 0.9087523277467412,
-      "followers_p_star": 0.6224489795918366,
-      "difference": 0.28630334815490455,
-      "side": "divisive"
+      "polarization": 33.242506811989095,
+      "polarization_z": 26.44361749231834,
+      "usual_somewhat": 0.36580381471389645,
+      "shares": {
+        "not funny": 0.16621253405994552,
+        "somewhat funny": 0.03337874659400545,
+        "funny": 0.8004087193460491
+      },
+      "side": "polarizing"
     },
     {
-      "contest_id": 531,
-      "caption": "Let's stay in tonight. It's a zoo out there.",
-      "label": "implicit",
-      "mean": 2.1731551423590934,
-      "votes": 1721,
-      "p_star": 0.7926914968376669,
-      "followers_p_star": 0.5490196078431372,
-      "difference": 0.24367188899452974,
-      "side": "divisive"
+      "contest_id": 536,
+      "caption": "Sometimes a dipstick is just a dipstick.",
+      "label": "general",
+      "mean": 2.262050497322112,
+      "votes": 2614,
+      "polarization": 27.685190955067913,
+      "polarization_z": 29.13147889925843,
+      "usual_somewhat": 0.38205466395006704,
+      "shares": {
+        "not funny": 0.3163733741392502,
+        "somewhat funny": 0.10520275439938791,
+        "funny": 0.5784238714613619
+      },
+      "side": "polarizing"
+    },
+    {
+      "contest_id": 581,
+      "caption": "Expect a chilly reception at the circumcision symposium.",
+      "label": "explicit",
+      "mean": 1.9355966050923614,
+      "votes": 2003,
+      "polarization": 25.052485188184527,
+      "polarization_z": 23.284608076821684,
+      "usual_somewhat": 0.36535261024430155,
+      "shares": {
+        "not funny": 0.4747878182725911,
+        "somewhat funny": 0.11482775836245632,
+        "funny": 0.41038442336495257
+      },
+      "side": "polarizing"
     },
     {
       "contest_id": 544,
@@ -103,42 +175,62 @@
       "label": "implicit",
       "mean": 1.9569536423841059,
       "votes": 302,
-      "p_star": 0.4775086505190311,
-      "followers_p_star": 0.8292682926829268,
-      "difference": -0.3517596421638957,
+      "polarization": -13.03472576353154,
+      "polarization_z": -4.692653308538321,
+      "usual_somewhat": 0.3696527423646846,
+      "shares": {
+        "not funny": 0.271523178807947,
+        "somewhat funny": 0.5,
+        "funny": 0.22847682119205298
+      },
       "side": "consensual"
     },
     {
-      "contest_id": 665,
-      "caption": "Lunch is on me.",
+      "contest_id": 675,
+      "caption": "Honey, be nice... he's under a lot more pressure.",
       "label": "general",
-      "mean": 2.5178380094448194,
-      "votes": 25200,
-      "p_star": 0.3593415637860081,
-      "followers_p_star": 0.6008076146524371,
-      "difference": -0.24146605086642903,
+      "mean": 2.0370488661769404,
+      "votes": 9393,
+      "polarization": -10.953600360971544,
+      "polarization_z": -21.846753374067987,
+      "usual_somewhat": 0.3822131713077763,
+      "shares": {
+        "not funny": 0.235600979452784,
+        "somewhat funny": 0.49174917491749176,
+        "funny": 0.2726498456297243
+      },
       "side": "consensual"
     },
     {
-      "contest_id": 725,
-      "caption": "Wait, dad! Your glasses!",
-      "label": "explicit",
-      "mean": 2.241806492080916,
-      "votes": 6377,
-      "p_star": 0.6055842812823163,
-      "followers_p_star": 0.8083273510409189,
-      "difference": -0.20274306975860257,
-      "side": "consensual"
-    },
-    {
-      "contest_id": 709,
-      "caption": "You might want to try the stairs. This one only goes down and takes an eternity.",
+      "contest_id": 620,
+      "caption": "It's not the end of the world if he misses.",
       "label": "implicit",
-      "mean": 2.2363737486095663,
-      "votes": 12590,
-      "p_star": 0.44615544688377884,
-      "followers_p_star": 0.6249719122163133,
-      "difference": -0.17881646533253448,
+      "mean": 2.030834278642879,
+      "votes": 9697,
+      "polarization": -10.559241764355221,
+      "polarization_z": -21.561541424588526,
+      "usual_somewhat": 0.3679561025173223,
+      "shares": {
+        "not funny": 0.24780860059812312,
+        "somewhat funny": 0.4735485201608745,
+        "funny": 0.2786428792410024
+      },
+      "side": "consensual"
+    },
+    {
+      "contest_id": 685,
+      "caption": "Stay calm. I think it just wants to be squeezed.",
+      "label": "implicit",
+      "mean": 2.037782394183329,
+      "votes": 7702,
+      "polarization": -9.831136777298195,
+      "polarization_z": -17.75551806533034,
+      "usual_somewhat": 0.3822131713077763,
+      "shares": {
+        "not funny": 0.24084653336795636,
+        "somewhat funny": 0.48052453908075826,
+        "funny": 0.2786289275512854
+      },
       "side": "consensual"
     }
   ]

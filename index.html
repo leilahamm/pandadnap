@@ -25,16 +25,16 @@ plotly: true
   <div class="mock-banner" id="global-mock-banner" role="note" hidden>Work in progress: items marked MOCK or “in progress” are placeholders, not our results.</div>
 
   <nav class="section-nav" aria-label="Chapters">
-    <a href="#play">0 · Place your bets</a>
-    <a href="#house-rules">1 · House rules</a>
-    <a href="#three-ways">2 · Three ways to bet</a>
-    <a href="#subtle-bet">3 · The subtle bet</a>
-    <a href="#lonely-number">4 · The lonely number</a>
-    <a href="#variance">5 · Variance</a>
-    <a href="#jackpot">6 · The jackpot</a>
-    <a href="#check">7 · What if we were wrong?</a>
-    <a href="#advice">8 · The dealer's advice</a>
-    <a href="#team">Team</a>
+    <a href="#play" title="Place your bets"><span class="nav-num" aria-hidden="true">0</span><span class="nav-label">Place your bets</span></a>
+    <a href="#house-rules" title="House rules"><span class="nav-num" aria-hidden="true">1</span><span class="nav-label">House rules</span></a>
+    <a href="#three-ways" title="Three ways to bet"><span class="nav-num" aria-hidden="true">2</span><span class="nav-label">Three ways to bet</span></a>
+    <a href="#subtle-bet" title="The subtle bet"><span class="nav-num" aria-hidden="true">3</span><span class="nav-label">The subtle bet</span></a>
+    <a href="#lonely-number" title="The number nobody plays"><span class="nav-num" aria-hidden="true">4</span><span class="nav-label">The number nobody plays</span></a>
+    <a href="#variance" title="The variance"><span class="nav-num" aria-hidden="true">5</span><span class="nav-label">The variance</span></a>
+    <a href="#jackpot" title="The jackpot"><span class="nav-num" aria-hidden="true">6</span><span class="nav-label">The jackpot</span></a>
+    <a href="#check" title="What if we were wrong?"><span class="nav-num" aria-hidden="true">7</span><span class="nav-label">What if we were wrong?</span></a>
+    <a href="#advice" title="The dealer's advice"><span class="nav-num" aria-hidden="true">8</span><span class="nav-label">The dealer's advice</span></a>
+    <a href="#team" title="Meet the team"><span class="nav-num" aria-hidden="true">♠</span><span class="nav-label">Meet the team</span></a>
   </nav>
 
   <!-- ===================================================== 0 -->
@@ -662,7 +662,6 @@ plotly: true
   {% assign ch5_gc = ch5.f19["general · common"] %}
   {% assign ch5_ec = ch5.f19["explicit · common"] %}
   {% assign ch5_b3 = ch5.bet3 %}
-  {% assign ch5_mp = ch5.f23.median_p_star %}
   <section class="story-section is-dark" id="variance" aria-labelledby="variance-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 5 · Research question 3</p>
@@ -690,47 +689,68 @@ plotly: true
     </div>
 
     <h3 class="subheading">5b · The divided room</h3>
-    {% assign ch5_a = ch5.f20[0] %}{% assign ch5_b = ch5.f20[1] %}
-    {% assign ch5_a_f = ch5_a.shares.funny | times: 100 %}{% assign ch5_b_f = ch5_b.shares.funny | times: 100 %}
-    {% assign ch5_a_s = ch5_a.shares["somewhat funny"] | times: 100 %}{% assign ch5_b_s = ch5_b.shares["somewhat funny"] | times: 100 %}
+    {% assign ch5_ex = ch5.example %}
+    {% assign ch5_ex_s = ch5_ex.shares["somewhat funny"] | times: 100 %}
+    {% assign ch5_ex_nf = ch5_ex.shares["not funny"] | times: 100 %}
+    {% assign ch5_ex_f = ch5_ex.shares.funny | times: 100 %}
+    {% assign ch5_ex_u = ch5_ex.usual_somewhat | times: 100 %}
     <div class="story-text">
-      <p>A mean rating hides how it was reached. The two captions below both average {% include number.html value=ch5_a.mean decimals=2 %}. The first gets a calm “somewhat funny” from {% include number.html value=ch5_a_s %}&nbsp;% of the voters and almost no “funny” ({% include number.html value=ch5_a_f %}&nbsp;%). The second splits the room: {% include number.html value=ch5_b_f %}&nbsp;% find it funny, and only {% include number.html value=ch5_b_s %}&nbsp;% sit in the middle.</p>
+      <p>The second risk lives inside one caption. A mean rating hides how it was reached. Take “{{ ch5_ex.caption }}”, the winner of contest {{ ch5_ex.contest_id }}, with a mean of {% include number.html value=ch5_ex.mean decimals=2 %} over {% include number.html value=ch5_ex.votes %} votes. A usual caption with this mean gets a calm “somewhat funny” from {% include number.html value=ch5_ex_u %}&nbsp;% of its voters. This one gets it from only {% include number.html value=ch5_ex_s %}&nbsp;%: {% include number.html value=ch5_ex_f %}&nbsp;% find it funny, {% include number.html value=ch5_ex_nf %}&nbsp;% not funny at all.</p>
     </div>
     {% include story-figure.html id="fig12" %}
 
-    {% assign ch5_lo = ch5.f21.sd_range_at_band_middle.min %}{% assign ch5_hi = ch5.f21.sd_range_at_band_middle.max %}
     <div class="story-text">
-      <p>To measure this split, the obvious tool is the standard deviation of the votes. But it follows the mean almost perfectly (Spearman ρ = {% include number.html value=ch5.f21.spearman_mean_sd decimals=2 %}): with only three possible votes, the mean leaves little room. At a mean of {% include number.html value=ch5.params.f21_band_middle decimals=1 %}, the standard deviation can only go from {% include number.html value=ch5_lo decimals=2 %} to {% include number.html value=ch5_hi decimals=2 %}.</p>
-      <p>So we use <strong>P*</strong>: where a caption sits between the smallest and the largest spread possible at its mean. P* = 0 when the voters agree as much as the mean allows, and P* = 1 when they only say “not funny” or “funny”. The two captions above have P* = {% include number.html value=ch5_a.p_star decimals=2 %} and P* = {% include number.html value=ch5_b.p_star decimals=2 %}.</p>
+      <p>That missing middle is our measure. For each caption, we take the {% include number.html value=ch5.params.neighbours %} captions with the closest mean and the median of their share of “somewhat funny”: the <em>usual share</em> for that mean. The <strong>polarization</strong> is how many points of “somewhat funny” the caption has fewer than usual. “{{ ch5_ex.caption }}” scores {% include number.html value=ch5_ex_u %} − {% include number.html value=ch5_ex_s %} = {% include number.html value=ch5_ex.polarization %} points: the most divisive winner of all. Above zero, the caption splits the room; below zero, the voters agree more than usual.</p>
+      <p>Why not simply the standard deviation of the votes? With only three possible votes, it follows the mean almost perfectly (Spearman ρ = {% include number.html value=ch5.measure.sd_spearman_with_mean decimals=2 %}). The polarization does not: ρ = {% include number.html value=ch5.measure.spearman_with_mean decimals=2 %} with the mean, and {% include number.html value=ch5.measure.spearman_with_votes decimals=2 %} with the number of votes. A funny caption and a flop can be compared.</p>
     </div>
     {% include story-figure.html id="fig13" %}
 
+    {% assign ch5_ch = ch5.chance %}
+    {% assign ch5_pol_x = ch5_ch.polarizing | divided_by: ch5_ch.expected_each_side %}
     <div class="story-text">
-      <p>Now the question: at equal mean, do implicit captions divide the room more? P* still rises with the mean (funnier captions split the voters more), so we compare the three kinds bin by bin, at the same mean rating.</p>
-      <p>The answer is <strong>no</strong>. In each of the {% include number.html value=ch5.f23.n_bins %} bins, the three curves overlap, and the gap between implicit and explicit never leaves the noise ({% include number.html value=ch5.f23.bins_implicit_higher_ci_above_0 %} bins with implicit clearly higher, {% include number.html value=ch5.f23.bins_implicit_lower_ci_below_0 %} with it clearly lower). Overall, the median P* is {% include number.html value=ch5_mp.implicit.value decimals=2 %} for implicit captions, {% include number.html value=ch5_mp.explicit.value decimals=2 %} for explicit ones and {% include number.html value=ch5_mp.general.value decimals=2 %} for general ones.</p>
+      <p>With a few hundred votes, a caption sits a little off the line by luck alone. So we also express the gap in units of this chance error (a z-score). If chance were the only reason, about {% include number.html value=ch5_ch.expected_each_side %} captions would be beyond {{ ch5.params.strong }} on each side. In fact {% include number.html value=ch5_ch.polarizing %} captions strongly split the voters, {% include number.html value=ch5_pol_x decimals=1 %} times more, and {% include number.html value=ch5_ch.consensual %} strongly bring them together. The divided room is real, for a small minority of captions.</p>
     </div>
     {% include story-figure.html id="fig14" %}
 
+    {% assign ch5_lab = ch5.labels %}
+    {% assign ch5_ie = ch5_lab.implicit_minus_explicit %}
+    {% assign ch5_ge = ch5_lab.general_minus_explicit %}
+    {% assign ch5_hd = ch5_lab.hand_implicit_minus_explicit %}
     <div class="story-text">
-      <p>Subtle humour is not a high-risk bet, on either count. At equal originality, implicit captions spread about as much as the others (figure {{ site.data.figures.fig11.number }}), and their voters are no more divided. What moves the risk is originality, not subtlety, and it lowers it.</p>
+      <p>Now the question: do implicit captions divide the room more? Funnier captions divide more, so we compare the three kinds at the same place in the ranking of their cartoon.</p>
+      <p>The answer is <strong>no</strong>. The three curves lie on top of each other. On average, implicit captions are {% include number.html value=ch5_ie.value decimals=2 %} points away from explicit ones (95&nbsp;% interval {% include number.html value=ch5_ie.ci_low decimals=2 %} to {% include number.html value=ch5_ie.ci_high decimals=2 %}), and general ones {% include number.html value=ch5_ge.value decimals=2 %} ({% include number.html value=ch5_ge.ci_low decimals=2 %} to {% include number.html value=ch5_ge.ci_high decimals=2 %}): a few hundredths of a point, against {% include number.html value=ch5_ex.polarization %} for our winner. With our own {% include number.html value=ch5_lab.hand_n %} hand labels, the gap is {% include number.html value=ch5_hd.value decimals=2 %} points ({% include number.html value=ch5_hd.ci_low decimals=2 %} to {% include number.html value=ch5_hd.ci_high decimals=2 %}): no difference either.</p>
+    </div>
+    {% include story-figure.html id="fig15" %}
+
+    {% assign ch5_or = ch5.originality %}
+    {% assign ch5_or_oc = ch5_or.most_original_minus_most_common %}
+    {% assign ch5_top_grid = ch5_or.grid["top 1%"] %}
+    <div class="story-text">
+      <p>What does divide the room is <strong>originality</strong>. In every row of the ranking, the most original ideas split the voters more than the most common ones: {% include number.html value=ch5_or_oc.value decimals=2 %} points more on average (95&nbsp;% interval {% include number.html value=ch5_or_oc.ci_low decimals=2 %} to {% include number.html value=ch5_or_oc.ci_high decimals=2 %}). The effect is strongest at the very top: in the top 1&nbsp;%, the polarization goes from {% assign g1 = ch5_top_grid["1"] %}{% include number.html value=g1 decimals=2 %} points for the most common ideas to {% assign g10 = ch5_top_grid["10"] %}{% include number.html value=g10 decimals=2 %} for the most original ones. They are rare there ({% include number.html value=ch5_or.top1_count_most_original %} captions against {% include number.html value=ch5_or.top1_count_most_common %}), but when an original idea reaches the top, it does so by dividing the room.</p>
+    </div>
+    {% include story-figure.html id="fig16" %}
+
+    <div class="story-text">
+      <p>Subtle humour is not a high-risk bet, on either count. Implicit captions spread their results as much as the others (figure {{ site.data.figures.fig11.number }}), and divide their voters as much (figure {{ site.data.figures.fig15.number }}). What moves the risk is originality, in two directions. Across captions, an original idea is a small, steady loss rather than a gamble. Inside a caption, it divides the room: a new idea splits the voters, a hidden one does not.</p>
     </div>
 
     <details class="under-hood">
-      <summary>Under the hood: P* and P</summary>
-      <p>With votes 1, 2 and 3, shares p₁, p₂, p₃ and d = |mean − 2|, the variance of the votes is 1 − p₂ − d². It is smallest, d(1 − d), when only two neighbouring votes are used, and largest, 1 − d², with only “not funny” and “funny”. So P* = (1 − p₂ − d) / (1 − d). It needs no other caption.</p>
-      <p>P is the plain check: the standard deviation of a caption's votes minus the median standard deviation of the {% include number.html value=ch5.params.neighbours %} captions with the closest mean. Medians and their 95&nbsp;% intervals come from a bootstrap over contests. P gives the same answer as P*:</p>
-      {% include story-figure.html id="fig14b" %}
-      <p class="hood-note">Original = the {% include number.html value=ch5_top %}&nbsp;% most original captions of the contest, as in chapter 4. Six strategies are used because each has more than {% include number.html value=ch5.params.min_group %} captions (the smallest: {% assign ch5_min = ch5.groups.sizes["explicit · original"] %}{% include number.html value=ch5_min %}).</p>
+      <summary>Under the hood: the polarization</summary>
+      <p>The usual share of “somewhat funny” is a moving median over the {% include number.html value=ch5.params.neighbours %} captions with the closest mean, over all contests, plus a small offset per contest (some cartoons get more middle votes than others). Captions are only compared with captions of the same mean, which is why the polarization does not follow the mean. With the votes 1, 2 and 3, the share of “somewhat funny” cannot exceed 1 − |mean − 2|: the grey area of figure {{ site.data.figures.fig13.number }} is impossible.</p>
+      <p>The z-score divides the gap by its chance error, √(s(1 − s) / votes), where s is the usual share: a caption with many votes can be far from the line in z for a small gap in points. That is why we compare averages in points, and count strong cases in z (beyond ±{{ ch5.params.strong }}). Means and their 95&nbsp;% intervals come from a bootstrap over contests.</p>
+      <p class="hood-note">Original = the {% include number.html value=ch5_top %}&nbsp;% most original captions of the contest, as in chapter 4. Six strategies are used because each has more than {% include number.html value=ch5.params.min_group %} captions (the smallest: {% assign ch5_min = ch5.groups.sizes["explicit · original"] %}{% include number.html value=ch5_min %}). Figure {{ site.data.figures.fig15.number }} uses the machine labels of the {% include number.html value=ch5.n_contests %} contests with a description.</p>
     </details>
   </section>
 
   <!-- ===================================================== 6 -->
   {% assign ch6 = site.data.ch6_numbers %}
-  {% assign ch6_share = ch6.share_winner_more_divisive.value | times: 100 %}
-  {% assign ch6_share_lo = ch6.share_winner_more_divisive.ci_low | times: 100 %}
-  {% assign ch6_share_hi = ch6.share_winner_more_divisive.ci_high | times: 100 %}
-  {% assign ch6_same = ch6.same_mean_check %}
-  {% assign ch6_same_share = ch6_same.share_winner_more_divisive.value | times: 100 %}
+  {% assign ch6_d = ch6.winners_minus_others %}
+  {% if ch6_d.ci_low > 0 %}{% assign ch6_answer = "more" %}{% elsif ch6_d.ci_high < 0 %}{% assign ch6_answer = "less" %}{% else %}{% assign ch6_answer = "same" %}{% endif %}
+  {% assign ch6_r1 = ch6.by_rank["1st"] %}
+  {% assign ch6_sp_w = ch6.strongly_polarizing.winners | times: 100 %}
+  {% assign ch6_sp_o = ch6.strongly_polarizing.others | times: 100 %}
+  {% assign ch6_sc_w = ch6.strongly_consensual.winners | times: 100 %}
+  {% assign ch6_sc_o = ch6.strongly_consensual.others | times: 100 %}
   <section class="story-section" id="jackpot" aria-labelledby="jackpot-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 6</p>
@@ -739,30 +759,31 @@ plotly: true
     </div>
 
     <div class="story-text">
-      <p>Subtlety does not divide the room. But maybe dividing the room is how you win. We compare the winner of each of the {% include number.html value=ch6.n_contests %} contests with the captions ranked {{ ch6.followers[0] }} to {{ ch6.followers[1] }} in the same contest, on P*.</p>
+      <p>Subtlety does not divide the room. But maybe dividing the room is how you win. We follow the polarization of chapter 5 down the ranking of each of the {% include number.html value=ch6.n_contests %} contests, from the winner to the captions ranked beyond 500.</p>
     </div>
 
-    {% capture ch6_b4_expl %}In {% include number.html value=ch6_share %}&nbsp;% of the contests (95&nbsp;% interval {% include number.html value=ch6_share_lo %} to {% include number.html value=ch6_share_hi %}&nbsp;%), the winner has a higher P* than the median of its followers. {% case ch6.answer %}{% when "more" %}The #1 is <strong>more divisive</strong>.{% when "less" %}The #1 is <strong>less divisive</strong>.{% else %}The difference is within the noise.{% endcase %}{% endcapture %}
-    {% include story-bet.html id="bet4" answer=ch6.answer explanation=ch6_b4_expl %}
+    {% capture ch6_b4_expl %}The winners have {% include number.html value=ch6_d.value decimals=1 %} points of polarization more than the other captions with at least {% include number.html value=ch6.others_min_votes %} votes (95&nbsp;% interval {% include number.html value=ch6_d.ci_low decimals=1 %} to {% include number.html value=ch6_d.ci_high decimals=1 %}). {% case ch6_answer %}{% when "more" %}The #1 is <strong>more divisive</strong>.{% when "less" %}The #1 is <strong>less divisive</strong>.{% else %}The difference is within the noise.{% endcase %}{% endcapture %}
+    {% include story-bet.html id="bet4" answer=ch6_answer explanation=ch6_b4_expl %}
 
     <div class="bet-gate" data-bet="bet4">
-      {% include story-figure.html id="fig15" %}
+      {% include story-figure.html id="fig17" %}
       <div class="story-text">
-        <p>The winners have a median P* of {% include number.html value=ch6.median_p_star_winners decimals=2 %}, against {% include number.html value=ch6.median_p_star_followers decimals=2 %} for their followers. Contest by contest, the winner is ahead by {% include number.html value=ch6.mean_difference.value decimals=3 %} on average (95&nbsp;% interval {% include number.html value=ch6.mean_difference.ci_low decimals=3 %} to {% include number.html value=ch6.mean_difference.ci_high decimals=3 %}).</p>
-        <p><strong>Is it just because the winner is funnier?</strong> P* rises with the mean (chapter 5), and the winners have a higher mean ({% include number.html value=ch6.median_mean_winners decimals=2 %} against {% include number.html value=ch6.median_mean_followers decimals=2 %}). So we also compare each winner with the captions of any contest that have the <em>same</em> mean (about {% include number.html value=ch6_same.median_reference_size %} captions each). The winner is still more divisive, in {% include number.html value=ch6_same_share %}&nbsp;% of the {% include number.html value=ch6_same.n_contests %} contests where the comparison is possible.</p>
+        <p>The closer to the top, the more the caption divides. The winners get {% include number.html value=ch6_r1.mean decimals=1 %} points of “somewhat funny” fewer than usual (95&nbsp;% interval {% include number.html value=ch6_r1.ci_low decimals=1 %} to {% include number.html value=ch6_r1.ci_high decimals=1 %}), the captions ranked 2nd and 3rd {% assign r2 = ch6.by_rank["2nd"] %}{% include number.html value=r2.mean decimals=1 %} and {% assign r3 = ch6.by_rank["3rd"] %}{% include number.html value=r3.mean decimals=1 %}, and those beyond 500 only {% assign r500 = ch6.by_rank["500+"] %}{% include number.html value=r500.mean decimals=1 %}. {% include number.html value=ch6.winners_below_line %} of the {% include number.html value=ch6.n_contests %} winners sit below the usual line.</p>
+        <p><strong>Is it just because the winner is funnier?</strong> No: the polarization compares each caption with captions of the same mean, so it does not follow the mean. <strong>Or because it has more votes?</strong> The gap in points does not depend on the number of votes either, and we also compare the winners with the {% include number.html value=ch6.n_others %} other captions with at least {% include number.html value=ch6.others_min_votes %} votes: {% include number.html value=ch6_sp_w %}&nbsp;% of the winners strongly split the room, against {% include number.html value=ch6_sp_o %}&nbsp;% of these captions. Strongly consensual winners are no rarer than usual ({% include number.html value=ch6_sc_w %}&nbsp;% against {% include number.html value=ch6_sc_o %}&nbsp;%).</p>
         <p>The #1 does not win by pleasing everyone a little: it gets fewer lukewarm “somewhat funny” votes than its mean would allow. To win, you need a part of the room to love it, even if another part does not.</p>
       </div>
     </div>
 
     <h3 class="subheading">The wall of winners</h3>
     {% assign ch6_half = ch6.wall | size | divided_by: 2 %}
-    <p class="jackpot-lead">The {% include number.html value=ch6_half %} winners that split the room the most compared with their followers, and the {% include number.html value=ch6_half %} that brought it together the most.</p>
+    <p class="jackpot-lead">The {% include number.html value=ch6_half %} winners that split the room the most, and the {% include number.html value=ch6_half %} that brought it together the most.</p>
     <div class="winners-wall">
       {% for w in ch6.wall %}
+      {% assign w_s = w.shares["somewhat funny"] | times: 100 %}{% assign w_u = w.usual_somewhat | times: 100 %}
       <article class="winner-card is-{{ w.side }}">
         <img src="{{ '/assets/img/thumbs/' | append: w.contest_id | append: '.jpg' | relative_url }}" alt="Cartoon {{ w.contest_id }}" loading="lazy">
         <p class="winner-caption">“{{ w.caption | escape }}”</p>
-        <p class="winner-meta">{% if w.label %}<span class="cat-dot cat-{{ w.label }}" aria-hidden="true"></span>{{ w.label }} · {% endif %}cartoon {{ w.contest_id }}<br><span class="winner-side">{{ w.side }}</span> · P* {% include number.html value=w.p_star decimals=2 %} vs {% include number.html value=w.followers_p_star decimals=2 %}</p>
+        <p class="winner-meta">{% if w.label %}<span class="cat-dot cat-{{ w.label }}" aria-hidden="true"></span>{{ w.label }} · {% endif %}cartoon {{ w.contest_id }}<br><span class="winner-side">{{ w.side }}</span> · “somewhat funny” {% include number.html value=w_s %}&nbsp;% vs {% include number.html value=w_u %}&nbsp;% usual</p>
       </article>
       {% endfor %}
     </div>
@@ -770,7 +791,7 @@ plotly: true
 
   <!-- ===================================================== 7 -->
   {% assign ch7 = site.data.ch7_numbers %}
-  {% assign ch7_fig = site.data.figures.fig16 %}
+  {% assign ch7_fig = site.data.figures.fig18 %}
   <section class="story-section" id="check" aria-labelledby="check-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 7</p>
@@ -779,14 +800,14 @@ plotly: true
     </div>
 
     <div class="story-text">
-      <p>Each result rests on choices we made: a {% include number.html value=ch7.main_vote_filter %}-vote filter, thresholds for E and R, a comparison group for the winners. We changed them one at a time and recomputed our three results. A result we can trust stays on the same side of zero whatever the setting.</p>
+      <p>Each result rests on choices we made: a {% include number.html value=ch7.main_vote_filter %}-vote filter, thresholds for E and R, the {% include number.html value=ch5.params.neighbours %} neighbours that set the usual share of “somewhat funny”. We changed them one at a time and recomputed our three results. A result we can trust stays on the same side of zero whatever the setting.</p>
     </div>
 
     {% assign ch7_results = "implicit_minus_explicit,originality,winners" | split: "," %}
     {% capture ch7_t_implicit_minus_explicit %}Implicit minus explicit, mean z (chapter 3){% endcapture %}
     {% capture ch7_t_originality %}From the least to the most original caption, general captions, z (chapter 4){% endcapture %}
-    {% capture ch7_t_winners %}Winner minus its followers, P* (chapter 6){% endcapture %}
-    <figure class="story-figure" id="fig16">
+    {% capture ch7_t_winners %}Winners minus other captions with ≥ {% include number.html value=ch6.others_min_votes %} votes, polarization in points (chapter 6){% endcapture %}
+    <figure class="story-figure" id="fig18">
       <figcaption>
         <span class="figure-number">Figure {{ ch7_fig.number }}</span>
         <span class="figure-title">{{ ch7_fig.title }}</span>
@@ -804,7 +825,7 @@ plotly: true
 
     {% assign ch7_ie = ch7.implicit_minus_explicit %}{% assign ch7_or = ch7.originality %}{% assign ch7_w = ch7.winners %}
     <div class="story-text">
-      <p>The three results hold. The edge of implicit captions over explicit ones stays between {% include number.html value=ch7_ie.min decimals=2 %} and {% include number.html value=ch7_ie.max decimals=2 %} standard deviations. It shrinks with a stricter vote filter but never reaches zero. {% assign ch7_or_i = ch7.originality_implicit %}{% assign ch7_or_e = ch7.originality_explicit %}{% assign ch7_or_lo = ch7_or.max | abs %}{% assign ch7_or_hi = ch7_or.min | abs %}Originality lowers the score in every setting: going from the least to the most original caption costs general captions {% include number.html value=ch7_or_lo decimals=2 %} to {% include number.html value=ch7_or_hi decimals=2 %} standard deviations{% if ch7_or_i.same_sign == ch7_or_i.n_settings and ch7_or_e.same_sign == ch7_or_e.n_settings %}, and below zero for implicit and explicit captions too{% endif %}. And the winner is more divisive than its rivals in every comparison, including against captions of the same mean.</p>
+      <p>The three results hold. The edge of implicit captions over explicit ones stays between {% include number.html value=ch7_ie.min decimals=2 %} and {% include number.html value=ch7_ie.max decimals=2 %} standard deviations. It shrinks with a stricter vote filter but never reaches zero. {% assign ch7_or_i = ch7.originality_implicit %}{% assign ch7_or_e = ch7.originality_explicit %}{% assign ch7_or_lo = ch7_or.max | abs %}{% assign ch7_or_hi = ch7_or.min | abs %}Originality lowers the score in every setting: going from the least to the most original caption costs general captions {% include number.html value=ch7_or_lo decimals=2 %} to {% include number.html value=ch7_or_hi decimals=2 %} standard deviations{% if ch7_or_i.same_sign == ch7_or_i.n_settings and ch7_or_e.same_sign == ch7_or_e.n_settings %}, and below zero for implicit and explicit captions too{% endif %}. And the winners divide the room more than the other captions whatever the number of neighbours that sets the usual share: by {% include number.html value=ch7_w.min decimals=1 %} to {% include number.html value=ch7_w.max decimals=1 %} points.</p>
       <p>Three checks of our plan were not run. A looser vote filter: our text measures exist only for captions with at least {% include number.html value=ch7.main_vote_filter %} votes. A second embedding model: it would mean recomputing every score. Another cut between original and common captions: chapter 4 measures originality as a percentile, without a cut.</p>
     </div>
 
@@ -813,11 +834,13 @@ plotly: true
       <li>The voting algorithm mostly shows captions that are already rated well: the bad ones get few votes, and uncertain scores.</li>
       <li>Implicit, explicit and general are only measured in the {% include number.html value=site.data.ch3_numbers.n_contests %} contests with a description of the cartoon.</li>
       <li>A word shared with the scene can still be a pun (“back on track”), and our tools miss cultural references (“Waiting for Godot”).</li>
+      <li>The polarization only sees the share of “somewhat funny”: two captions with the same mean and the same middle share count as equally divisive.</li>
       <li>We measure correlations, not causes: we cannot say a caption is funnier <em>because</em> it is implicit.</li>
     </ul>
   </section>
 
-  <!-- ===================================================== 8 -->
+  
+<!-- ===================================================== 8 -->
   <section class="story-section is-dark" id="advice" aria-labelledby="advice-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 8</p>
@@ -894,3 +917,4 @@ plotly: true
 <script type="application/json" id="game-data">{{ site.data.ch0_game | jsonify }}</script>
 <script>window.PANDADNAP_BASE = "{{ '/' | relative_url }}";</script>
 <script defer src="{{ '/assets/js/game.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/nav.js' | relative_url }}"></script>

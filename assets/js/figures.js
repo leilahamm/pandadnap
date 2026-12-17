@@ -207,38 +207,61 @@
       narrowText: function (s) { return s; },
       narrowHeight: 480,
     },
-    // the three votes in greys, light to dark (not category colours)
+    // chapter 5b: the usual caption in grey, the winner in brass
     "f20.json": {
       trace: function (t) {
-        return { marker: { color: { "not funny": "#cfc6b4", "somewhat funny": "#8f877a", funny: C.ink }[t.name] } };
+        const c = /^usual/.test(t.name) ? C.grey : C.brass;
+        return { marker: { color: c }, textfont: { color: C.ink, size: 12 } };
       },
-      // the captions under the bars wrap; "mean … / P* = …" keeps its two short lines
       narrowText: function (s) { return s.charAt(0) === "“" ? wrapMiddle(s) : s; },
-      narrowHeight: 360,
-      layout: { margin: { r: 80, b: 70 }, legend: { traceorder: "normal" } },
+      narrowHeight: 380,
+      layout: { bargap: 0.25, legend: { traceorder: "normal" } },
     },
+    // where each caption sits, the usual line, and the strong cases (red = splits, green = agrees)
     "f21.json": {
       trace: function (t) {
-        if (t.type === "heatmap") return { colorscale: [[0, C.line], [1, C.ink]] };
-        return { line: { color: /largest/.test(t.name) ? C.ink : C.mutedInk } };
+        if (t.type === "heatmap") return { colorscale: [[0, "rgba(251, 246, 234, 0)"], [0.15, C.line], [1, C.mutedInk]] };
+        if (/^impossible/.test(t.name)) return { fillcolor: C.grey, opacity: 0.25 };
+        if (/polarizing/.test(t.name)) return { marker: { color: C.red } };
+        if (/consensual/.test(t.name)) return { marker: { color: C.felt } };
+        if (/^usual/.test(t.name)) return { line: { color: C.ink, width: 3 } };
+        return { marker: { color: C.brass, line: { color: C.brass } } };
       },
-      narrowHeight: 420,
-      layout: { legend: { y: -0.22, yanchor: "top" }, margin: { b: 96 } },
+      narrowHeight: 460,
+      layout: { legend: { y: -0.2, yanchor: "top" }, margin: { b: 110 } },
+    },
+    "f22.json": {
+      trace: function (t) {
+        if (t.type !== "bar") return { line: { color: C.ink, dash: "dot" } };
+        return { marker: { color: { "strongly polarizing": C.red, "strongly consensual": C.felt }[t.name] || C.line } };
+      },
+      narrowHeight: 440,
+      layout: { legend: { y: -0.26, yanchor: "top" }, margin: { b: 110 } },
     },
     "f23.json": {
       trace: function (t) { return merge(byCategory(t), { line: { color: CAT[t.name], width: 2 }, marker: { size: 7 } }); },
+      layout: { legend: { y: -0.24, yanchor: "top" }, margin: { b: 100 } },
     },
-    "f23b.json": {
-      trace: function (t) { return merge(byCategory(t), { line: { color: CAT[t.name], width: 2 }, marker: { size: 7 } }); },
-    },
-    // chapter 6: neutral boxes, the winners' points by kind
-    "f24.json": {
-      trace: function (t) {
-        if (t.type === "box") return { line: { color: C.ink, width: 1.5 }, fillcolor: "rgba(184, 145, 58, 0.12)" };
-        if (t.legendgroup === "no label") return { marker: { color: C.grey, symbol: "circle-open" } };
-        return CAT[t.legendgroup] ? { marker: { color: CAT[t.legendgroup] } } : {};
+    // originality × rank: green (agree) to cream to red (split), centred on 0
+    "f26.json": {
+      trace: function () {
+        return {
+          colorscale: [[0, C.felt], [0.5, C.card], [1, C.red]],
+          reversescale: false,
+          xgap: 2,
+          ygap: 2,
+          textfont: { size: 11 },
+          colorbar: { thickness: 10, outlinewidth: 0, tickfont: { size: 11, color: C.mutedInk } },
+        };
       },
-      layout: { legend: { y: -0.16, yanchor: "top" }, margin: { b: 80 } },
+      layout: { xaxis: noGrid, yaxis: noGrid },
+      narrowHeight: 420,
+    },
+    // chapter 6: mean polarization by rank, the #1 as a star
+    "f24.json": {
+      trace: function () {
+        return { line: { color: C.mutedInk, width: 1.5 }, marker: { color: C.red }, error_y: { color: C.mutedInk, thickness: 1.2 } };
+      },
     },
     // chapter 7: drawn panel by panel (data-panel); the main setting is the diamond
     "f25.json": {

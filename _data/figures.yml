@@ -136,39 +136,46 @@ fig12:
   number: 12
   title: "Same mean, two ways to get there"
   json: f20.json
-  message: "The first caption gets a calm “meh”. The second splits the room between “not funny” and “funny”. The mean alone cannot tell them apart."
-  height: 300
+  message: "Both have a mean of 2.02. The usual caption gets a calm “somewhat funny” from 38 % of its voters; this winner from only 4 %. The others love it or hate it."
+  height: 340
 
 fig13:
   number: 13
-  title: "Why not the raw standard deviation?"
+  title: "How we measure a divided room"
   json: f21.json
-  message: "The spread of the votes is boxed in by the mean: between the two dashed curves. P* says where a caption sits between them."
-  height: 460
+  message: "Darker = more captions. At each mean, the line gives the usual share of “somewhat funny” votes. A caption below the line splits the voters (polarizing), above it they agree (consensual). The polarization is the gap, in points."
+  height: 500
 
 fig14:
   number: 14
-  title: "Do implicit captions split the room more, at equal mean?"
-  json: f23.json
-  message: "The three curves lie on top of each other: at equal mean, implicit captions divide the voters no more than the others."
+  title: "More than chance?"
+  json: f22.json
+  message: "With a few hundred votes, a caption falls a little above or below the line by chance alone (the curve). The tails are fatter than chance: some captions really divide the room, others really bring it together."
   height: 420
-
-fig14b:
-  number: "14b"
-  title: "The same comparison with P"
-  json: f23b.json
-  message: "Same conclusion with the other measure."
-  height: 380
 
 fig15:
   number: 15
-  title: "Are the winners more divisive than their followers?"
-  json: f24.json
-  message: "The box of the winners sits higher: the #1 tends to split the room more than the captions just behind it."
-  height: 460
+  title: "Do implicit captions split the room more?"
+  json: f23.json
+  message: "The three curves lie on top of each other: at the same place in the ranking, implicit captions divide the voters no more than the others. The funnier the caption, the more it divides."
+  height: 440
 
 fig16:
   number: 16
+  title: "Originality divides the room"
+  json: f26.json
+  message: "Red = splits the voters, green = brings them together. In every row, the most original ideas (right) split the voters more than the most common ones (left), and most of all in the top 1 %."
+  height: 380
+
+fig17:
+  number: 17
+  title: "How does the #1 win?"
+  json: f24.json
+  message: "Mean polarization by rank, with 95 % intervals. The #1 (star) divides the room the most; captions ranked beyond 500 hardly at all."
+  height: 440
+
+fig18:
+  number: 18
   title: "Checking the dice"
   json: f25.json
   message: "Every setting keeps each result on the same side of zero."
