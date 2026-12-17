@@ -264,9 +264,14 @@
     },
     // chapter 6: mean polarization by rank, the #1 as a star
     "f24.json": {
-      trace: function () {
+      trace: function (t) {
+        if (/^votes cut/.test(t.name)) {
+          return { line: { color: C.grey, width: 1.5, dash: "dot" }, marker: { color: C.grey }, error_y: { color: C.grey, thickness: 1 } };
+        }
         return { line: { color: C.mutedInk, width: 1.5 }, marker: { color: C.red }, error_y: { color: C.mutedInk, thickness: 1.2 } };
       },
+      layout: { legend: { y: -0.2, yanchor: "top" }, margin: { b: 96 } },
+      narrowHeight: 480,
     },
     // chapter 7: drawn panel by panel (data-panel); the main setting is the diamond
     "f25.json": {
