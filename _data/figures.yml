@@ -108,7 +108,7 @@ fig10b:
   number: "10b"
   title: "Predicted score by originality, for each kind"
   json: f16_curves.json
-  message: "At equal originality, implicit captions stay above explicit ones. General and implicit almost overlap."
+  message: "At equal originality, implicit captions stay above explicit ones. General captions start a little above implicit ones, and the gap closes as originality rises."
   height: 400
 
 fig10c:

@@ -18,11 +18,11 @@ bet2:
   number: 2
   question: "Are the most isolated captions (those far from every other idea) the best rated?"
   options:
-    - key: yes
+    - key: "true"
       label: "Yes, the further the better"
-    - key: sweet-spot
+    - key: "sweet-spot"
       label: "Only up to a point"
-    - key: no
+    - key: "false"
       label: "No, isolation does not pay"
   # answer and explanation: passed by chapter 4 from _data/ch4_numbers.json
 

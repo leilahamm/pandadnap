@@ -39,15 +39,6 @@
     return node;
   }
 
-  function parseJsonAttr(node, attr) {
-    try {
-      return JSON.parse(node.getAttribute(attr));
-    } catch (error) {
-      console.error(`Could not parse ${attr}`, error);
-      return null;
-    }
-  }
-
   /* ---------------------------------------------------------- bankroll */
   function changeTokens(delta) {
     state.tokens = Math.max(0, state.tokens + delta);
@@ -288,40 +279,6 @@
     });
   }
 
-  /* -------------------------------------- chapter 7 sort your caption */
-  function initCaptionPicks() {
-    const box = $("your-caption");
-    if (!box) return;
-    const data = parseJsonAttr(box, "data-picks");
-    const list = box.querySelector(".pick-list");
-    const out = box.querySelector(".pick-result");
-    if (!data) return;
-
-    data.captions.forEach((c) => {
-      const button = el("button", "pick-option", c.text);
-      button.type = "button";
-      button.addEventListener("click", () => {
-        list.querySelectorAll(".pick-option").forEach((b) => b.classList.toggle("is-picked", b === button));
-        out.replaceChildren();
-        const head = el("p", "pick-verdict");
-        head.append(el("span", `cat-tag cat-${c.category}`, CATEGORY_LABEL[c.category]));
-        if (data.mock) head.append(el("span", "placeholder-label", "Precomputed values in progress"));
-        const facts = el("dl", "pick-facts");
-        const fact = (k, v) => {
-          const row = el("div");
-          row.append(el("dt", "", k), el("dd", "", v));
-          facts.append(row);
-        };
-        fact("Scene words used (E)", c.shared_words.length ? c.shared_words.join(", ") : "none");
-        fact("Rank of cartoon 515 (R)", c.R === null ? "to compute" : `${c.R} of 240`);
-        fact("Originality (O)", c.O_pct === null ? "to compute" : `${c.O_pct}th percentile`);
-        out.append(head, facts, el("p", "pick-comment", c.comment));
-        out.hidden = false;
-      });
-      list.append(button);
-    });
-  }
-
   /* ------------------------------------------------------------ receipt */
   function profile() {
     if (!state.picks.length) return "Play a hand to find out";
@@ -386,7 +343,6 @@
 
   initGame(GAME);
   initBets();
-  initCaptionPicks();
   initReceiptCopy();
   initPendingBanner();
   render();

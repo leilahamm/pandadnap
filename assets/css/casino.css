@@ -190,7 +190,6 @@ footer .footer-links .fa-stack-2x {
   text-align: center;
 }
 
-
 .marquee {
   position: relative;
   max-width: 44rem;
@@ -404,7 +403,6 @@ footer .footer-links .fa-stack-2x {
 .story-figure,
 .tree-step,
 .under-hood,
-.your-caption,
 .dataset-details article,
 .category-guide,
 .team-card,
@@ -1098,11 +1096,6 @@ footer .footer-links .fa-stack-2x {
 }
 
 /* ================================================================ figures */
-.figure-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.3rem;
-}
 .story-figure {
   margin: 1.5rem 0;
   padding: 1.1rem 1.1rem 1rem;
@@ -1775,83 +1768,6 @@ footer .footer-links .fa-stack-2x {
   font-size: 1.35rem;
 }
 
-.your-caption {
-  padding: clamp(1.1rem, 3vw, 1.8rem);
-}
-.your-caption-head h3 {
-  color: var(--red);
-  font-family: var(--display);
-  font-size: 1.7rem;
-  font-weight: 400;
-}
-.your-caption-head p {
-  color: var(--muted-ink);
-}
-.your-caption-body {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 1.3rem;
-  align-items: start;
-}
-.your-caption-body img {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.pick-list {
-  display: grid;
-  gap: 0.5rem;
-}
-.pick-option {
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--red);
-  border-radius: 8px;
-  padding: 0.55rem 0.9rem;
-  color: var(--ink);
-  background: #fff;
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  font-style: italic;
-  text-align: left;
-  cursor: pointer;
-}
-.pick-option:hover,
-.pick-option.is-picked {
-  border-left-color: var(--black);
-  background: #fdeaea;
-}
-.pick-result {
-  margin-top: 1rem;
-  border-top: 1px dashed var(--line);
-  padding-top: 0.8rem;
-}
-.pick-verdict {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.5rem;
-}
-.pick-facts {
-  margin: 0;
-}
-.pick-facts > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px dotted var(--line);
-  padding: 0.25rem 0;
-  font-size: 0.86rem;
-}
-.pick-facts dd {
-  margin: 0;
-  font-weight: 700;
-}
-.pick-comment {
-  margin: 0.6rem 0 0;
-  font-size: 0.88rem;
-}
-
 /* Receipt from the cashier */
 .receipt {
   position: relative;
@@ -1998,11 +1914,9 @@ footer .footer-links .fa-stack-2x {
     border-width: 8px;
     border-radius: 18px;
   }
-  .figure-row,
   .figure-with-cartoon,
   .decision-tree,
-  .vote-cards,
-  .your-caption-body {
+  .vote-cards {
     grid-template-columns: 1fr;
   }
   .tree-step:not(:last-child)::after {
