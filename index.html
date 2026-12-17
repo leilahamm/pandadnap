@@ -739,7 +739,7 @@ plotly: true
     {% include story-figure.html id="fig16" %}
 
     <div class="story-text">
-      <p>Subtle humour is not a high-risk bet, on either count: implicit captions hit, flop (figure {{ site.data.figures.fig11.number }}) and divide their voters (figure {{ site.data.figures.fig15.number }}) like the others. What moves the risk is originality: across captions, an original idea flops more and hits less; inside a caption, it divides the room.</p>
+      <p>Subtle humour is not a high-risk bet, on either count: implicit captions hit the top a little more often than explicit ones and flop a little less (figure {{ site.data.figures.fig11.number }}), so if anything they are the safer bet, and they divide their voters like the others (figure {{ site.data.figures.fig15.number }}). What moves the risk is originality: across captions, an original idea flops more and hits less; inside a caption, it divides the room.</p>
     </div>
 
     <details class="under-hood">
@@ -843,7 +843,7 @@ plotly: true
 
     <div class="story-text">
       <p>The three results hold: in every setting, each one stays on the same side of zero, and so does its 95&nbsp;% interval. The edge of implicit captions shrinks with a stricter vote filter but never reaches zero; originality lowers the score of every kind of caption; and the winners divide the room more whatever the neighbours, and with half of the votes.</p>
-      <p>Three checks of our plan were not run: a looser vote filter (our text measures need at least {% include number.html value=ch7.main_vote_filter %} votes), a second embedding model (every score would have to be recomputed), and another cut between original and common captions (chapter 4 uses a percentile, not a cut).</p>
+      <p>Three checks of our plan were not run: a looser vote filter (our text measures need at least {% include number.html value=ch7.main_vote_filter %} votes), a second embedding model (every score would have to be recomputed), and another cut between original and common captions than the 30&nbsp;% most original of chapters 4 and 5.</p>
     </div>
 
     {% assign ch7_ie_share = site.data.ch3_numbers.f9.implicit_minus_explicit.share_of_contests_implicit_higher.value | times: 100 %}
@@ -895,7 +895,7 @@ plotly: true
       <li>
         <span class="advice-q">Risk</span>
         <div>
-          <p class="advice-answer"><strong>Is subtle humour high risk, high reward?</strong> No: implicit captions hit, flop and divide their voters like the others. Original ideas flop more and hit less. But the winners do divide the room, even when luck is ruled out.</p>
+          <p class="advice-answer"><strong>Is subtle humour high risk, high reward?</strong> No: implicit captions are a little safer than explicit ones, not riskier: they hit the top a little more often, flop a little less, and divide their voters the same. Original ideas flop more and hit less. But the winners do divide the room, even when luck is ruled out.</p>
           <p class="advice-line">“Aim to be loved by part of the room, not liked a little by all of it.”</p>
         </div>
       </li>
