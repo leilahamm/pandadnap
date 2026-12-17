@@ -278,8 +278,8 @@ footer .footer-links .fa-stack-2x {
 }
 .section-nav::-webkit-scrollbar { display: none; }
 /* one chip per chapter: its number, and its title (the chapter's h2) shown
-   for the chapter being read (.is-active, set by nav.js); the full title is
-   in the link's tooltip */
+   for the chapter being read (.is-active, set by nav.js); the others show it
+   in a tag on hover (.nav-tip) */
 .section-nav a {
   display: inline-flex;
   flex: 0 0 auto;
@@ -330,6 +330,29 @@ footer .footer-links .fa-stack-2x {
   border-color: var(--red);
   color: #fff;
   background: var(--red);
+}
+/* title of a chip under the mouse (built by nav.js) */
+.nav-tip {
+  position: fixed;
+  z-index: 30;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  color: var(--gold);
+  background: var(--black);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.nav-tip.is-shown {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ------------------------------------------------------ story sections */
