@@ -279,7 +279,8 @@ footer .footer-links .fa-stack-2x {
 }
 .section-nav::-webkit-scrollbar { display: none; }
 /* one chip per chapter: its number, and its title (the chapter's h2) shown
-   for the chapter being read (.is-active, set by nav.js) or on hover */
+   for the chapter being read (.is-active, set by nav.js); the full title is
+   in the link's tooltip */
 .section-nav a {
   display: inline-flex;
   flex: 0 0 auto;
@@ -305,10 +306,14 @@ footer .footer-links .fa-stack-2x {
   border-radius: 50%;
   letter-spacing: 0;
 }
+/* the title opens with a short slide but closes at once, so a chapter left
+   behind never stays half shown ("6 THE") */
 .section-nav .nav-label {
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
+}
+.section-nav a.is-active .nav-label {
   transition: max-width 0.3s ease, padding 0.3s ease;
 }
 .section-nav a:hover,
@@ -317,7 +322,6 @@ footer .footer-links .fa-stack-2x {
   background: rgba(212, 175, 55, 0.12);
   text-decoration: none;
 }
-.section-nav a:hover .nav-label,
 .section-nav a:focus-visible .nav-label,
 .section-nav a.is-active .nav-label {
   max-width: 16rem;

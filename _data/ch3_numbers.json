@@ -293,6 +293,6 @@
   },
   "f11_example_contest": {
     "contest_id": 744,
-    "why": "contest 750 has a median of 74 votes per caption (under 80), so the example of chapter 1 is used"
+    "why": "contest 750, the cartoon of chapter 2, has a median of 74 votes per caption, fewer than a typical contest (86), so its spreads are noisier. We use the cartoon of chapter 1 instead"
   }
 }
