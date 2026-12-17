@@ -929,7 +929,7 @@ plotly: true
     <div class="section-heading">
       <p class="eyebrow">The people at the table</p>
       <h2 id="team-title">Meet the team</h2>
-      <p>Applied Data Analysis, EPFL, autumn 2026. Group 77, pandadnap.</p>
+      <p>Applied Data Analysis, EPFL, autumn 2026. Group 77, pandadnap. Five cards, one flush.</p>
     </div>
     <div class="team-grid">
       {% for member in site.data.team %}
@@ -940,6 +940,8 @@ plotly: true
           {% assign initials = initials | append: initial %}
         {% endfor %}
         <article class="team-card">
+          <span class="card-index" aria-hidden="true">{{ initials }}<span>♦</span></span>
+          <span class="card-index is-flipped" aria-hidden="true">{{ initials }}<span>♦</span></span>
           {% if member.photo %}
             <img class="team-monogram team-photo" src="{{ member.photo | relative_url }}" alt="{{ member.name }}" width="88" height="88">
           {% else %}
@@ -948,8 +950,8 @@ plotly: true
           <h3>
             {% if member.link %}<a href="{{ member.link | relative_url }}">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}
           </h3>
-          <p class="team-role placeholder-copy">{{ member.role }}</p>
-          <p class="team-bio placeholder-copy">{{ member.bio }}</p>
+          {% if member.role and member.role != "" %}<p class="team-role">{{ member.role }}</p>{% endif %}
+          {% if member.bio and member.bio != "" %}<p class="team-bio">{{ member.bio }}</p>{% endif %}
         </article>
       {% endfor %}
     </div>

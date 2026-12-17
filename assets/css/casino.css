@@ -1863,14 +1863,64 @@ footer .footer-links .fa-stack-2x {
 }
 
 /* ===================================================================== team */
+/* a hand of playing cards: every card the same size (5:7, rows as tall
+   as the tallest card), fanned in one row from 1100 px, in rows of 3 and 2
+   below, in two columns on phones */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(5, 12.5rem);
+  grid-auto-rows: 1fr;
+  /* an item with an aspect ratio does not stretch by default: the column
+     sets the width, the row (as tall as the tallest card) the height */
+  place-items: stretch;
+  justify-content: center;
+  padding: 1.5rem 0 1rem;
 }
 .team-card {
-  padding: 1.3rem 1rem;
+  --fan: 0deg;
+  --drop: 0;
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 5 / 7;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline: -0.4rem;
+  padding: 2.4rem 1.1rem 2.2rem;
+  border-radius: 14px;
+  background: var(--ivory);
   text-align: center;
+  transform: translateY(var(--drop)) rotate(var(--fan));
+  transform-origin: 50% 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.team-card:nth-child(1) { --fan: -6deg; --drop: 1.1rem; }
+.team-card:nth-child(2) { --fan: -3deg; --drop: 0.3rem; }
+.team-card:nth-child(4) { --fan: 3deg; --drop: 0.3rem; }
+.team-card:nth-child(5) { --fan: 6deg; --drop: 1.1rem; }
+.team-card:hover {
+  z-index: 2;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1rem) rotate(0deg);
+}
+.card-index {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--red);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.card-index.is-flipped {
+  top: auto;
+  right: 0.65rem;
+  bottom: 0.55rem;
+  left: auto;
+  transform: rotate(180deg);
 }
 .team-monogram {
   display: grid;
@@ -1910,14 +1960,52 @@ footer .footer-links .fa-stack-2x {
 }
 .team-bio {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1099.98px) {
+  /* rows of 3 and 2, centred, straight */
+  .team-grid {
+    grid-template-columns: repeat(6, minmax(0, 6.5rem));
+    gap: 1rem;
+  }
+  .team-card {
+    grid-column: span 2;
+    margin-inline: 0;
+  }
+  .team-card:nth-child(n) {
+    --fan: 0deg;
+    --drop: 0;
+  }
+  .team-card:nth-child(4) { grid-column: 2 / span 2; }
+  .team-card:nth-child(5) { grid-column: 4 / span 2; }
+}
+
+@media (max-width: 767.98px) {
+  /* phones: two columns, the last card centred */
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    padding: 0;
+  }
+  .team-card,
+  .team-card:nth-child(4),
+  .team-card:nth-child(5) {
+    grid-column: auto;
+    padding: 2.3rem 0.8rem 2.1rem;
+  }
+  .team-card:hover {
+    transform: none;
+  }
+  .team-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.45rem);
+  }
 }
 
 /* =============================================================== responsive */
 @media (max-width: 900px) {
-  .team-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .category-guide dl,
   .dataset-stats,
   .dataset-stats.is-three {
@@ -1945,8 +2033,7 @@ footer .footer-links .fa-stack-2x {
   .tree-step:not(:last-child)::after {
     content: none;
   }
-  .winners-wall,
-  .team-grid {
+  .winners-wall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .advice-list li {
@@ -2016,6 +2103,13 @@ footer .footer-links .fa-stack-2x {
   background: rgba(17, 17, 17, 0.88);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
   text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+/* it steps aside while the team cards are on screen (game.js) */
+.chip-stack.is-aside {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
 }
 .chip-stack:hover,
 .chip-stack:focus-visible {
@@ -2106,6 +2200,10 @@ footer .footer-links .fa-stack-2x {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .chip-stack {
+    transition: none;
+  }
   .chip-stack-delta.is-showing {
     animation: none;
     opacity: 1;

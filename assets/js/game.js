@@ -322,8 +322,18 @@
     }
   }
 
+  /* the token pile steps aside while the team cards are on screen */
+  function initStackAside() {
+    const team = $("team");
+    if (!team || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([entry]) => {
+      $("chip-stack").classList.toggle("is-aside", entry.isIntersecting);
+    }).observe(team);
+  }
+
   initGame(GAME);
   initBets();
   initPendingBanner();
+  initStackAside();
   render();
 })();
