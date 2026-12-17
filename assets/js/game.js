@@ -297,6 +297,15 @@
     return "The cautious bettor: you like to see the train.";
   }
 
+  /* the end of the game: the balance against the start, in the words of the story */
+  function verdict() {
+    const delta = state.tokens - START_TOKENS;
+    if (!state.picks.length && !state.betsWon && delta === 0) return "Play a hand to find out";
+    if (delta > 0) return `You leave with ${delta} tokens more than you brought: you beat the house.`;
+    if (delta === 0) return "You leave with what you brought: the house keeps nothing, and neither do you.";
+    return `The house keeps ${-delta} of your tokens, as it does with most captions: almost every bet loses.`;
+  }
+
   function renderReceipt() {
     if (!$("receipt")) return;
     $("receipt-tokens").textContent = `${state.tokens} tokens (${fmtSigned(state.tokens - START_TOKENS)})`;
@@ -308,6 +317,7 @@
       ? Object.entries(counts).map(([k, v]) => `${v} ${CATEGORY_LABEL[k].toLowerCase()}`).join(", ")
       : "none yet";
     $("receipt-profile").textContent = profile();
+    $("receipt-verdict").textContent = verdict();
   }
 
   function initReceiptCopy() {
@@ -319,7 +329,8 @@
         `Balance: ${$("receipt-tokens").textContent}`,
         `Bets won: ${$("receipt-bets").textContent}`,
         `Favoured: ${$("receipt-picks").textContent}`,
-        `Profile: ${$("receipt-profile").textContent}`
+        `Profile: ${$("receipt-profile").textContent}`,
+        `Verdict: ${$("receipt-verdict").textContent}`
       ].join("\n");
       try {
         await navigator.clipboard.writeText(text);

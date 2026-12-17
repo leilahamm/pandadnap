@@ -127,9 +127,9 @@ fig10d:
 
 fig11:
   number: 11
-  title: "Return and risk of each strategy"
+  title: "Hits and flops of each strategy"
   json: f19.json
-  message: "Filled = original, open = common, bigger = more often in the top 1 %. The common strategies sit at the top right, the original ones at the bottom left: less funny and less risky."
+  message: "Filled = original, open = common, with 95 % intervals. The dotted lines are all captions (1 % hits, 10 % flops). The original strategies sit at the bottom right: more flops, fewer hits. The common ones at the top left. Nobody is in the gambler's corner."
   height: 520
 
 fig12:

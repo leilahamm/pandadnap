@@ -660,7 +660,6 @@ plotly: true
   {% assign ch5_ic = ch5.f19["implicit · common"] %}
   {% assign ch5_io = ch5.f19["implicit · original"] %}
   {% assign ch5_gc = ch5.f19["general · common"] %}
-  {% assign ch5_ec = ch5.f19["explicit · common"] %}
   {% assign ch5_b3 = ch5.bet3 %}
   <section class="story-section is-dark" id="variance" aria-labelledby="variance-title">
     <div class="section-heading">
@@ -669,24 +668,36 @@ plotly: true
       <p><em>High risk, high reward</em>: is subtle humour a gamble that wins big or loses big?</p>
     </div>
 
-    <p class="chapter-lead">Two different risks, kept apart. <strong>The gambler's risk</strong>: do the captions of one strategy end up far apart in their contests? <strong>The divided room</strong>: inside one caption, do the voters agree?</p>
+    <p class="chapter-lead">Two different risks, kept apart. <strong>The gambler's risk</strong>: how often does a strategy hit the top, and how often does it flop? <strong>The divided room</strong>: inside one caption, do the voters agree?</p>
 
     <h3 class="subheading">5a · The gambler's risk</h3>
+    {% assign ch5_top = 1 | minus: ch5.params.o_threshold | times: 100 %}
+    {% assign ch5_flop_pct = 1 | minus: ch5.params.flop | times: 100 %}
+    {% assign ch5_hit_pct = ch5.params.hit | times: 100 %}
     <div class="story-text">
       <p>Chapter 4 left a question open: original captions score lower on average, but do they at least hit big now and then, at the price of more flops? That is the gambler's risk.</p>
-      <p>We split the {% include number.html value=ch5.n_captions %} labelled captions into six strategies: the kind of joke (implicit, explicit, general) crossed with its originality. A caption is <em>original</em> (O) when it is in the {% assign ch5_top = 1 | minus: ch5.params.o_threshold | times: 100 %}{% include number.html value=ch5_top %}&nbsp;% most original of its contest, as in chapter 4, and <em>common</em> (C) otherwise. For each strategy we measure the return (mean z-score) and the risk: how far apart its good and bad captions land (the 90th minus the 10th percentile of z).</p>
+      <p>We split the {% include number.html value=ch5.n_captions %} labelled captions into six strategies: the kind of joke (implicit, explicit, general) crossed with its originality. A caption is <em>original</em> (O) when it is in the {% include number.html value=ch5_top %}&nbsp;% most original of its contest, as in chapter 4, and <em>common</em> (C) otherwise. For each strategy we count the <strong>hits</strong>, its captions in the top {% include number.html value=ch5_hit_pct %}&nbsp;% of their contest, and the <strong>flops</strong>, its captions in the bottom {% include number.html value=ch5_flop_pct %}&nbsp;%. Over all captions, that is {% include number.html value=ch5_hit_pct %}&nbsp;% and {% include number.html value=ch5_flop_pct %}&nbsp;% by definition. A gamble would have more of both.</p>
     </div>
 
-    {% capture ch5_b3_expl %}Implicit and original captions score {% include number.html value=ch5_b3.mean_z.value decimals=2 %} on average (95&nbsp;% interval {% include number.html value=ch5_b3.mean_z.ci_low decimals=2 %} to {% include number.html value=ch5_b3.mean_z.ci_high decimals=2 %}), below the average caption, and their results spread over {% include number.html value=ch5_b3.risk.value decimals=2 %} standard deviations against {% include number.html value=ch5_b3.reference.risk decimals=2 %} for all captions. They land in the corner <strong>“{{ ch5_b3.corner }}”</strong>.{% if ch5_b3.mean_z_ci_clear and ch5_b3.risk_ci_clear %} Both intervals stay clear of the reference lines.{% endif %}{% endcapture %}
+    {% assign b3_hit = ch5_b3.top1.value | times: 100 %}{% assign b3_hit_lo = ch5_b3.top1.ci_low | times: 100 %}{% assign b3_hit_hi = ch5_b3.top1.ci_high | times: 100 %}
+    {% assign b3_flop = ch5_b3.flop.value | times: 100 %}{% assign b3_flop_lo = ch5_b3.flop.ci_low | times: 100 %}{% assign b3_flop_hi = ch5_b3.flop.ci_high | times: 100 %}
+    {% assign b3_ref_hit = ch5_b3.reference.top1 | times: 100 %}{% assign b3_ref_flop = ch5_b3.reference.flop | times: 100 %}
+    {% capture ch5_b3_expl %}{% include number.html value=b3_hit decimals=2 %}&nbsp;% of the implicit and original captions are hits (95&nbsp;% interval {% include number.html value=b3_hit_lo decimals=2 %} to {% include number.html value=b3_hit_hi decimals=2 %}), against {% include number.html value=b3_ref_hit decimals=2 %}&nbsp;% for all captions, and {% include number.html value=b3_flop decimals=1 %}&nbsp;% are flops ({% include number.html value=b3_flop_lo decimals=1 %} to {% include number.html value=b3_flop_hi decimals=1 %}), against {% include number.html value=b3_ref_flop decimals=1 %}&nbsp;%. They land in the corner <strong>“{{ ch5_b3.corner }}”</strong>.{% if ch5_b3.top1_ci_clear and ch5_b3.flop_ci_clear %} Both intervals stay clear of the reference lines.{% endif %}{% endcapture %}
     {% include story-bet.html id="bet3" answer=ch5_b3.answer explanation=ch5_b3_expl %}
 
     <div class="bet-gate" data-bet="bet3">
       {% include story-figure.html id="fig11" %}
+      {% assign ch5_go = ch5.f19["general · original"] %}{% assign ch5_eo = ch5.f19["explicit · original"] %}
       <div class="story-text">
-        <p>The original strategies all sit at the bottom left: lower return <em>and</em> lower risk. So the answer to chapter 4's question is no. Being alone on your idea does not make you a gambler. It mostly makes you lose a little, steadily. The subtle and original caption ({% include number.html value=ch5_io.mean_z_value decimals=2 %}) is no exception.</p>
-        <p>The top right, <em>funny but risky</em>, belongs to the common captions: general ({% include number.html value=ch5_gc.mean_z_value decimals=2 %}) and implicit ({% include number.html value=ch5_ic.mean_z_value decimals=2 %}). They also reach the top 1&nbsp;% most often: {% assign p1 = ch5_gc.top1_value | times: 100 %}{% include number.html value=p1 decimals=2 %}&nbsp;% and {% assign p2 = ch5_ic.top1_value | times: 100 %}{% include number.html value=p2 decimals=2 %}&nbsp;% of them, against {% assign p0 = ch5_all.top1_value | times: 100 %}{% include number.html value=p0 decimals=2 %}&nbsp;% for all captions. In these numbers, the jackpot goes to an idea that many people had, told well, rather than to the idea nobody had.</p>
+        <p>The three original strategies sit at the bottom right: more flops <em>and</em> fewer hits. So the answer to chapter 4's question is no. Being alone on your idea does not buy you a jackpot: from {% assign f1 = ch5_io.flop_value | times: 100 %}{% include number.html value=f1 decimals=1 %} to {% assign f2 = ch5_eo.flop_value | times: 100 %}{% include number.html value=f2 decimals=1 %}&nbsp;% of these captions are flops, and only {% assign h1 = ch5_go.top1_value | times: 100 %}{% include number.html value=h1 decimals=2 %} to {% assign h2 = ch5_io.top1_value | times: 100 %}{% include number.html value=h2 decimals=2 %}&nbsp;% are hits. The subtle and original caption is no exception.</p>
+        <p>The common ideas sit at the top left: general ({% assign p1 = ch5_gc.top1_value | times: 100 %}{% include number.html value=p1 decimals=2 %}&nbsp;% hits, {% assign q1 = ch5_gc.flop_value | times: 100 %}{% include number.html value=q1 decimals=1 %}&nbsp;% flops) and implicit ({% assign p2 = ch5_ic.top1_value | times: 100 %}{% include number.html value=p2 decimals=2 %}&nbsp;% and {% assign q2 = ch5_ic.flop_value | times: 100 %}{% include number.html value=q2 decimals=1 %}&nbsp;%). No strategy reaches the top right corner, <em>high risk, high reward</em>. In these numbers, the jackpot goes to an idea that many people had, told well, rather than to the idea nobody had.</p>
       </div>
     </div>
+
+    <details class="under-hood">
+      <summary>Under the hood: why not the spread of the scores?</summary>
+      <p>Our first version measured the risk as the spread of the z-scores of a strategy (the 90th minus the 10th percentile). But the ratings are stuck near “not funny”, so a strategy that scores lower is also less spread: over the six strategies, this spread and the mean z-score have a correlation of {% include number.html value=ch5.spread_follows_mean decimals=2 %}. The spread only repeated the mean, and made the original strategies look safe. It is the same trap as the standard deviation of the votes in 5b. Counting the hits and the flops apart avoids it.</p>
+    </details>
 
     <h3 class="subheading">5b · The divided room</h3>
     {% assign ch5_ex = ch5.example %}
@@ -731,7 +742,7 @@ plotly: true
     {% include story-figure.html id="fig16" %}
 
     <div class="story-text">
-      <p>Subtle humour is not a high-risk bet, on either count. Implicit captions spread their results as much as the others (figure {{ site.data.figures.fig11.number }}), and divide their voters as much (figure {{ site.data.figures.fig15.number }}). What moves the risk is originality, in two directions. Across captions, an original idea is a small, steady loss rather than a gamble. Inside a caption, it divides the room: a new idea splits the voters, a hidden one does not.</p>
+      <p>Subtle humour is not a high-risk bet, on either count. At equal originality, implicit captions hit at least as often as explicit ones and flop no more (figure {{ site.data.figures.fig11.number }}), and they divide their voters as much (figure {{ site.data.figures.fig15.number }}). What moves the risk is originality, in two directions. Across captions, an original idea flops more often and hits less often: a bad bet rather than a gamble. Inside a caption, it divides the room: a new idea splits the voters, a hidden one does not.</p>
     </div>
 
     <details class="under-hood">
@@ -770,6 +781,8 @@ plotly: true
       <div class="story-text">
         <p>The closer to the top, the more the caption divides. The winners get {% include number.html value=ch6_r1.mean decimals=1 %} points of “somewhat funny” fewer than usual (95&nbsp;% interval {% include number.html value=ch6_r1.ci_low decimals=1 %} to {% include number.html value=ch6_r1.ci_high decimals=1 %}), the captions ranked 2nd and 3rd {% assign r2 = ch6.by_rank["2nd"] %}{% include number.html value=r2.mean decimals=1 %} and {% assign r3 = ch6.by_rank["3rd"] %}{% include number.html value=r3.mean decimals=1 %}, and those beyond 500 only {% assign r500 = ch6.by_rank["500+"] %}{% include number.html value=r500.mean decimals=1 %}. {% include number.html value=ch6.winners_below_line %} of the {% include number.html value=ch6.n_contests %} winners sit below the usual line.</p>
         <p><strong>Is it just because the winner is funnier?</strong> No: the polarization compares each caption with captions of the same mean, so it does not follow the mean. <strong>Or because it has more votes?</strong> The gap in points does not depend on the number of votes either, and we also compare the winners with the {% include number.html value=ch6.n_others %} other captions with at least {% include number.html value=ch6.others_min_votes %} votes: {% include number.html value=ch6_sp_w %}&nbsp;% of the winners strongly split the room, against {% include number.html value=ch6_sp_o %}&nbsp;% of these captions. Strongly consensual winners are no rarer than usual ({% include number.html value=ch6_sc_w %}&nbsp;% against {% include number.html value=ch6_sc_o %}&nbsp;%).</p>
+        {% assign ch6_sp = ch6.split %}{% assign ch6_sp_same = ch6_sp.same_winner | times: 100 %}
+        <p><strong>Or is it luck?</strong> A caption whose votes are split has a noisier mean, so it has more chances to end up first by luck, and the same luck could make it look divisive. To rule this out, we cut the votes of every caption at random in two halves, as if the voters had been sent to two rooms. The winner is picked in the first room, and its polarization measured in the second one, where the luck of the first room cannot follow it. The first room picks the real winner in {% include number.html value=ch6_sp_same %}&nbsp;% of the contests. In the second room, the winners still divide the voters more than the other captions, by {% include number.html value=ch6_sp.winners_minus_others.value decimals=1 %} points (95&nbsp;% interval {% include number.html value=ch6_sp.winners_minus_others.ci_low decimals=1 %} to {% include number.html value=ch6_sp.winners_minus_others.ci_high decimals=1 %}), against {% include number.html value=ch6_d.value decimals=1 %} with all the votes. Luck explains a small part at most: with {{ ch6.split_seeds }} different random cuts, the gap stays between {% assign sr0 = ch6.split_range | first %}{% include number.html value=sr0 decimals=1 %} and {% assign sr1 = ch6.split_range | last %}{% include number.html value=sr1 decimals=1 %} points.</p>
         <p>The #1 does not win by pleasing everyone a little: it gets fewer lukewarm “somewhat funny” votes than its mean would allow. To win, you need a part of the room to love it, even if another part does not.</p>
       </div>
     </div>
@@ -800,7 +813,7 @@ plotly: true
     </div>
 
     <div class="story-text">
-      <p>Each result rests on choices we made: a {% include number.html value=ch7.main_vote_filter %}-vote filter, thresholds for E and R, the {% include number.html value=ch5.params.neighbours %} neighbours that set the usual share of “somewhat funny”. We changed them one at a time and recomputed our three results. A result we can trust stays on the same side of zero whatever the setting.</p>
+      <p>Each result rests on choices we made: a {% include number.html value=ch7.main_vote_filter %}-vote filter, thresholds for E and R, the {% include number.html value=ch5.params.neighbours %} neighbours that set the usual share of “somewhat funny”, and, for the winners, the luck of the votes (chapter 6). We changed them one at a time and recomputed our three results. A result we can trust stays on the same side of zero whatever the setting.</p>
     </div>
 
     {% assign ch7_results = "implicit_minus_explicit,originality,winners" | split: "," %}
@@ -825,9 +838,18 @@ plotly: true
 
     {% assign ch7_ie = ch7.implicit_minus_explicit %}{% assign ch7_or = ch7.originality %}{% assign ch7_w = ch7.winners %}
     <div class="story-text">
-      <p>The three results hold. The edge of implicit captions over explicit ones stays between {% include number.html value=ch7_ie.min decimals=2 %} and {% include number.html value=ch7_ie.max decimals=2 %} standard deviations. It shrinks with a stricter vote filter but never reaches zero. {% assign ch7_or_i = ch7.originality_implicit %}{% assign ch7_or_e = ch7.originality_explicit %}{% assign ch7_or_lo = ch7_or.max | abs %}{% assign ch7_or_hi = ch7_or.min | abs %}Originality lowers the score in every setting: going from the least to the most original caption costs general captions {% include number.html value=ch7_or_lo decimals=2 %} to {% include number.html value=ch7_or_hi decimals=2 %} standard deviations{% if ch7_or_i.same_sign == ch7_or_i.n_settings and ch7_or_e.same_sign == ch7_or_e.n_settings %}, and below zero for implicit and explicit captions too{% endif %}. And the winners divide the room more than the other captions whatever the number of neighbours that sets the usual share: by {% include number.html value=ch7_w.min decimals=1 %} to {% include number.html value=ch7_w.max decimals=1 %} points.</p>
+      <p>The three results hold. The edge of implicit captions over explicit ones stays between {% include number.html value=ch7_ie.min decimals=2 %} and {% include number.html value=ch7_ie.max decimals=2 %} standard deviations. It shrinks with a stricter vote filter but never reaches zero. {% assign ch7_or_i = ch7.originality_implicit %}{% assign ch7_or_e = ch7.originality_explicit %}{% assign ch7_or_lo = ch7_or.max | abs %}{% assign ch7_or_hi = ch7_or.min | abs %}Originality lowers the score in every setting: going from the least to the most original caption costs general captions {% include number.html value=ch7_or_lo decimals=2 %} to {% include number.html value=ch7_or_hi decimals=2 %} standard deviations{% if ch7_or_i.same_sign == ch7_or_i.n_settings and ch7_or_e.same_sign == ch7_or_e.n_settings %}, and below zero for implicit and explicit captions too{% endif %}. And the winners divide the room more than the other captions whatever the number of neighbours that sets the usual share, and when the winner is picked with only half of the votes: by {% include number.html value=ch7_w.min decimals=1 %} to {% include number.html value=ch7_w.max decimals=1 %} points.</p>
       <p>Three checks of our plan were not run. A looser vote filter: our text measures exist only for captions with at least {% include number.html value=ch7.main_vote_filter %} votes. A second embedding model: it would mean recomputing every score. Another cut between original and common captions: chapter 4 measures originality as a percentile, without a cut.</p>
     </div>
+
+    {% assign ch7_ie_share = site.data.ch3_numbers.f9.implicit_minus_explicit.share_of_contests_implicit_higher.value | times: 100 %}
+    <h3 class="subheading">Where we would go next</h3>
+    <ul class="fine-print">
+      <li><strong>For which cartoons does subtlety pay?</strong> Implicit captions beat explicit ones in {% include number.html value=ch7_ie_share %}&nbsp;% of the contests, not in all of them. Linking this gap to the cartoon (a busy or a simple scene, a hard or an easy one, many or few captions) would tell when to let the reader finish the joke.</li>
+      <li><strong>Better labels for subtle jokes.</strong> Our machine finds only part of the jokes we call implicit. More hand labels, or a language model asked to explain the joke, could give a cleaner test of chapter 3 and of the divided room.</li>
+      <li><strong>Who loves the winners?</strong> The data counts the votes, not the voters. With one line per voter, we could see whether the same people love the divisive winners, and whether a divided room is two kinds of readers or one reader in two moods.</li>
+      <li><strong>Original, but on topic.</strong> Originality measures how far an idea is from the others, so it also catches captions that miss the cartoon. Separating the new ideas from the off-topic ones could show whether a truly new idea pays more than chapter 4 says.</li>
+    </ul>
 
     <h3 class="subheading">The fine print</h3>
     <ul class="fine-print">
@@ -841,31 +863,52 @@ plotly: true
 
   
 <!-- ===================================================== 8 -->
+  {% assign ch8_rq1 = site.data.ch3_numbers.f9.implicit_minus_explicit %}
+  {% assign ch8_rq1_share = ch8_rq1.share_of_contests_implicit_higher.value | times: 100 %}
+  {% assign ch8_b1 = site.data.ch3_numbers.bet1 %}
+  {% assign ch8_b1_top = ch8_b1.implicit_share_top_1pct.value | times: 100 %}
+  {% assign ch8_b1_all = ch8_b1.implicit_share_all.value | times: 100 %}
+  {% assign ch8_ch4 = site.data.ch4_numbers %}
+  {% assign ch8_d10 = ch8_ch4.bet2.decile_10_minus_1.value | abs %}
+  {% assign ch8_dec1 = ch8_ch4.f13.deciles | first %}{% assign ch8_dec10 = ch8_ch4.f13.deciles | last %}
+  {% assign ch8_j1 = ch8_dec1.jackpot_value | times: 100 %}{% assign ch8_j10 = ch8_dec10.jackpot_value | times: 100 %}
+  {% assign ch8_b3 = site.data.ch5_numbers.bet3 %}
+  {% assign ch8_b3_flop = ch8_b3.flop.value | times: 100 %}{% assign ch8_b3_hit = ch8_b3.top1.value | times: 100 %}
+  {% assign ch8_w = site.data.ch6_numbers.winners_minus_others %}
   <section class="story-section is-dark" id="advice" aria-labelledby="advice-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 8</p>
       <h2 id="advice-title">The dealer's advice</h2>
-      <p>Three lines for the next contest, one per research question.</p>
+      <p>Three questions, three answers, and three lines for your next caption.</p>
     </div>
 
     <ol class="advice-list">
-      <li><span class="advice-q">Subtlety</span><p class="placeholder-copy">Written once RQ1 is answered: “Let the reader finish the joke.” or “The crowd wants to see the train.”</p></li>
-      <li><span class="advice-q">Originality</span><p class="placeholder-copy">Written once RQ2 is answered.</p></li>
-      <li><span class="advice-q">Risk</span><p class="placeholder-copy">Written once RQ3 is answered: “Bet subtle if you aim to win, not to average.”</p></li>
+      <li>
+        <span class="advice-q">Subtlety</span>
+        <div>
+          <p class="advice-answer"><strong>Does the crowd reward a joke it has to finish itself?</strong> Yes, a little. In the same contest, implicit captions score {% include number.html value=ch8_rq1.mean_difference.value decimals=2 %} standard deviations above explicit ones, and they are ahead in {% include number.html value=ch8_rq1_share %}&nbsp;% of the contests. They make up {% include number.html value=ch8_b1_top decimals=1 %}&nbsp;% of the top 1&nbsp;%, against {% include number.html value=ch8_b1_all decimals=1 %}&nbsp;% of all captions.</p>
+          <p class="advice-line">“Let the reader finish the joke, but do not count on it alone.”</p>
+        </div>
+      </li>
+      <li>
+        <span class="advice-q">Originality</span>
+        <div>
+          <p class="advice-answer"><strong>Does it pay to have the idea nobody else had?</strong> No. The most original tenth of the captions score {% include number.html value=ch8_d10 decimals=2 %} standard deviations below the most common tenth, and reach the top 1&nbsp;% about three times less often ({% include number.html value=ch8_j10 decimals=2 %}&nbsp;% against {% include number.html value=ch8_j1 decimals=2 %}&nbsp;%). There is no sweet spot in between.</p>
+          <p class="advice-line">“Take the idea everybody had, and tell it best.”</p>
+        </div>
+      </li>
+      <li>
+        <span class="advice-q">Risk</span>
+        <div>
+          <p class="advice-answer"><strong>Is subtle humour high risk, high reward?</strong> No. Implicit captions hit at least as often as explicit ones, flop no more, and divide their voters no more. Original ideas flop more often ({% include number.html value=ch8_b3_flop decimals=1 %}&nbsp;% flops for the subtle and original ones, against 10&nbsp;%) and hit less often ({% include number.html value=ch8_b3_hit decimals=2 %}&nbsp;% against 1&nbsp;%). But the winners do divide the room: {% include number.html value=ch8_w.value decimals=1 %} points of “somewhat funny” fewer than captions with as many votes.</p>
+          <p class="advice-line">“Aim to be loved by part of the room, not liked a little by all of it.”</p>
+        </div>
+      </li>
     </ol>
 
-    <div class="your-caption" id="your-caption" data-picks='{{ site.data.caption_picks | jsonify | escape }}'>
-      <div class="your-caption-head">
-        <h3>Your turn: caption cartoon 515</h3>
-        <p>Pick a caption and watch our pipeline sort it. <span class="placeholder-label">Live classifier (type your own) in progress</span></p>
-      </div>
-      <div class="your-caption-body">
-        <img src="{{ '/assets/img/cartoons/515.jpg' | relative_url }}" alt="Two bandaged men in armchairs on railway tracks as a train approaches." width="720" height="532" loading="lazy">
-        <div>
-          <div class="pick-list" role="group" aria-label="Captions to classify"></div>
-          <div class="pick-result" aria-live="polite" hidden></div>
-        </div>
-      </div>
+    <div class="advice-recap">
+      <h3>In three lines</h3>
+      <p>A subtle joke earns a small, steady edge, not a gamble.<br>An original idea costs points and rarely hits the jackpot.<br>The winners are loved by part of the room, even if the rest is left cold.</p>
     </div>
 
     <div class="receipt" id="receipt" aria-live="polite">
@@ -875,6 +918,7 @@ plotly: true
         <div><dt>Bets won</dt><dd id="receipt-bets">0 of 4</dd></div>
         <div><dt>Captions you favoured</dt><dd id="receipt-picks">none yet</dd></div>
         <div class="receipt-profile"><dt>Your comedian profile</dt><dd id="receipt-profile">Play a hand to find out</dd></div>
+        <div class="receipt-profile"><dt>The dealer's verdict</dt><dd id="receipt-verdict">Play a hand to find out</dd></div>
       </dl>
       <button class="button button-secondary" id="receipt-copy" type="button">Copy my receipt</button>
     </div>
@@ -882,7 +926,8 @@ plotly: true
     <p class="credits">Data: The New Yorker Cartoon Caption Contest (Jain et al.), cartoon descriptions by Hessel et al. Cartoons © The New Yorker, shown at low resolution for illustration. <a href="https://github.com/{{ site.social-network-links.github }}">Code on GitHub</a>.</p>
   </section>
 
-  <!-- ===================================================== team -->
+  
+<!-- ===================================================== team -->
   <section class="story-section team-section" id="team" aria-labelledby="team-title">
     <div class="section-heading">
       <p class="eyebrow">The people at the table</p>

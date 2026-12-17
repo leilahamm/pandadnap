@@ -6,7 +6,9 @@
     "o_threshold": 0.7,
     "min_group": 1000,
     "neighbours": 500,
-    "strong": 3
+    "strong": 3,
+    "hit": 0.01,
+    "flop": 0.9
   },
   "groups": {
     "n_groups": 6,
@@ -32,7 +34,10 @@
       "risk_ci_high": 2.320808242529691,
       "top1_value": 0.009445906728757508,
       "top1_ci_low": 0.009005517438658293,
-      "top1_ci_high": 0.0098949942128876
+      "top1_ci_high": 0.0098949942128876,
+      "flop_value": 0.09777147870689074,
+      "flop_ci_low": 0.09598396430651418,
+      "flop_ci_high": 0.09945915718087017
     },
     "explicit · original": {
       "label": "explicit",
@@ -46,7 +51,10 @@
       "risk_ci_high": 2.2492238077952855,
       "top1_value": 0.0069852121572415845,
       "top1_ci_low": 0.006401890581405954,
-      "top1_ci_high": 0.007576478438886578
+      "top1_ci_high": 0.007576478438886578,
+      "flop_value": 0.14024918877412004,
+      "flop_ci_low": 0.13567419340370604,
+      "flop_ci_high": 0.1446507614692933
     },
     "general · common": {
       "label": "general",
@@ -60,7 +68,10 @@
       "risk_ci_high": 2.4283032308973898,
       "top1_value": 0.012630512638488965,
       "top1_ci_low": 0.012108110597956247,
-      "top1_ci_high": 0.013177491462355239
+      "top1_ci_high": 0.013177491462355239,
+      "flop_value": 0.07311499469574304,
+      "flop_ci_low": 0.07099558743198343,
+      "flop_ci_high": 0.07528529771916967
     },
     "general · original": {
       "label": "general",
@@ -74,7 +85,10 @@
       "risk_ci_high": 2.265214004671266,
       "top1_value": 0.007028447075891544,
       "top1_ci_low": 0.006633524623958512,
-      "top1_ci_high": 0.007434105393206753
+      "top1_ci_high": 0.007434105393206753,
+      "flop_value": 0.1356480483070951,
+      "flop_ci_low": 0.13179663493477492,
+      "flop_ci_high": 0.13981170950460708
     },
     "implicit · common": {
       "label": "implicit",
@@ -88,7 +102,10 @@
       "risk_ci_high": 2.399461556503819,
       "top1_value": 0.011826701122892852,
       "top1_ci_low": 0.011351091461993904,
-      "top1_ci_high": 0.012306807575127275
+      "top1_ci_high": 0.012306807575127275,
+      "flop_value": 0.08010152937822453,
+      "flop_ci_low": 0.07777991161433874,
+      "flop_ci_high": 0.08248552866258038
     },
     "implicit · original": {
       "label": "implicit",
@@ -102,7 +119,10 @@
       "risk_ci_high": 2.2413379593272142,
       "top1_value": 0.007394902622802322,
       "top1_ci_low": 0.006837492244155813,
-      "top1_ci_high": 0.007942385682438081
+      "top1_ci_high": 0.007942385682438081,
+      "flop_value": 0.12994606167908757,
+      "flop_ci_low": 0.12631433429110625,
+      "flop_ci_high": 0.13358554052510446
     },
     "all captions": {
       "label": NaN,
@@ -116,30 +136,40 @@
       "risk_ci_high": 2.35378836290607,
       "top1_value": 0.009914427116770822,
       "top1_ci_low": 0.009907227474258599,
-      "top1_ci_high": 0.009921399773000477
+      "top1_ci_high": 0.009921399773000477,
+      "flop_value": 0.10007513392233797,
+      "flop_ci_low": 0.1000690858827415,
+      "flop_ci_high": 0.10008200779696766
     }
   },
   "bet3": {
     "group": "implicit · original",
-    "answer": "safe-flop",
-    "corner": "neither funny nor risky",
+    "answer": "risky-flop",
+    "corner": "more flops, fewer hits",
+    "top1": {
+      "value": 0.007394902622802322,
+      "ci_low": 0.006837492244155813,
+      "ci_high": 0.007942385682438081
+    },
+    "flop": {
+      "value": 0.12994606167908757,
+      "ci_low": 0.12631433429110625,
+      "ci_high": 0.13358554052510446
+    },
     "mean_z": {
       "value": -0.1608099540215587,
       "ci_low": -0.17712673880800003,
       "ci_high": -0.1460669261744211
     },
-    "risk": {
-      "value": 2.2148726100732024,
-      "ci_low": 2.1888780940314323,
-      "ci_high": 2.2413379593272142
-    },
     "reference": {
-      "mean_z": -6.35384286191629e-17,
-      "risk": 2.331944756219949
+      "top1": 0.009914427116770822,
+      "flop": 0.10007513392233797,
+      "mean_z": -6.35384286191629e-17
     },
-    "mean_z_ci_clear": true,
-    "risk_ci_clear": true
+    "top1_ci_clear": true,
+    "flop_ci_clear": true
   },
+  "spread_follows_mean": 0.9910416920647999,
   "example": {
     "caption": "You and your surfaris.",
     "contest_id": 535,

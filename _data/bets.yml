@@ -28,16 +28,16 @@ bet2:
 
 bet3:
   number: 3
-  question: "Subtle and original: implicit captions that nobody else wrote. Where does this strategy land?"
+  question: "Subtle and original: implicit captions that nobody else wrote. Compared with all captions, do they reach the top 1 % more often, and do they flop (bottom 10 %) more often?"
   options:
     - key: funny-risky
-      label: "Funny but risky"
+      label: "High risk, high reward: more hits and more flops"
     - key: funny-safe
-      label: "Funny and safe"
+      label: "More hits, fewer flops"
     - key: risky-flop
-      label: "Risky for nothing"
+      label: "More flops, fewer hits"
     - key: safe-flop
-      label: "Neither funny nor risky"
+      label: "Fewer hits and fewer flops"
   # answer and explanation: passed by chapter 5 from _data/ch5_numbers.json
 
 bet4:

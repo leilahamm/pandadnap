@@ -9,7 +9,8 @@
     "R threshold 0.85",
     "50 neighbours instead of 500",
     "200 neighbours instead of 500",
-    "2,000 neighbours instead of 500"
+    "2,000 neighbours instead of 500",
+    "votes cut in two halves"
   ],
   "originality_model": "z_score ~ C(humour_type, Treatment('general')) * originality_pct + np.log(n_words)",
   "e_thresholds": [
@@ -136,10 +137,10 @@
       "ci_low": 2.0731163026563926,
       "ci_high": 3.2709380751863972
     },
-    "n_settings": 4,
-    "same_sign": 4,
-    "ci_excludes_0": 4,
-    "min": 2.3274892693325238,
+    "n_settings": 5,
+    "same_sign": 5,
+    "ci_excludes_0": 5,
+    "min": 2.2379468362940687,
     "max": 2.6676124095292995,
     "rows": {
       "our choices": {
@@ -161,6 +162,11 @@
         "value": 2.3274892693325238,
         "ci_low": 1.7311180328771183,
         "ci_high": 2.9843738053640534
+      },
+      "votes cut in two halves": {
+        "value": 2.2379468362940687,
+        "ci_low": 1.6599157627091785,
+        "ci_high": 2.877232761314647
       }
     }
   },
