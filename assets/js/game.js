@@ -62,7 +62,40 @@
   function render() {
     setText("bankroll", String(state.tokens));
     setText("bets-won", String(state.betsWon));
+    renderStack();
     renderReceipt();
+  }
+
+  /* --------------------------------------------- the pile of tokens */
+  const TOKENS_PER_CHIP = 20;
+  const MAX_CHIPS = 15; // above this, the pile stops growing and only the number does
+  const CHIP_COLOURS = ["", "is-black", "is-gold", "is-green"]; // red first, a new colour every 5 chips
+  let shownTokens = null;
+
+  function renderStack() {
+    const pile = $("chip-stack-pile");
+    if (!pile) return;
+    const n = Math.min(MAX_CHIPS, Math.ceil(state.tokens / TOKENS_PER_CHIP));
+    const chips = [];
+    for (let i = 0; i < n; i += 1) {
+      const chip = el("span", `stack-chip ${CHIP_COLOURS[Math.floor(i / 5) % CHIP_COLOURS.length]}`);
+      // a real pile is never quite straight
+      chip.style.setProperty("--shift", `${((i * 7) % 5) - 2}px`);
+      chips.push(chip);
+    }
+    pile.replaceChildren(...(chips.length ? chips : [el("span", "chip-stack-empty")]));
+    setText("chip-stack-tokens", String(state.tokens));
+    $("chip-stack").setAttribute("aria-label", `Your play balance: ${state.tokens} tokens. Go to your receipt.`);
+
+    if (shownTokens !== null && state.tokens !== shownTokens) {
+      const delta = state.tokens - shownTokens;
+      const flash = $("chip-stack-delta");
+      flash.textContent = fmtSigned(delta).replace("-", "−");
+      flash.className = `chip-stack-delta ${delta > 0 ? "is-up" : "is-down"}`;
+      void flash.offsetWidth; // restart the animation
+      flash.classList.add("is-showing");
+    }
+    shownTokens = state.tokens;
   }
 
   /* ---------------------------------------------------- chapter 0 game */
@@ -243,8 +276,10 @@
           const won = button.dataset.key === answer;
           card.querySelectorAll(`.bet-option[data-key="${answer}"]`).forEach((b) => b.classList.add("is-answer"));
           if (won) state.betsWon += 1;
-          state.tokens = Math.max(0, state.tokens + (won ? wager : -wager));
-          close(won ? `Won! +${wager} tokens.` : `Lost: −${wager} tokens.`);
+          // paid at the odds of a random guess: n answers, a right one wins n - 1 times the wager
+          const gain = wager * (options.length - 1);
+          state.tokens = Math.max(0, state.tokens + (won ? gain : -wager));
+          close(won ? `Won! +${gain} tokens (${options.length - 1} to 1).` : `Lost: −${wager} tokens.`);
         });
       });
 

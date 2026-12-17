@@ -2,6 +2,9 @@
   Usage: {% include story-bet.html id="bet1" %}
   The figures that follow, wrapped in <div class="bet-gate" data-bet="bet1">,
   stay veiled until the reader has bet or skipped (game.js).
+  A bet pays at the odds of a random guess: with n answers, a right one wins
+  (n - 1) times the wager and a wrong one loses it, so guessing earns nothing
+  on average.
   Optional: answer="…" and explanation="…" (HTML) replace the values of
   _data/bets.yml, e.g. to take the answer from a chapter's numbers.
 {% endcomment %}
@@ -12,12 +15,14 @@
     <span class="eyebrow">Bet {{ bet.number }} of 4</span>
   </div>
   <p class="bet-question">{{ bet.question }}</p>
+  {% assign bet_odds = bet.options | size | minus: 1 %}
+  <p class="bet-odds">A right answer pays {{ bet_odds }} to 1: you win {{ bet_odds }} times your wager. A wrong one loses it.</p>
   <div class="bet-controls">
     <label class="bet-control">Wager
       <select class="bet-wager" aria-label="Tokens to wager on bet {{ bet.number }}">
-        <option value="5">5 tokens</option>
         <option value="10" selected>10 tokens</option>
         <option value="20">20 tokens</option>
+        <option value="40">40 tokens</option>
       </select>
     </label>
     <div class="bet-options" role="group" aria-label="Your answer to bet {{ bet.number }}">
