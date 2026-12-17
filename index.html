@@ -687,7 +687,7 @@ plotly: true
     <div class="bet-gate" data-bet="bet3">
       {% include story-figure.html id="fig11" %}
       <div class="story-text">
-        <p>The three original strategies sit at the bottom right: more flops <em>and</em> fewer hits, subtle or not. So the answer to chapter 4's question is no: being alone on your idea does not buy you a jackpot. The common ideas sit at the top left, and no strategy reaches the gambler's corner.</p>
+        <p>The three original strategies sit at the bottom right: more flops <em>and</em> fewer hits, subtle or not. So the answer to chapter 4's question is no: being alone on your idea does not buy you a jackpot. The common ideas sit at the top left, and no strategy reaches the gambler's corner. Common general captions do a little better than common implicit ones, but as in chapters 3 and 4, the general group holds implicit jokes the machine missed, so we don't interpret that gap.</p>
         <p>In these numbers, the jackpot goes to an idea that many people had rather than to the idea nobody had. What makes one version of a common idea beat the others is a question we leave open (chapter 7).</p>
       </div>
     </div>
@@ -726,7 +726,7 @@ plotly: true
     {% assign ch5_hd = ch5_lab.hand_implicit_minus_explicit %}
     <div class="story-text">
       <p>Now the question: do implicit captions divide the room more? Funnier captions divide more, so we compare the three kinds at the same place in the ranking of their cartoon.</p>
-      <p>The answer is <strong>no</strong>. The three curves lie on top of each other: implicit captions are {% include number.html value=ch5_ie.value decimals=2 %} points away from explicit ones (95&nbsp;% interval {% include number.html value=ch5_ie.ci_low decimals=2 %} to {% include number.html value=ch5_ie.ci_high decimals=2 %}), a few hundredths of a point against {% include number.html value=ch5_ex.polarization %} for our winner. Our hand labels say the same (under the hood).</p>
+      <p>The answer is <strong>no</strong>. The three curves lie on top of each other: implicit minus explicit is {% include number.html value=ch5_ie.value decimals=2 %} points (95&nbsp;% interval {% include number.html value=ch5_ie.ci_low decimals=2 %} to {% include number.html value=ch5_ie.ci_high decimals=2 %}), a few hundredths of a point against {% include number.html value=ch5_ex.polarization %} for our winner. Our hand labels say the same (under the hood).</p>
     </div>
     {% include story-figure.html id="fig15" %}
 
@@ -762,6 +762,7 @@ plotly: true
   {% assign ch6_sc_w = ch6.strongly_consensual.winners | times: 100 %}
   {% assign ch6_sc_o = ch6.strongly_consensual.others | times: 100 %}
   {% assign ch6_sp = ch6.split %}{% assign ch6_sp_same = ch6_sp.same_winner | times: 100 %}
+  {% for b in ch6.by_rank %}{% assign ch6_last_bin = b[0] %}{% assign ch6_rlast = b[1] %}{% endfor %}{% assign ch6_last_rank = ch6_last_bin | remove: "+" %}
   <section class="story-section" id="jackpot" aria-labelledby="jackpot-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 6</p>
@@ -770,7 +771,7 @@ plotly: true
     </div>
 
     <div class="story-text">
-      <p>Subtlety does not divide the room. But maybe dividing the room is how you win. We follow the polarization of chapter 5 down the ranking of each of the {% include number.html value=ch6.n_contests %} contests, from the winner to the captions ranked beyond 500.</p>
+      <p>Subtlety does not divide the room. But maybe dividing the room is how you win. We follow the polarization of chapter 5 down the ranking of each of the {% include number.html value=ch6.n_contests %} contests, from the winner to the captions ranked beyond {{ ch6_last_rank }}.</p>
     </div>
 
     {% capture ch6_b4_expl %}The winners have {% include number.html value=ch6_d.value decimals=1 %} points of polarization more than the other captions with at least {% include number.html value=ch6.others_min_votes %} votes (95&nbsp;% interval {% include number.html value=ch6_d.ci_low decimals=1 %} to {% include number.html value=ch6_d.ci_high decimals=1 %}). {% case ch6_answer %}{% when "more" %}The #1 is <strong>more divisive</strong>.{% when "less" %}The #1 is <strong>less divisive</strong>.{% else %}The difference is within the noise.{% endcase %}{% endcapture %}
@@ -779,7 +780,7 @@ plotly: true
     <div class="bet-gate" data-bet="bet4">
       {% include story-figure.html id="fig17" %}
       <div class="story-text">
-        <p>The closer to the top, the more the caption divides: the winners get {% include number.html value=ch6_r1.mean decimals=1 %} points of “somewhat funny” fewer than usual (95&nbsp;% interval {% include number.html value=ch6_r1.ci_low decimals=1 %} to {% include number.html value=ch6_r1.ci_high decimals=1 %}), the captions ranked beyond 500 only {% assign r500 = ch6.by_rank["500+"] %}{% include number.html value=r500.mean decimals=1 %}.</p>
+        <p>The closer to the top, the more the caption divides: the winners get {% include number.html value=ch6_r1.mean decimals=1 %} points of “somewhat funny” fewer than usual (95&nbsp;% interval {% include number.html value=ch6_r1.ci_low decimals=1 %} to {% include number.html value=ch6_r1.ci_high decimals=1 %}), the captions ranked beyond {{ ch6_last_rank }} only {% include number.html value=ch6_rlast.mean decimals=1 %}.</p>
         <p><strong>Is it just because the winner is funnier, or has more votes?</strong> No: the polarization compares each caption with captions of the same mean, and the gap in points does not grow with the votes. Against the other captions with at least {% include number.html value=ch6.others_min_votes %} votes, {% include number.html value=ch6_sp_w %}&nbsp;% of the winners strongly split the room, against {% include number.html value=ch6_sp_o %}&nbsp;%.</p>
         <p><strong>Or is it luck?</strong> A split caption has a noisier mean, so the same luck could push it to the top and make it look divisive. So we cut the votes of every caption in two halves, as if the voters had been sent to two rooms: the rank comes from the first room, the polarization from the second. The winners still divide more than the others, by {% include number.html value=ch6_sp.winners_minus_others.value decimals=1 %} points instead of {% include number.html value=ch6_d.value decimals=1 %} (dotted line of figure {{ site.data.figures.fig17.number }}). Luck explains a small part at most.</p>
         <p>The #1 does not win by pleasing everyone a little: it gets fewer lukewarm “somewhat funny” votes than its mean would allow. To win, you need a part of the room to love it, even if another part does not.</p>
@@ -870,6 +871,8 @@ plotly: true
 <!-- ===================================================== 8 -->
   {% assign ch8_rq1 = site.data.ch3_numbers.f9.implicit_minus_explicit %}
   {% assign ch8_rq1_share = ch8_rq1.share_of_contests_implicit_higher.value | times: 100 %}
+  {% assign ch8_dec = site.data.ch4_numbers.f13.deciles %}{% assign ch8_d1 = ch8_dec | first %}{% assign ch8_d10 = ch8_dec | last %}
+  {% assign ch8_rq2_ratio = ch8_d1.jackpot_value | divided_by: ch8_d10.jackpot_value %}
   <section class="story-section is-dark" id="advice" aria-labelledby="advice-title">
     <div class="section-heading">
       <p class="eyebrow">Chapter 8</p>
@@ -888,7 +891,7 @@ plotly: true
       <li>
         <span class="advice-q">Originality</span>
         <div>
-          <p class="advice-answer"><strong>Does it pay to have the idea nobody else had?</strong> No: the most original captions reach the top 1&nbsp;% about three times less often than the most common ones, and there is no sweet spot in between.</p>
+          <p class="advice-answer"><strong>Does it pay to have the idea nobody else had?</strong> No: the most original captions reach the top 1&nbsp;% about {% include number.html value=ch8_rq2_ratio decimals=1 %} times less often than the most common ones, and there is no sweet spot in between.</p>
           <p class="advice-line">“Take the idea everybody had: it is the safer bet.”</p>
         </div>
       </li>
