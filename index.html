@@ -960,6 +960,11 @@ plotly: true
       {% endfor %}
     </div>
   </section>
+  <a class="chip-stack" id="chip-stack" href="#receipt" aria-label="Your play balance: {{ site.data.ch0_game.start_tokens }} tokens. Go to your receipt.">
+    <span class="chip-stack-pile" id="chip-stack-pile" aria-hidden="true"></span>
+    <span class="chip-stack-count"><strong id="chip-stack-tokens">{{ site.data.ch0_game.start_tokens }}</strong> tokens</span>
+    <span class="chip-stack-delta" id="chip-stack-delta" aria-hidden="true"></span>
+  </a>
 </main>
 
 <script type="application/json" id="game-data">{{ site.data.ch0_game | jsonify }}</script>
