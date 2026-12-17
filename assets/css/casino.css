@@ -456,12 +456,6 @@ footer .footer-links .fa-stack-2x {
   text-transform: uppercase;
   vertical-align: middle;
 }
-.placeholder-copy {
-  border-left: 3px solid var(--red);
-  padding: 0.35rem 0.65rem;
-  color: var(--muted-ink);
-  background: rgba(192, 32, 47, 0.06);
-}
 
 /* --------------------------------------------------- category marks */
 .cat-dot {
@@ -1784,10 +1778,6 @@ footer .footer-links .fa-stack-2x {
 }
 .advice-list p {
   margin: 0;
-}
-.advice-list .placeholder-copy {
-  color: #e3dccb;
-  background: rgba(192, 32, 47, 0.15);
 }
 .advice-q {
   color: var(--gold);
