@@ -1513,6 +1513,10 @@ footer .footer-links .fa-stack-2x {
   margin: 1.8rem 0 0;
   padding: 0.85rem 1.2rem;
 }
+/* A new subsection after a box starts with a clear gap */
+.under-hood + .subheading {
+  margin-top: 2.5rem;
+}
 .under-hood summary {
   color: var(--red);
   font-weight: 800;
@@ -1671,6 +1675,13 @@ footer .footer-links .fa-stack-2x {
 }
 
 /* ============================================== chapter 6 winners wall */
+/* The lead line above the wall: left-aligned like its heading, with the
+   usual gap before the cards */
+.jackpot-lead:has(+ .winners-wall) {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  text-align: left;
+}
 .winners-wall {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
